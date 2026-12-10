@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+# Fake loginctl: one active local X11 session on seat0 for uid 1000.
+import sys
+props = {"Id": "1", "User": "1000", "Name": "ubuntu", "Seat": "seat0", "State": "active",
+         "Active": "yes", "Type": "x11", "Class": "user", "Remote": "no", "Display": ":0",
+         "LockedHint": "no", "TTY": "tty7", "VTNr": "7", "Service": "lightdm", "Leader": "1"}
+a = sys.argv[1:]
+if not a or a[0] == "list-sessions":
+    print("      1 1000 ubuntu seat0 tty7")
+    sys.exit(0)
+if a[0] in ("show-session", "show-user", "session-status"):
+    want, i = [], 1
+    while i < len(a):
+        if a[i] in ("-p", "--property") and i + 1 < len(a):
+            want.append(a[i + 1]); i += 2; continue
+        if a[i].startswith("--property="):
+            want.append(a[i].split("=", 1)[1])
+        i += 1
+    for k in want or props:
+        v = props.get(k, "")
+        print(v if "--value" in a else f"{k}={v}")
+sys.exit(0)
