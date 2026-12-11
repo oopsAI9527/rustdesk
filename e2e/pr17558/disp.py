@@ -135,8 +135,8 @@ def _source(gdi_name):
     np_, nm = wt.UINT(), wt.UINT()
     if user32.GetDisplayConfigBufferSizes(2, ctypes.byref(np_), ctypes.byref(nm)):
         raise OSError("GetDisplayConfigBufferSizes")
-    paths = (ctypes.c_byte * (72 * np_.value))()
-    modes_ = (ctypes.c_byte * (64 * nm.value))()
+    paths = (ctypes.c_ubyte * (72 * np_.value))()
+    modes_ = (ctypes.c_ubyte * (64 * nm.value))()
     if user32.QueryDisplayConfig(2, ctypes.byref(np_), paths, ctypes.byref(nm), modes_, None):
         raise OSError("QueryDisplayConfig")
     for i in range(np_.value):
