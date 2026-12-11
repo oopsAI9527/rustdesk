@@ -175,7 +175,10 @@ def main():
             out["events_off"] = c.events
         out["host_after"] = disp.state()
         c.send(pb.Message(misc=pb.Misc(close_reason="e2e case done")))
-        c.pump(1)
+        try:
+            c.pump(1)
+        except EOFError:
+            pass
     except SystemExit:
         pass
     except Exception as e:  # report, do not hide
