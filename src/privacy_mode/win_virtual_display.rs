@@ -435,6 +435,38 @@ impl PrivacyModeImpl {
         }]
     }
 
+    // Windows has no official API to set the virtual display's scale,
+    // so only a primary physical display at 100% is matched.
+    fn native_resolution(&self) -> Option<(usize, usize)> {
+        use winapi::{
+            shared::{windef::POINT, winerror::S_OK},
+            um::{
+                shellscalingapi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI},
+                winuser::{MonitorFromPoint, MONITOR_DEFAULTTONULL, USER_DEFAULT_SCREEN_DPI},
+            },
+        };
+
+        let dm = &self.displays.iter().find(|d| d.primary)?.dm;
+        let (mut dpi_x, mut dpi_y) = (0u32, 0u32);
+        unsafe {
+            let pos = dm.u1.s2().dmPosition;
+            let monitor = MonitorFromPoint(POINT { x: pos.x, y: pos.y }, MONITOR_DEFAULTTONULL);
+            if monitor.is_null()
+                || GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &mut dpi_x, &mut dpi_y) != S_OK
+            {
+                return None;
+            }
+        }
+        log::info!(
+            "Primary physical display: {}x{}, dpi {}",
+            dm.dmPelsWidth,
+            dm.dmPelsHeight,
+            dpi_x
+        );
+        (dpi_x == USER_DEFAULT_SCREEN_DPI as u32 && dm.dmPelsWidth > 0 && dm.dmPelsHeight > 0)
+            .then_some((dm.dmPelsWidth as _, dm.dmPelsHeight as _))
+    }
+
     // This function will wait at most 6 seconds for the virtual displays to be ready.
     // It's ok to wait, because:
     // 1. A new thread is created to handle the async privacy mode.
@@ -582,6 +614,7 @@ impl PrivacyMode for PrivacyModeImpl {
             bail!(NO_PHYSICAL_DISPLAYS);
         }
 
+        let native_resolution = self.native_resolution();
         let is_async_mode = self.is_async_privacy_mode();
         let mut guard = TurnOnGuard {
             privacy_mode: self,
@@ -598,12 +631,23 @@ impl PrivacyMode for PrivacyModeImpl {
         let primary_display_name = guard.set_primary_display()?;
         guard.disable_physical_displays()?;
         Self::commit_change_display(CDS_RESET)?;
-        // Explicitly set the resolution(virtual display) to 1920x1080.
-        allow_err!(crate::platform::change_resolution(
-            &primary_display_name,
-            1920,
-            1080
-        ));
+        let is_native = native_resolution.map_or(false, |(w, h)| {
+            match crate::platform::change_resolution(&primary_display_name, w, h) {
+                Ok(()) => true,
+                Err(e) => {
+                    log::warn!("Failed to match the physical resolution {}x{}: {}", w, h, e);
+                    false
+                }
+            }
+        });
+        if !is_native {
+            // Explicitly set the resolution(virtual display) to 1920x1080.
+            allow_err!(crate::platform::change_resolution(
+                &primary_display_name,
+                1920,
+                1080
+            ));
+        }
         let reg_connectivity_2 = reg_display_settings::read_reg_connectivity()?;
 
         let registry =
