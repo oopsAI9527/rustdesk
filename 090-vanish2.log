@@ -1,0 +1,74 @@
+[1797504563.865] KWIN_ACK_RECV #1
+[1797504564.366] KWIN_ACK_RECV #2
+-- 00-on: 0
+### A: dialog open 45 s, no keys
+-- A-1: 2.7844e-05
+-- A-2: 2.7844e-05
+-- A-3: 2.7844e-05
+-- A-4: 2.7844e-05
+-- A-5: 2.7844e-05
+-- A-6: 2.7844e-05
+-- A-7: 2.7844e-05
+-- A-8: 2.7844e-05
+-- A-9: 2.7844e-05
+-- A-10: 2.7844e-05
+-- A-11: 2.7844e-05
+-- A-12: 2.7844e-05
+-- A-13: 2.7844e-05
+-- A-14: 2.7844e-05
+-- A-15: 2.57939e-05
+-- A-closed: 0
+### B: dialog + focus + space, 60 s
+-- B-dialog: 2.7844e-05
+focus heading Share “Virtual-2” False
+-- B-1: 2.7844e-05
+-- B-2: 2.7844e-05
+-- B-3: 2.7844e-05
+-- B-4: 2.7844e-05
+-- B-5: 2.7844e-05
+-- B-6: 2.7844e-05
+-- B-7: 2.7844e-05
+-- B-8: 2.7844e-05
+-- B-9: 2.7844e-05
+-- B-10: 2.7844e-05
+-- B-11: 2.7844e-05
+-- B-12: 2.7844e-05
+-- B-13: 2.57939e-05
+-- B-14: 2.57939e-05
+-- B-15: 0
+-- B-16: 0
+-- B-17: 0
+-- B-18: 0
+-- B-19: 0
+-- B-20: 0
+[application] 'xdg-desktop-portal-kde'
+nodes 1
+PORTAL CreateSession 0
+PORTAL SelectSources 0
+PORTAL Start None
+STREAMS []
+Dec 17 10:50:29.259070 archlinux systemd[3795]: Listening on Virtual Machine and Container Registration Service Socket.
+Dec 17 10:50:33.735845 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "0x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:50:33.735866 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "1920x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:50:33.862816 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:50:33.862832 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:50:33.862838 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:50:33.863347 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:50:33.863360 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:50:33.863364 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:50:41.241811 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:50:41.241978 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:50:41.241986 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:50:41.242575 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 7 op:2
+Dec 17 10:50:51.405760 archlinux systemd[3795]: Closed Virtual Machine and Container Registration Service Socket.
+Dec 17 10:51:33.852868 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:51:33.852880 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:51:33.854554 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 12 op:4
+Dec 17 10:51:33.854568 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 12 op:7
+Dec 17 10:52:04.511208 archlinux systemd[3866]: Listening on Virtual Machine and Container Registration Service Socket.
+[1797504559.856] output Virtual-2 (65) covered
+[1797504562.864] KWIN_ACK 0/2 in 3.007591931s
+[1797504562.864] BLACKOUT_DONE in 3.008270993s
+[1797504563.865] KWIN_ACK_RECV #1
+[1797504564.366] KWIN_ACK_RECV #2
+exit=0 10:52:05
