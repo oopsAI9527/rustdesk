@@ -1,0 +1,64 @@
+### C: current probe
+-- C-on: 0
+kde-z-C-cap.png mean=0.0370905
+-- C-dialog: 2.7844e-05
+focus heading Share “Virtual-2” False
+-- C-dumped: 2.7844e-05
+Cannot find 'org.kde.osdService.volumeChanged' in object /org/kde/osdService at org.kde.plasmashell
+-- C-osd: 2.7844e-05
+-- C-n1: 2.7844e-05
+-- C-n2: 2.7844e-05
+-- C-n3: 2.7844e-05
+-- C-n4: 2.7844e-05
+-- C-n5: 2.7844e-05
+-- C-n6: 2.7844e-05
+-- C-n7: 2.7844e-05
+-- C-n8: 2.7844e-05
+-- C-n9: 2.7844e-05
+-- C-n10: 2.7844e-05
+-- C-n11: 2.7844e-05
+-- C-n12: 2.57939e-05
+-- C-end: 2.57939e-05
+[1797504793.933] KWIN_ACK 0/2 in 3.01016344s
+[1797504793.933] BLACKOUT_DONE in 3.010799096s
+[1797504794.934] KWIN_ACK_RECV #1
+[1797504795.435] KWIN_ACK_RECV #2
+### D: round-1 probe binary
+-- D-on: 0
+kde-z-D-cap.png mean=0.0370905
+-- D-dialog: 2.7844e-05
+focus heading Share “Virtual-2” False
+-- D-dumped: 2.7844e-05
+Cannot find 'org.kde.osdService.volumeChanged' in object /org/kde/osdService at org.kde.plasmashell
+-- D-osd: 2.7844e-05
+-- D-n1: 2.7844e-05
+-- D-n2: 2.7844e-05
+-- D-n3: 2.7844e-05
+-- D-n4: 2.7844e-05
+-- D-n5: 2.7844e-05
+-- D-n6: 2.7844e-05
+-- D-n7: 2.7844e-05
+-- D-n8: 2.7844e-05
+-- D-n9: 2.7844e-05
+-- D-n10: 2.7844e-05
+-- D-n11: 2.7844e-05
+-- D-n12: 2.57939e-05
+-- D-end: 0.056868
+[1797504872.181] BLACKOUT_DONE in 795.569µs
+[1797504942.387] kwin script unloaded: true
+[1797504942.387] RESTORE_DONE in 5.319602ms
+[1797504942.387] OK
+Dec 17 10:53:14.433574 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:53:14.433790 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:53:18.240308 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "0x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:53:18.240332 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "1920x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:53:30.165656 archlinux systemd[495]: Started dbus-:1.2-org.freedesktop.Notifications@8.service.
+Dec 17 10:54:30.153417 archlinux plasma_waitforname[4121]: WaitForName: Service was not registered within timeout
+Dec 17 10:54:30.154970 archlinux systemd[495]: dbus-:1.2-org.freedesktop.Notifications@8.service: Main process exited, code=exited, status=1/FAILURE
+Dec 17 10:54:30.154987 archlinux systemd[495]: dbus-:1.2-org.freedesktop.Notifications@8.service: Failed with result 'exit-code'.
+Dec 17 10:54:32.681335 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe-r1 layer=9
+Dec 17 10:54:32.681418 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe-r1 layer=9
+Dec 17 10:54:40.541626 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "0x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:54:40.541648 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "1920x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:54:52.598096 archlinux systemd[495]: Started dbus-:1.2-org.freedesktop.Notifications@9.service.
+exit=0 10:55:46
