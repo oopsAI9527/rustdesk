@@ -1,0 +1,158 @@
+shot kde-01-base: mean=0.0567273
+kde-cap-01-base.png mean=0.0369987
+### A: overlay + script, 70 s
+[1797502991.399] mode=kwin secs=70 restore=true pid=956
+[1797502991.399] globals: wl_compositorv6 zwp_tablet_manager_v2v2 zwp_keyboard_shortcuts_inhibit_manager_v1v1 xdg_session_manager_v1v1 zxdg_decoration_manager_v1v2 wp_viewporterv1 wp_security_context_manager_v1v1 wp_fractional_scale_manager_v1v1 wl_shmv2 wl_seatv11 zwp_pointer_gestures_v1v3 zwp_pointer_constraints_v1v1 zwp_relative_pointer_manager_v1v1 wl_data_device_managerv3 ext_data_control_manager_v1v1 wp_cursor_shape_manager_v1v2 zwp_primary_selection_device_manager_v1v1 org_kde_kwin_idlev1 zwp_idle_inhibit_manager_v1v1 ext_idle_notifier_v1v2 org_kde_plasma_shellv8 org_kde_kwin_appmenu_managerv2 org_kde_kwin_server_decoration_palette_managerv1 org_kde_plasma_window_managementv21 org_kde_plasma_virtual_desktop_managementv4 org_kde_plasma_activation_feedbackv1 org_kde_kwin_shadow_managerv2 org_kde_kwin_dpms_managerv1 org_kde_kwin_server_decoration_managerv1 kde_output_management_v2v22 kde_output_device_registry_v2v26 zxdg_output_manager_v1v3 wl_subcompositorv1 zxdg_exporter_v2v1 zxdg_importer_v2v1 xdg_activation_v1v1 kde_lockscreen_overlay_v1v1 wp_content_type_manager_v1v1 wp_tearing_control_manager_v1v1 xdg_toplevel_drag_manager_v1v1 xdg_toplevel_icon_manager_v1v1 kde_screen_edge_manager_v1v1 wp_presentationv2 wp_color_manager_v1v3 xdg_wm_dialog_v1v1 kde_external_brightness_v1v3 wp_alpha_modifier_v1v1 wl_fixesv1 wp_fifo_manager_v1v1 wp_single_pixel_buffer_manager_v1v1 xdg_toplevel_tag_manager_v1v1 wp_color_representation_manager_v1v1 wp_pointer_warp_v1v1 ext_background_effect_manager_v1v1 org_kde_kwin_fake_inputv6 zwp_linux_dmabuf_v1v6 xdg_wm_basev6 zwlr_layer_shell_v1v5 org_kde_kwin_keystatev5 wl_outputv4 wl_outputv4 wp_drm_lease_device_v1v1 wp_drm_lease_device_v1v1 kde_output_order_v1v1 wp_linux_drm_syncobj_manager_v1v1 zwp_text_input_manager_v2v1 zwp_text_input_manager_v3v2 zkde_screencast_unstable_v1v6 xdg_system_bell_v1v1
+[1797502991.401] kwin: Version
+[1797502991.401] kwin: KWin version: 6.8.4
+[1797502991.401] kwin: Qt Version: 6.12.1
+[1797502991.401] kwin: Qt compile version: 6.12.1
+[1797502991.402] kwin script id 0
+[1797502991.403] overlay on output 64 configured 1920x1080
+[1797502991.403] overlay on output 65 configured 1024x768
+[1797502991.403] output Virtual-1 (64) covered
+[1797502991.403] output Virtual-2 (65) covered
+[1797502991.403] BLACKOUT_DONE in 301.125µs
+shot kde-02-on: mean=0
+kde-cap-02-on.png mean=0.0369987
+portal ScreenCast while on:
+cards [('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('label', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('check box', 'Virtual-2'), ('button', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Share “Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)”'), ('label', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('button', 'Virtual-2'), ('heading', 'Share “Virtual-2”')]
+focus heading Share “Virtual-2” False
+buttons [('button', 'Remove'), ('button', 'Remove'), ('button', 'Clear search'), ('button', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('button', 'Share full Workspace'), ('button', 'Share region'), ('button', 'Share virtual screen')]
+PORTAL CreateSession 0
+PORTAL SelectSources 0
+[application] 'xdg-desktop-portal-kde'
+  [frame] 'Screen Sharing Requested'
+    [filler] ''
+      [filler] ''
+        [separator] ''
+        [filler] ''
+          [heading] 'Choose a screen to share with an unidentifiable application:'
+          [label] 'Only share anything if you know which application made the request.'
+          [filler] ''
+            [check box] 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'
+              [label] 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'
+              [button] 'Remove'
+            [check box] 'Virtual-2'
+              [label] 'Virtual-2'
+              [button] 'Remove'
+            [text] 'Search'
+              [button] 'Clear search'
+        [separator] ''
+        [panel] ''
+          [filler] ''
+            [button] 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'
+              [heading] 'Share “Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)”'
+              [label] ''
+              [label] 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'
+              [label] ''
+              [label] 'Resolution:'
+              [combo box] '1920 × 1080'
+                [text] ''
+            [button] 'Share full Workspace'
+              [label] 'Share full Workspace'
+              [label] 'Share the entire workspace across all screens'
+              [label] 'Resolution:'
+              [combo box] '1920 × 1080'
+                [text] ''
+            [button] 'Share region'
+              [label] 'Share region'
+              [label] 'Crops a specific area of your screens'
+              [label] 'Resolution:'
+              [combo box] '1920 × 1080'
+                [text] ''
+            [button] 'Share virtual screen'
+              [label] 'Share virtual screen'
+              [label] 'Create a virtual screen, then share'
+              [label] 'Resolution:'
+              [combo box] '1920 × 1080'
+                [text] ''
+            [separator] ''
+            [label] 'Windows'
+            [separator] ''
+          [scroll bar] ''
+          [scroll bar] ''
+        [separator] ''
+        [filler] ''
+          [filler] ''
+          [filler] ''
+            [check box] 'Allow the application to do this without asking next time'
+          [panel] ''
+nodes 57
+Cannot find 'org.kde.osdService.volumeChanged' in object /org/kde/osdService at org.kde.plasmashell
+shot kde-03-osd: mean=2.7844e-05
+Failed to show notification: Error calling StartServiceByName for org.freedesktop.Notifications: Timeout was reached
+shot kde-03b-critical: mean=0.0567273
+typed through overlay: hello privacy
+shot kde-04-fullscreen: mean=0.178957
+kde-cap-04-fullscreen.png mean=0.116711
+lock screen while on:
+shot kde-04b-locked: mean=0.530556
+shot kde-04c-unlocked: mean=0.178957
+Dec 17 10:23:11 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:23:11 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+[1797502991.399] mode=kwin secs=70 restore=true pid=956
+[1797502991.399] globals: wl_compositorv6 zwp_tablet_manager_v2v2 zwp_keyboard_shortcuts_inhibit_manager_v1v1 xdg_session_manager_v1v1 zxdg_decoration_manager_v1v2 wp_viewporterv1 wp_security_context_manager_v1v1 wp_fractional_scale_manager_v1v1 wl_shmv2 wl_seatv11 zwp_pointer_gestures_v1v3 zwp_pointer_constraints_v1v1 zwp_relative_pointer_manager_v1v1 wl_data_device_managerv3 ext_data_control_manager_v1v1 wp_cursor_shape_manager_v1v2 zwp_primary_selection_device_manager_v1v1 org_kde_kwin_idlev1 zwp_idle_inhibit_manager_v1v1 ext_idle_notifier_v1v2 org_kde_plasma_shellv8 org_kde_kwin_appmenu_managerv2 org_kde_kwin_server_decoration_palette_managerv1 org_kde_plasma_window_managementv21 org_kde_plasma_virtual_desktop_managementv4 org_kde_plasma_activation_feedbackv1 org_kde_kwin_shadow_managerv2 org_kde_kwin_dpms_managerv1 org_kde_kwin_server_decoration_managerv1 kde_output_management_v2v22 kde_output_device_registry_v2v26 zxdg_output_manager_v1v3 wl_subcompositorv1 zxdg_exporter_v2v1 zxdg_importer_v2v1 xdg_activation_v1v1 kde_lockscreen_overlay_v1v1 wp_content_type_manager_v1v1 wp_tearing_control_manager_v1v1 xdg_toplevel_drag_manager_v1v1 xdg_toplevel_icon_manager_v1v1 kde_screen_edge_manager_v1v1 wp_presentationv2 wp_color_manager_v1v3 xdg_wm_dialog_v1v1 kde_external_brightness_v1v3 wp_alpha_modifier_v1v1 wl_fixesv1 wp_fifo_manager_v1v1 wp_single_pixel_buffer_manager_v1v1 xdg_toplevel_tag_manager_v1v1 wp_color_representation_manager_v1v1 wp_pointer_warp_v1v1 ext_background_effect_manager_v1v1 org_kde_kwin_fake_inputv6 zwp_linux_dmabuf_v1v6 xdg_wm_basev6 zwlr_layer_shell_v1v5 org_kde_kwin_keystatev5 wl_outputv4 wl_outputv4 wp_drm_lease_device_v1v1 wp_drm_lease_device_v1v1 kde_output_order_v1v1 wp_linux_drm_syncobj_manager_v1v1 zwp_text_input_manager_v2v1 zwp_text_input_manager_v3v2 zkde_screencast_unstable_v1v6 xdg_system_bell_v1v1
+[1797502991.401] kwin: Version
+[1797502991.401] kwin: KWin version: 6.8.4
+[1797502991.401] kwin: Qt Version: 6.12.1
+[1797502991.401] kwin: Qt compile version: 6.12.1
+[1797502991.402] kwin script id 0
+[1797502991.403] overlay on output 64 configured 1920x1080
+[1797502991.403] overlay on output 65 configured 1024x768
+[1797502991.403] output Virtual-1 (64) covered
+[1797502991.403] output Virtual-2 (65) covered
+[1797502991.403] BLACKOUT_DONE in 301.125µs
+[1797503061.476] kwin script unloaded: true
+[1797503061.476] RESTORE_DONE in 5.736706ms
+[1797503061.476] OK
+shot kde-05-restored: mean=0.178957
+### B: kill -9
+shot kde-06-on2: mean=0
+shot kde-07-killed: mean=0.0568148
+[1797503160.629] mode=kwin-unload secs=30 restore=true pid=1363
+[1797503160.630] kwin script unloaded: true
+[1797503160.630] OK
+### C: overlay without exclusion (control)
+kde-cap-08-noscript.png mean=0
+[1797503160.844] mode=kwin-noscript secs=15 restore=true pid=1382
+[1797503160.844] globals: wl_compositorv6 zwp_tablet_manager_v2v2 zwp_keyboard_shortcuts_inhibit_manager_v1v1 xdg_session_manager_v1v1 zxdg_decoration_manager_v1v2 wp_viewporterv1 wp_security_context_manager_v1v1 wp_fractional_scale_manager_v1v1 wl_shmv2 wl_seatv11 zwp_pointer_gestures_v1v3 zwp_pointer_constraints_v1v1 zwp_relative_pointer_manager_v1v1 wl_data_device_managerv3 ext_data_control_manager_v1v1 wp_cursor_shape_manager_v1v2 zwp_primary_selection_device_manager_v1v1 org_kde_kwin_idlev1 zwp_idle_inhibit_manager_v1v1 ext_idle_notifier_v1v2 org_kde_plasma_shellv8 org_kde_kwin_appmenu_managerv2 org_kde_kwin_server_decoration_palette_managerv1 org_kde_plasma_window_managementv21 org_kde_plasma_virtual_desktop_managementv4 org_kde_plasma_activation_feedbackv1 org_kde_kwin_shadow_managerv2 org_kde_kwin_dpms_managerv1 org_kde_kwin_server_decoration_managerv1 kde_output_management_v2v22 kde_output_device_registry_v2v26 zxdg_output_manager_v1v3 wl_subcompositorv1 zxdg_exporter_v2v1 zxdg_importer_v2v1 xdg_activation_v1v1 kde_lockscreen_overlay_v1v1 wp_content_type_manager_v1v1 wp_tearing_control_manager_v1v1 xdg_toplevel_drag_manager_v1v1 xdg_toplevel_icon_manager_v1v1 kde_screen_edge_manager_v1v1 wp_presentationv2 wp_color_manager_v1v3 xdg_wm_dialog_v1v1 kde_external_brightness_v1v3 wp_alpha_modifier_v1v1 wl_fixesv1 wp_fifo_manager_v1v1 wp_single_pixel_buffer_manager_v1v1 xdg_toplevel_tag_manager_v1v1 wp_color_representation_manager_v1v1 wp_pointer_warp_v1v1 ext_background_effect_manager_v1v1 org_kde_kwin_fake_inputv6 zwp_linux_dmabuf_v1v6 xdg_wm_basev6 zwlr_layer_shell_v1v5 org_kde_kwin_keystatev5 wl_outputv4 wl_outputv4 wp_drm_lease_device_v1v1 wp_drm_lease_device_v1v1 kde_output_order_v1v1 wp_linux_drm_syncobj_manager_v1v1 zwp_text_input_manager_v2v1 zwp_text_input_manager_v3v2 zkde_screencast_unstable_v1v6 xdg_system_bell_v1v1
+[1797503160.844] overlay on output 64 configured 1920x1080
+[1797503160.844] overlay on output 65 configured 1024x768
+[1797503160.844] output Virtual-1 (64) covered
+[1797503160.844] output Virtual-2 (65) covered
+[1797503160.844] BLACKOUT_DONE in 232.066µs
+[1797503175.853] RESTORE_DONE in 339.896µs
+[1797503175.853] OK
+### D: input grab
+GRAB physical before grab: 2 events (expect >0)
+GRAB physical while grabbed: 0 new (expect 0)
+GRAB own uinput while grabbed: 4 (expect 4)
+GRAB foreign uinput while grabbed: 0 (expect 0)
+GRAB physical after release: 2 new (expect >0)
+[1797503185.482] mode=grab secs=25 restore=true pid=1468
+[1797503185.483] GRABBED /dev/input/event4 'VirtualPS/2 VMware VMMouse' virtual=false released_keys=0
+[1797503185.483] GRABBED /dev/input/event3 'VirtualPS/2 VMware VMMouse' virtual=false released_keys=0
+[1797503185.491] GRABBED /dev/input/event1 'AT Translated Set 2 keyboard' virtual=false released_keys=1
+[1797503185.510] GRAB_READY 3 devices
+[1797503196.731] GRABBED /dev/input/event5 'Some Other Keyboard' virtual=true released_keys=0
+[1797503211.095] GRAB_RELEASED
+[1797503211.095] OK
+ADD /dev/input/event4 'VirtualPS/2 VMware VMMouse'
+ADD /dev/input/event3 'VirtualPS/2 VMware VMMouse'
+ADD /dev/input/event2 'PC Speaker'
+ADD /dev/input/event1 'AT Translated Set 2 keyboard'
+ADD /dev/input/event0 'Power Button'
+ADD /dev/input/event5 'RustDesk UInput Keyboard'
+DEL /dev/input/event5
+ADD /dev/input/event5 'Some Other Keyboard'
+DEL /dev/input/event5
+      2 'RustDesk UInput Keyboard' 1 44 1
+      2 'RustDesk UInput Keyboard' 1 44 0
+      1 'AT Translated Set 2 keyboard' 1 46 1
+      1 'AT Translated Set 2 keyboard' 1 46 0
+      1 'AT Translated Set 2 keyboard' 1 42 1
+      1 'AT Translated Set 2 keyboard' 1 42 0
+      1 'AT Translated Set 2 keyboard' 1 30 1
+      1 'AT Translated Set 2 keyboard' 1 30 0
+exit=0 10:27:00
