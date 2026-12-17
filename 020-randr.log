@@ -1,0 +1,73 @@
+[1797502862.213] mode=x11-dump secs=30 restore=true pid=1453
+[1797502862.213] randr 1.5
+[1797502862.213] vendor=The X.Org Foundation xwayland=false
+[1797502862.214] crtc 62 size 1024 len 1024 all_zero false r[last]=Some(65472)
+[1797502862.214] OK
+### base
+CRC samples=161 unique=4 top=     75 0xd97df9c3      54 0x0148d7c3      32 0xc4bab80d 
+x11-cap-01-base.png mean=0.202349
+### A: RandR zero, restore
+[1797502866.316] mode=x11 secs=20 restore=true pid=1555
+[1797502866.316] randr 1.5
+[1797502866.316] vendor=The X.Org Foundation xwayland=false
+[1797502866.316] crtc 62 saved (size 1024), now blacking
+[1797502866.324] BLACKOUT_DONE in 7.967762ms
+CRC samples=165 unique=2 top=    165 0x4c4126bf       1  
+x11-cap-02-on.png mean=0.202356
+other gamma writer mid-way:
+CRC samples=44 unique=2 top=     44 0x4c4126bf       1  
+CRC samples=99 unique=2 top=     99 0x4c4126bf       1  
+[1797502866.316] mode=x11 secs=20 restore=true pid=1555
+[1797502866.316] randr 1.5
+[1797502866.316] vendor=The X.Org Foundation xwayland=false
+[1797502866.316] crtc 62 saved (size 1024), now blacking
+[1797502866.324] BLACKOUT_DONE in 7.967762ms
+[1797502874.332] crtc 62 was rewritten by someone, re-saving
+[1797502886.370] RESTORE_DONE in 17.030292ms
+[1797502886.370] OK
+CRC samples=161 unique=5 top=     54 0x969acc50      53 0xb296de37      53 0xae34eefd 
+### B: kill -9 then repair
+CRC samples=166 unique=2 top=    166 0x4c4126bf       1  
+[1797502908.341] mode=x11-dump secs=30 restore=true pid=2083
+[1797502908.341] randr 1.5
+[1797502908.341] vendor=The X.Org Foundation xwayland=false
+[1797502908.341] crtc 62 size 1024 len 1024 all_zero true r[last]=Some(0)
+[1797502908.341] OK
+[1797502908.842] mode=x11-repair secs=30 restore=true pid=2105
+[1797502908.843] randr 1.5
+[1797502908.843] vendor=The X.Org Foundation xwayland=false
+[1797502908.847] repaired crtc 62
+[1797502908.847] OK
+CRC samples=160 unique=5 top=     53 0x9ac65778      53 0x47cc662b      53 0x3b3729f7 
+### C: input grab
+GRAB physical before grab: 2 events (expect >0)
+GRAB physical while grabbed: 0 new (expect 0)
+GRAB own uinput while grabbed: 4 (expect 4)
+GRAB foreign uinput while grabbed: 0 (expect 0)
+GRAB physical after release: 2 new (expect >0)
+[1797502917.651] mode=grab secs=25 restore=true pid=2223
+[1797502917.651] GRABBED /dev/input/event4 'VirtualPS/2 VMware VMMouse' virtual=false released_keys=0
+[1797502917.651] GRABBED /dev/input/event3 'VirtualPS/2 VMware VMMouse' virtual=false released_keys=0
+[1797502917.658] GRABBED /dev/input/event1 'AT Translated Set 2 keyboard' virtual=false released_keys=1
+[1797502917.666] GRAB_READY 3 devices
+[1797502928.917] GRABBED /dev/input/event5 'Some Other Keyboard' virtual=true released_keys=0
+[1797502943.383] GRAB_RELEASED
+[1797502943.383] OK
+ADD /dev/input/event4 'VirtualPS/2 VMware VMMouse'
+ADD /dev/input/event3 'VirtualPS/2 VMware VMMouse'
+ADD /dev/input/event2 'PC Speaker'
+ADD /dev/input/event1 'AT Translated Set 2 keyboard'
+ADD /dev/input/event0 'Power Button'
+ADD /dev/input/event5 'RustDesk UInput Keyboard'
+DEL /dev/input/event5
+ADD /dev/input/event5 'Some Other Keyboard'
+DEL /dev/input/event5
+      2 'RustDesk UInput Keyboard' 1 44 1
+      2 'RustDesk UInput Keyboard' 1 44 0
+      1 'AT Translated Set 2 keyboard' 1 46 1
+      1 'AT Translated Set 2 keyboard' 1 46 0
+      1 'AT Translated Set 2 keyboard' 1 42 1
+      1 'AT Translated Set 2 keyboard' 1 42 0
+      1 'AT Translated Set 2 keyboard' 1 30 1
+      1 'AT Translated Set 2 keyboard' 1 30 0
+exit=0 10:22:32
