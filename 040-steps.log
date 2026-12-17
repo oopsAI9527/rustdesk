@@ -1,0 +1,66 @@
+-- 01-on: 0
+script=-1
+Object path was not valid: '/Scripting/Script-1'
+Started [systemd-run] bash -c "dbus-send --session --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript string:kdbg; id=\$(dbus-send --session --print-reply=literal --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript string:/tmp/kdbg.js string:kdbg | awk \"{print \\\$2}\")
+-- 02-dialog: 0.522072
+script=-1
+Object path was not valid: '/Scripting/Script-1'
+Started [systemd-run] bash -c "dbus-send --session --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript string:kdbg; id=\$(dbus-send --session --print-reply=literal --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript string:/tmp/kdbg.js string:kdbg | awk \"{print \\\$2}\")
+cards [('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('label', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('check box', 'Virtual-2'), ('button', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Share “Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)”'), ('label', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('button', 'Virtual-2'), ('heading', 'Share “Virtual-2”')]
+focus heading Share “Virtual-2” False
+-- 03-focus: 0.530546
+-- 04-space: 0.530556
+buttons [('button', 'Remove'), ('button', 'Remove'), ('button', 'Clear search'), ('button', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('button', 'Virtual-2'), ('button', 'Share full Workspace'), ('button', 'Share region'), ('button', 'Share virtual screen')]
+press Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+-- 05-share: 0.530546
+PORTAL CreateSession 0
+PORTAL SelectSources 0
+PORTAL Start 0
+STREAMS [(54, {dbus.String('mapping_id'): dbus.String('Virtual-1', variant_level=1), dbus.String('pipewire-serial'): dbus.UInt64(89, variant_level=1), dbus.String('position'): dbus.Struct((dbus.Int32(0), dbus.Int32(0)), signature=None, variant_level=1), dbus.String('size'): dbus.Struct((dbus.Int32(1920), dbus.Int32(1080)), signature=None, variant_level=1), dbus.String('source_type'): dbus.UInt32(1, variant_level=1)})]
+CAST 1 
+kde-pcast2.png mean=0.530546
+script=-1
+Object path was not valid: '/Scripting/Script-1'
+Started [systemd-run] bash -c "dbus-send --session --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript string:kdbg; id=\$(dbus-send --session --print-reply=literal --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript string:/tmp/kdbg.js string:kdbg | awk \"{print \\\$2}\")
+Cannot find 'org.kde.osdService.volumeChanged' in object /org/kde/osdService at org.kde.plasmashell
+-- 06-osd: 0.530556
+-- 07-notify: 0.530546
+script=-1
+Object path was not valid: '/Scripting/Script-1'
+Started [systemd-run] bash -c "dbus-send --session --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript string:kdbg; id=\$(dbus-send --session --print-reply=literal --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript string:/tmp/kdbg.js string:kdbg | awk \"{print \\\$2}\")
+Dec 17 10:31:46.686636 archlinux kwin_wayland[530]: KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":890,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":504,"y":292,"w":911,"h":496,"out":"Virtual-1","desk":1,"all":false,"act
+Dec 17 10:31:46.686701 archlinux kwin_wayland[530]: KDBG outputs Virtual-1@{"x":0,"y":0,"width":1920,"height":1080,"left":0,"top":0,"right":1920,"bottom":1080} Virtual-2@{"x":1920,"y":0,"width":1024,"height":768,"left":1920,"top":0,"right":2944,"bott
+Dec 17 10:31:46.686718 archlinux kwin_wayland[530]: KDBG active ~ : bash — Konsole desk Desktop 1 act 0fcd6e7e-96cf-400d-88f8-0ed08270c724
+Dec 17 10:31:54.855356 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "0x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:31:54.855371 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "1920x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:31:54.944695 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -116 no global 57 any more
+Dec 17 10:31:54.944711 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -116 no global 51 any more
+Dec 17 10:31:54.954163 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:31:54.954179 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:31:54.954185 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:31:54.956660 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:31:54.956670 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:31:54.956676 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:31:59.177380 archlinux kscreenlocker_greet[1863]: Property passwordField for Qt::ItemDataRole(259) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x561d04623a10)) has no notify signal
+Dec 17 10:31:59.177406 archlinux kscreenlocker_greet[1863]: Property type for Qt::ItemDataRole(257) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x561d04623a10)) has no notify signal
+Dec 17 10:31:59.177411 archlinux kscreenlocker_greet[1863]: Property expectingPrompt for Qt::ItemDataRole(260) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x561d04623a10)) has no notify signal
+Dec 17 10:31:59.177415 archlinux kscreenlocker_greet[1863]: Property tooltip for Qt::ItemDataRole(261) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x561d04623a10)) has no notify signal
+Dec 17 10:31:59.177419 archlinux kscreenlocker_greet[1863]: Property iconName for Qt::ItemDataRole(258) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x561d04623a10)) has no notify signal
+Dec 17 10:31:59.177424 archlinux kscreenlocker_greet[1863]: Property enabled for Qt::UserRole at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x561d04623a10)) has no notify signal
+Dec 17 10:31:59.177429 archlinux kscreenlocker_greet[1863]: Property showPrompt for Qt::ItemDataRole(262) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x561d04623a10)) has no notify signal
+Dec 17 10:31:59.335453 archlinux kwin_wayland[530]: Input method is trying to show itself but without a context. Aborting.
+Dec 17 10:31:59.335470 archlinux kwin_wayland[530]: Input method is trying to show itself but without a context. Aborting.
+Dec 17 10:32:03.812472 archlinux kwin_wayland[530]: AtSpiAdaptor::applicationInterface does not implement "GetApplicationBusAddress" "/org/a11y/atspi/accessible/root"
+Dec 17 10:32:03.812487 archlinux xdg-desktop-portal-kde[703]: AtSpiAdaptor::applicationInterface does not implement "GetApplicationBusAddress" "/org/a11y/atspi/accessible/root"
+Dec 17 10:32:09.369153 archlinux xdg-desktop-portal-kde[703]: AtSpiAdaptor::applicationInterface does not implement "GetApplicationBusAddress" "/org/a11y/atspi/accessible/root"
+Dec 17 10:32:09.369173 archlinux kwin_wayland[530]: AtSpiAdaptor::applicationInterface does not implement "GetApplicationBusAddress" "/org/a11y/atspi/accessible/root"
+Dec 17 10:32:09.467672 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:32:09.467692 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:32:09.467710 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:32:09.467903 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:32:09.468047 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 7 op:4
+Dec 17 10:32:09.468052 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 14 op:4
+Dec 17 10:32:09.468057 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 7 op:7
+Dec 17 10:32:09.468061 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 14 op:7
+Dec 17 10:32:09.468235 archlinux systemd[495]: Started dbus-:1.2-org.freedesktop.Notifications@2.service.
+exit=1 10:32:55
