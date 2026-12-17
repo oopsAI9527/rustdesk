@@ -1,0 +1,46 @@
+528 /usr/bin/kwin_wayland_wrapper --xwayland
+530 /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :1 --xwayland-initfd 11 --xwayland-init-display :2 --xwayland-xauthority /run/user/1000/xauth_gVmhmp --xwayland
+Dec 17 10:21:43 archlinux systemd[495]: plasma-plasmashell.service: Scheduled restart job, restart counter is at 2.
+Dec 17 10:21:44 archlinux plasmashell[718]: starting invalid corona "org.kde.plasma.desktop"
+Dec 17 10:21:44 archlinux systemd[495]: plasma-plasmashell.service: Main process exited, code=exited, status=1/FAILURE
+Dec 17 10:21:44 archlinux systemd[495]: plasma-plasmashell.service: Failed with result 'exit-code'.
+Dec 17 10:21:44 archlinux systemd[495]: plasma-plasmashell.service: Scheduled restart job, restart counter is at 3.
+Dec 17 10:21:44 archlinux systemd[495]: plasma-plasmashell.service: Start request repeated too quickly.
+Dec 17 10:21:44 archlinux systemd[495]: plasma-plasmashell.service: Failed with result 'start-limit-hit'.
+Dec 17 10:23:36 archlinux systemd[495]: Started [systemd-run] bash -c "qdbus6 org.kde.plasmashell /org/kde/osdService org.kde.osdService.volumeChanged 50 100".
+Service 'org.kde.plasmashell' does not exist.
+:1.0                                         504 startplasma-way alice :1.0          session-1.scope   1       -
+org.freedesktop.Notifications                  - -               -     (activatable) -                 -       -
+org.kde.StatusNotifierWatcher                532 kded6           alice :1.5          user@1000.service -       -
+org.kde.plasmashell.accentColor              532 kded6           alice :1.5          user@1000.service -       -
+### idle overlay, shots every 5 s
+t=6 mean=0
+t=13 mean=0
+t=19 mean=0
+t=25 mean=0
+t=31 mean=0
+t=37 mean=0
+t=43 mean=0
+t=49 mean=0
+t=55 mean=0
+t=61 mean=0
+t=67 mean=0
+t=74 mean=0
+t=80 mean=0
+t=86 mean=0
+Dec 17 10:29:15.774087 archlinux systemd[495]: Started [systemd-run] bash -c "/usr/local/bin/privacy-probe kwin --secs 150".
+Dec 17 10:29:16.292827 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:29:16.292910 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:30:42.021670 archlinux systemd[495]: Started [systemd-run] bash -c "id=\$(dbus-send --session --print-reply=literal --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript string:/tmp/kdbg.js string:kdbg | awk \"{print \\\$2}\"); dbus-send --session --dest=org.kde.KWin /Scripting/Script\$id org.kde.kwin.Script.run; sleep 1; dbus-send --session --dest=org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript string:kdbg".
+[1797503355.788] mode=kwin secs=150 restore=true pid=1659
+[1797503355.790] kwin: Version
+[1797503355.790] kwin: KWin version: 6.8.4
+[1797503355.790] kwin: Qt Version: 6.12.1
+[1797503355.790] kwin: Qt compile version: 6.12.1
+[1797503355.791] kwin script id 0
+[1797503355.792] overlay on output 64 configured 1920x1080
+[1797503355.792] overlay on output 65 configured 1024x768
+[1797503355.792] output Virtual-1 (64) covered
+[1797503355.792] output Virtual-2 (65) covered
+[1797503355.792] BLACKOUT_DONE in 300.656µs
+exit=0 10:30:43
