@@ -1,0 +1,86 @@
+Failed to stop plasma-powerdevil.service: Unit plasma-powerdevil.service not loaded.
+-- 00-unlocked: 0.0568429
+-- 01-on: 0
+script=2
+true
+KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":890,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":504,"y":292,"w":911,"h":496}
+KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":1920,"y":0,"w":1024,"h":768}
+kde-t-cap.png mean=0
+-- 02-after-spectacle: 0
+-- 03-dialog: 2.7844e-05
+script=2
+true
+KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":890,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":504,"y":292,"w":911,"h":496}
+KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":1920,"y":0,"w":1024,"h":768}
+KDBG {"c":"Screen Sharing Requested","rc":"org.freedesktop.impl.portal.desktop.kde","pid":703,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":591,"y":157,"w":738,"h":766}
+cards [('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('label', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('check box', 'Virtual-2'), ('button', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Share “Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)”'), ('label', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('button', 'Virtual-2'), ('heading', 'Share “Virtual-2”')]
+focus heading Share “Virtual-2” False
+-- 04-focus: 2.7844e-05
+-- 05-space: 2.7844e-05
+buttons [('button', 'Remove'), ('button', 'Remove'), ('button', 'Clear search'), ('button', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('button', 'Share full Workspace'), ('button', 'Share region'), ('button', 'Share virtual screen')]
+press Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+-- 06-share: 0
+PORTAL CreateSession 0
+PORTAL SelectSources 0
+PORTAL Start 0
+STREAMS [(58, {dbus.String('mapping_id'): dbus.String('Virtual-1', variant_level=1), dbus.String('pipewire-serial'): dbus.UInt64(113, variant_level=1), dbus.String('position'): dbus.Struct((dbus.Int32
+CAST 1 
+kde-t-pcast.png mean=0
+script=2
+true
+KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":890,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":504,"y":292,"w":911,"h":496}
+KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":1920,"y":0,"w":1024,"h":768}
+-- 07-notify: 0
+-- 08-typed: 0
+-- 09-fullscreen: 2.57939e-05
+script=2
+true
+KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":890,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":504,"y":292,"w":911,"h":496}
+KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":1920,"y":0,"w":1024,"h":768}
+KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":2515,"layer":5,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+[1797503663.468] mode=kwin secs=240 restore=true pid=2210
+[1797503663.470] kwin: Version
+[1797503663.470] kwin: KWin version: 6.8.4
+[1797503663.470] kwin: Qt Version: 6.12.1
+[1797503663.470] kwin: Qt compile version: 6.12.1
+[1797503663.472] kwin script id 1
+[1797503663.472] overlay on output 64 configured 1920x1080
+[1797503663.472] overlay on output 65 configured 1024x768
+[1797503663.472] output Virtual-1 (64) covered
+[1797503663.472] output Virtual-2 (65) covered
+[1797503663.472] BLACKOUT_DONE in 265.579µs
+Dec 17 10:34:30.112780 archlinux kwin_wayland[530]: KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+Dec 17 10:34:30.112789 archlinux kwin_wayland[530]: KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":1920,"y":0,"w":1024,"h":768}
+Dec 17 10:34:33.535618 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "0x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:34:33.535637 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "1920x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:34:33.666204 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:34:33.666225 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:34:33.666230 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:34:33.667361 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:34:33.667376 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:34:33.667381 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:34:41.143302 archlinux kwin_wayland[530]: KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":890,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":504,"y":292,"w":911,"h":496}
+Dec 17 10:34:41.143346 archlinux kwin_wayland[530]: KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+Dec 17 10:34:41.143357 archlinux kwin_wayland[530]: KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":1920,"y":0,"w":1024,"h":768}
+Dec 17 10:34:41.143370 archlinux kwin_wayland[530]: KDBG {"c":"Screen Sharing Requested","rc":"org.freedesktop.impl.portal.desktop.kde","pid":703,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":591,"y":157,"
+Dec 17 10:34:44.891615 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:34:44.891632 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:34:44.891637 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:34:44.892673 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 10 op:2
+Dec 17 10:34:48.426387 archlinux systemd[495]: Started dbus-:1.2-org.freedesktop.Notifications@3.service.
+Dec 17 10:34:48.429839 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:34:48.429855 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:34:48.429967 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 18 op:4
+Dec 17 10:34:48.429972 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 unknown resource 18 op:7
+Dec 17 10:34:56.394847 archlinux kwin_wayland[530]: KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":890,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":504,"y":292,"w":911,"h":496}
+Dec 17 10:34:56.394887 archlinux kwin_wayland[530]: KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+Dec 17 10:34:56.394900 archlinux kwin_wayland[530]: KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":1920,"y":0,"w":1024,"h":768}
+Dec 17 10:35:41.749704 archlinux kwin_wayland[530]: KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":890,"layer":2,"min":false,"hidden":false,"op":1,"excl":false,"x":504,"y":292,"w":911,"h":496}
+Dec 17 10:35:41.749731 archlinux kwin_wayland[530]: KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+Dec 17 10:35:41.749740 archlinux kwin_wayland[530]: KDBG {"c":"","rc":"privacy-probe","pid":2210,"layer":9,"min":false,"hidden":false,"op":1,"excl":false,"x":1920,"y":0,"w":1024,"h":768}
+Dec 17 10:35:41.749749 archlinux kwin_wayland[530]: KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":2515,"layer":5,"min":false,"hidden":false,"op":1,"excl":false,"x":0,"y":0,"w":1920,"h":1080}
+exit=0 10:35:43
