@@ -1,0 +1,74 @@
++ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'
++ sudo tee /etc/udev/rules.d/99-kvm4all.rules
+KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
++ sudo udevadm control --reload-rules
++ sudo udevadm trigger --name-match=kvm
++ sudo apt-get update -q
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+Get:15 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+Get:16 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [977 kB]
+Get:17 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [899 kB]
+Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1315 kB]
+Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+Fetched 14.6 MB in 1s (10.9 MB/s)
+Reading package lists...
++ sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq qemu-system-x86 qemu-utils cloud-image-utils socat imagemagick
++ echo apt=0
+apt=0
++ cd /home/runner/w
++ curl -sfLo base.img https://geo.mirror.pkgbuild.com/images/v20261201.633489/Arch-Linux-x86_64-cloudimg-20261201.633489.qcow2
++ echo '5f4797b16fa8a3eb8a0fcb1bb14ba779e5f229122a23c605715ad43a4d57f361  base.img'
++ sha256sum -c
+base.img: OK
++ qemu-img create -f qcow2 -F qcow2 -b base.img vm.qcow2 60G
+Formatting 'vm.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=64424509440 backing_file=base.img backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
++ ssh-keygen -q -t ed25519 -N '' -f vmkey
++ cat
+++ cat vmkey.pub
++ cloud-localds seed.img user-data
++ set +x
+status: done
+7.3.6-arch1-2
+4
+               total        used        free      shared  buff/cache   available
+Mem:              11           0          11           0           0          11
+pacman=0
+==> Initcpio image generation successful
+(17/18) Reloading system bus configuration...
+(18/18) Updating fontconfig cache...
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/sddm.service'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+1 1000 alice seat0 476  user          tty1 no -
+2 1000 alice -     481  manager       -    no -
+5    0 root  -     1365 user          -    no -
+6    0 root  -     1372 manager-early -    no -
+vkms                  102400  10
+/sys/class/drm/card0 faux_driver
+DISPLAY=:1
+MOZ_ENABLE_WAYLAND=1
+WAYLAND_DISPLAY=wayland-1
+XDG_CURRENT_DESKTOP=Hyprland
+hyprland 0.57.2-5
+aquamarine 0.16.0-1
+CRC samples=180 unique=5 top=     59 0x36fb3f40      55 0xadffdb9a      54 0x497fd016 
+exit=0 10:19:41
