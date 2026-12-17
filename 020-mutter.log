@@ -1,0 +1,133 @@
+[1797502828.073] mode=mutter-dump secs=30 restore=true pid=1320
+[1797502828.075] output id 0 winsys 4294967349 crtc 0 name Virtual-1
+[1797502828.076] crtc id 0 winsys 45 mode 432 gamma len 256 all_zero false last Some(65535)
+[1797502828.076] color manager calibration api: true
+[1797502828.076] OK
+Device ID:     xrandr-Virtual-1
+Profile 1:     icc-4aca8847264f903768bda6fb54ba1394
+connector=Virtual-1
+### base
+CRC samples=167 unique=4 top=     66 0x204b133f      54 0x2ad22f1a      47 0x0ea4dfd3 
+CAST 1
+gnome-cast-01-base.png mean=0.142691
+### A: calibration, identity then Stop
+[1797502833.609] mode=mutter-cal secs=25 restore=true pid=1509
+[1797502833.612] calibration session for Virtual-1 at /org/gnome/Mutter/ColorManager/Calibration/u1 size 256
+[1797502833.612] BLACKOUT_DONE in 2.862007ms
+CRC samples=171 unique=2 top=    171 0x4c4126bf       1  
+CAST 1
+gnome-cast-02-cal-on.png mean=0.142692
+[1797502842.716] mode=mutter-dump secs=30 restore=true pid=1645
+[1797502842.719] output id 0 winsys 4294967349 crtc 0 name Virtual-1
+[1797502842.719] crtc id 0 winsys 45 mode 432 gamma len 256 all_zero true last Some(0)
+[1797502842.719] color manager calibration api: true
+[1797502842.719] OK
+Device ID:     xrandr-Virtual-1
+Profile 1:     icc-4aca8847264f903768bda6fb54ba1394
+[1797502833.609] mode=mutter-cal secs=25 restore=true pid=1509
+[1797502833.612] calibration session for Virtual-1 at /org/gnome/Mutter/ColorManager/Calibration/u1 size 256
+[1797502833.612] BLACKOUT_DONE in 2.862007ms
+[1797502858.759] stop Virtual-1: None
+[1797502858.759] RESTORE_DONE in 622.51µs
+[1797502858.759] OK
+CRC samples=173 unique=5 top=     72 0x44cf2023      55 0xb6f0bfcd      35 0x97544691 
+### B: calibration, Stop only (unprofiled restore check)
+[1797502869.693] mode=mutter-cal secs=6 restore=true pid=1911
+[1797502869.696] calibration session for Virtual-1 at /org/gnome/Mutter/ColorManager/Calibration/u2 size 256
+[1797502869.696] BLACKOUT_DONE in 2.826719ms
+[1797502875.725] stop Virtual-1: None
+[1797502875.725] RESTORE_DONE in 396.003µs
+[1797502875.725] OK
+CRC samples=168 unique=4 top=     67 0xdf0d5275      55 0xfb7ba2bc      46 0x8ee2a5bd 
+[1797502883.413] mode=mutter-dump secs=30 restore=true pid=2067
+[1797502883.416] output id 0 winsys 4294967349 crtc 0 name Virtual-1
+[1797502883.418] crtc id 0 winsys 45 mode 432 gamma len 256 all_zero false last Some(65535)
+[1797502883.418] color manager calibration api: true
+[1797502883.418] OK
+[1797502883.676] mode=mutter-repair secs=30 restore=true pid=2085
+[1797502883.679] OK
+CRC samples=166 unique=5 top=     73 0x4df63945      55 0xdad97aa1      30 0x99dac69e 
+### C: calibration, kill -9
+CRC samples=103 unique=2 top=    103 0x4c4126bf       1  
+CRC samples=167 unique=7 top=     53 0x4aab7041      41 0xb894efaf      37 0x9bb14f56 
+[1797502900.838] mode=mutter-dump secs=30 restore=true pid=2321
+[1797502900.841] output id 0 winsys 4294967349 crtc 0 name Virtual-1
+[1797502900.841] crtc id 0 winsys 45 mode 432 gamma len 256 all_zero false last Some(65535)
+[1797502900.842] color manager calibration api: true
+[1797502900.842] OK
+[1797502901.088] mode=mutter-repair secs=30 restore=true pid=2341
+[1797502901.091] OK
+CRC samples=167 unique=6 top=     55 0x5995e5f9      54 0x2c0ce2f8      36 0x5dd37b55 
+### D: legacy SetCrtcGamma with night light turned on mid-way
+CRC samples=164 unique=2 top=    164 0x4c4126bf       1  
+CAST 1
+gnome-cast-03-legacy-on.png mean=0.142627
+CRC samples=100 unique=17 top=      9 0x3bd35b09       8 0x151f644d       7 0xe567ed61 
+CRC samples=109 unique=4 top=    105 0x4c4126bf       3 0x11ec43da       1 0x1a9fb29e 
+CRC samples=109 unique=3 top=     88 0x4c4126bf      21 0x3866ee50       1  
+CRC samples=112 unique=2 top=    112 0x4c4126bf       1  
+[1797502904.545] mode=mutter-legacy secs=30 restore=true pid=2411
+[1797502904.547] crtc 45 (size 256) non-black, saving and blacking
+[1797502904.548] BLACKOUT_DONE in 2.768326ms
+[1797502913.094] crtc 45 (size 256) non-black, saving and blacking
+[1797502913.596] crtc 45 (size 256) non-black, saving and blacking
+[1797502914.108] crtc 45 (size 256) non-black, saving and blacking
+[1797502914.611] crtc 45 (size 256) non-black, saving and blacking
+[1797502915.616] crtc 45 (size 256) non-black, saving and blacking
+[1797502918.130] crtc 45 (size 256) non-black, saving and blacking
+CRC samples=168 unique=5 top=     73 0xbed2a4e3      38 0x1104e0c8      33 0x4c4126bf 
+### E: calibration while night light is on
+CRC samples=99 unique=2 top=     99 0x4c4126bf       1  
+CRC samples=98 unique=2 top=     98 0x4c4126bf       1  
+CRC samples=114 unique=2 top=    114 0x4c4126bf       1  
+CRC samples=106 unique=2 top=    106 0x4c4126bf       1  
+[1797502937.360] mode=mutter-cal secs=15 restore=true pid=2931
+[1797502937.364] calibration session for Virtual-1 at /org/gnome/Mutter/ColorManager/Calibration/u4 size 256
+[1797502937.364] BLACKOUT_DONE in 3.280344ms
+[1797502952.437] stop Virtual-1: None
+[1797502952.437] RESTORE_DONE in 685.242µs
+[1797502952.437] OK
+CRC samples=168 unique=6 top=     55 0x839b4bdd      47 0x19bcb0a6      36 0x2df5ad0b 
+[1797502964.602] mode=mutter-dump secs=30 restore=true pid=3306
+[1797502964.605] output id 0 winsys 4294967349 crtc 0 name Virtual-1
+[1797502964.605] crtc id 0 winsys 45 mode 432 gamma len 256 all_zero false last Some(65535)
+[1797502964.606] color manager calibration api: true
+[1797502964.606] OK
+### F: XWayland gamma
+[1797502965.175] mode=x11-dump secs=30 restore=true pid=3351
+[1797502965.259] randr 1.5
+[1797502965.259] vendor=The X.Org Foundation xwayland=true
+[1797502965.260] crtc 32 size 256 len 256 all_zero true r[last]=Some(0)
+[1797502965.260] OK
+### G: input grab
+GRAB physical before grab: 2 events (expect >0)
+GRAB physical while grabbed: 0 new (expect 0)
+GRAB own uinput while grabbed: 4 (expect 4)
+GRAB foreign uinput while grabbed: 0 (expect 0)
+GRAB physical after release: 2 new (expect >0)
+[1797502970.975] mode=grab secs=25 restore=true pid=3545
+[1797502970.976] GRABBED /dev/input/event4 'VirtualPS/2 VMware VMMouse' virtual=false released_keys=0
+[1797502970.976] GRABBED /dev/input/event3 'VirtualPS/2 VMware VMMouse' virtual=false released_keys=0
+[1797502970.981] GRABBED /dev/input/event1 'AT Translated Set 2 keyboard' virtual=false released_keys=1
+[1797502970.988] GRAB_READY 3 devices
+[1797502982.249] GRABBED /dev/input/event5 'Some Other Keyboard' virtual=true released_keys=0
+[1797502996.711] GRAB_RELEASED
+[1797502996.711] OK
+ADD /dev/input/event4 'VirtualPS/2 VMware VMMouse'
+ADD /dev/input/event3 'VirtualPS/2 VMware VMMouse'
+ADD /dev/input/event2 'PC Speaker'
+ADD /dev/input/event1 'AT Translated Set 2 keyboard'
+ADD /dev/input/event0 'Power Button'
+ADD /dev/input/event5 'RustDesk UInput Keyboard'
+DEL /dev/input/event5
+ADD /dev/input/event5 'Some Other Keyboard'
+DEL /dev/input/event5
+      2 'RustDesk UInput Keyboard' 1 44 1
+      2 'RustDesk UInput Keyboard' 1 44 0
+      1 'AT Translated Set 2 keyboard' 1 46 1
+      1 'AT Translated Set 2 keyboard' 1 46 0
+      1 'AT Translated Set 2 keyboard' 1 42 1
+      1 'AT Translated Set 2 keyboard' 1 42 0
+      1 'AT Translated Set 2 keyboard' 1 30 1
+      1 'AT Translated Set 2 keyboard' 1 30 0
+exit=0 10:23:26
