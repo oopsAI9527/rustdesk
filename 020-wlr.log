@@ -1,0 +1,63 @@
+### base
+CRC samples=179 unique=10 top=     48 0x153d5f35      42 0x14599734      36 0xe14cd6df 
+sway-cap-01-base.png mean=0.150047
+### A: gamma control, restore by destroy
+[1797502482.874] mode=wlr secs=20 restore=true pid=1798
+[1797502482.874] globals: wl_fixesv1 wl_shmv2 wl_compositorv6 wl_subcompositorv1 wl_data_device_managerv3 zwlr_gamma_control_manager_v1v1 zxdg_output_manager_v1v3 ext_idle_notifier_v1v2 zwp_idle_inhibit_manager_v1v1 zwlr_layer_shell_v1v5 xdg_wm_basev5 zwp_tablet_manager_v2v1 org_kde_kwin_server_decoration_managerv1 zxdg_decoration_manager_v1v1 zwp_relative_pointer_manager_v1v1 zwp_pointer_constraints_v1v1 wp_presentationv2 wp_alpha_modifier_v1v1 zwlr_output_manager_v1v4 zwlr_output_power_manager_v1v1 zwp_input_method_manager_v2v1 zwp_text_input_manager_v3v1 ext_foreign_toplevel_list_v1v1 zwlr_foreign_toplevel_manager_v1v3 ext_session_lock_manager_v1v1 ext_workspace_manager_v1v1 wp_drm_lease_device_v1v1 zwlr_export_dmabuf_manager_v1v1 zwlr_screencopy_manager_v1v3 ext_image_copy_capture_manager_v1v1 ext_output_image_capture_source_manager_v1v1 zwlr_data_control_manager_v1v2 ext_data_control_manager_v1v1 wp_security_context_manager_v1v1 wp_viewporterv1 wp_single_pixel_buffer_manager_v1v1 wp_content_type_manager_v1v1 wp_fractional_scale_manager_v1v1 ext_foreign_toplevel_image_capture_source_manager_v1v1 wp_tearing_control_manager_v1v1 zxdg_exporter_v1v1 zxdg_importer_v1v1 zxdg_exporter_v2v1 zxdg_importer_v2v1 xdg_activation_v1v1 xdg_toplevel_tag_manager_v1v1 wp_cursor_shape_manager_v1v2 wp_color_representation_manager_v1v1 zwp_virtual_keyboard_manager_v1v1 zwlr_virtual_pointer_manager_v1v2 zwp_keyboard_shortcuts_inhibit_manager_v1v1 zwp_pointer_gestures_v1v3 ext_transient_seat_manager_v1v1 wl_seatv9 zwp_primary_selection_device_manager_v1v1 wl_outputv4
+[1797502482.874] output 57 gamma size 256 set to zero
+[1797502482.874] output Virtual-1 (57) covered
+[1797502482.874] BLACKOUT_DONE in 76.395µs
+CRC samples=162 unique=2 top=    162 0x4c4126bf       1  
+sway-cap-02-on.png mean=0.150052
+second client while held:
+[1797502490.753] mode=wlr secs=2 restore=true pid=1938
+[1797502490.753] globals: wl_fixesv1 wl_shmv2 wl_compositorv6 wl_subcompositorv1 wl_data_device_managerv3 zwlr_gamma_control_manager_v1v1 zxdg_output_manager_v1v3 ext_idle_notifier_v1v2 zwp_idle_inhibit_manager_v1v1 zwlr_layer_shell_v1v5 xdg_wm_basev5 zwp_tablet_manager_v2v1 org_kde_kwin_server_decoration_managerv1 zxdg_decoration_manager_v1v1 zwp_relative_pointer_manager_v1v1 zwp_pointer_constraints_v1v1 wp_presentationv2 wp_alpha_modifier_v1v1 zwlr_output_manager_v1v4 zwlr_output_power_manager_v1v1 zwp_input_method_manager_v2v1 zwp_text_input_manager_v3v1 ext_foreign_toplevel_list_v1v1 zwlr_foreign_toplevel_manager_v1v3 ext_session_lock_manager_v1v1 ext_workspace_manager_v1v1 wp_drm_lease_device_v1v1 zwlr_export_dmabuf_manager_v1v1 zwlr_screencopy_manager_v1v3 ext_image_copy_capture_manager_v1v1 ext_output_image_capture_source_manager_v1v1 zwlr_data_control_manager_v1v2 ext_data_control_manager_v1v1 wp_security_context_manager_v1v1 wp_viewporterv1 wp_single_pixel_buffer_manager_v1v1 wp_content_type_manager_v1v1 wp_fractional_scale_manager_v1v1 ext_foreign_toplevel_image_capture_source_manager_v1v1 wp_tearing_control_manager_v1v1 zxdg_exporter_v1v1 zxdg_importer_v1v1 zxdg_exporter_v2v1 zxdg_importer_v2v1 xdg_activation_v1v1 xdg_toplevel_tag_manager_v1v1 wp_cursor_shape_manager_v1v2 wp_color_representation_manager_v1v1 zwp_virtual_keyboard_manager_v1v1 zwlr_virtual_pointer_manager_v1v2 zwp_keyboard_shortcuts_inhibit_manager_v1v1 zwp_pointer_gestures_v1v3 ext_transient_seat_manager_v1v1 wl_seatv9 zwp_primary_selection_device_manager_v1v1 wl_outputv4
+[1797502490.753] ERROR gamma control failed for output 57
+[1797502482.874] mode=wlr secs=20 restore=true pid=1798
+[1797502482.874] globals: wl_fixesv1 wl_shmv2 wl_compositorv6 wl_subcompositorv1 wl_data_device_managerv3 zwlr_gamma_control_manager_v1v1 zxdg_output_manager_v1v3 ext_idle_notifier_v1v2 zwp_idle_inhibit_manager_v1v1 zwlr_layer_shell_v1v5 xdg_wm_basev5 zwp_tablet_manager_v2v1 org_kde_kwin_server_decoration_managerv1 zxdg_decoration_manager_v1v1 zwp_relative_pointer_manager_v1v1 zwp_pointer_constraints_v1v1 wp_presentationv2 wp_alpha_modifier_v1v1 zwlr_output_manager_v1v4 zwlr_output_power_manager_v1v1 zwp_input_method_manager_v2v1 zwp_text_input_manager_v3v1 ext_foreign_toplevel_list_v1v1 zwlr_foreign_toplevel_manager_v1v3 ext_session_lock_manager_v1v1 ext_workspace_manager_v1v1 wp_drm_lease_device_v1v1 zwlr_export_dmabuf_manager_v1v1 zwlr_screencopy_manager_v1v3 ext_image_copy_capture_manager_v1v1 ext_output_image_capture_source_manager_v1v1 zwlr_data_control_manager_v1v2 ext_data_control_manager_v1v1 wp_security_context_manager_v1v1 wp_viewporterv1 wp_single_pixel_buffer_manager_v1v1 wp_content_type_manager_v1v1 wp_fractional_scale_manager_v1v1 ext_foreign_toplevel_image_capture_source_manager_v1v1 wp_tearing_control_manager_v1v1 zxdg_exporter_v1v1 zxdg_importer_v1v1 zxdg_exporter_v2v1 zxdg_importer_v2v1 xdg_activation_v1v1 xdg_toplevel_tag_manager_v1v1 wp_cursor_shape_manager_v1v2 wp_color_representation_manager_v1v1 zwp_virtual_keyboard_manager_v1v1 zwlr_virtual_pointer_manager_v1v2 zwp_keyboard_shortcuts_inhibit_manager_v1v1 zwp_pointer_gestures_v1v3 ext_transient_seat_manager_v1v1 wl_seatv9 zwp_primary_selection_device_manager_v1v1 wl_outputv4
+[1797502482.874] output 57 gamma size 256 set to zero
+[1797502482.874] output Virtual-1 (57) covered
+[1797502482.874] BLACKOUT_DONE in 76.395µs
+[1797502502.883] RESTORE_DONE in 213.027µs
+[1797502502.883] OK
+CRC samples=179 unique=7 top=     56 0xcfd0327c      48 0x3ac57397      44 0x43f0f2d7 
+### B: kill -9
+[1797502512.371] mode=wlr secs=60 restore=true pid=2191
+[1797502512.371] globals: wl_fixesv1 wl_shmv2 wl_compositorv6 wl_subcompositorv1 wl_data_device_managerv3 zwlr_gamma_control_manager_v1v1 zxdg_output_manager_v1v3 ext_idle_notifier_v1v2 zwp_idle_inhibit_manager_v1v1 zwlr_layer_shell_v1v5 xdg_wm_basev5 zwp_tablet_manager_v2v1 org_kde_kwin_server_decoration_managerv1 zxdg_decoration_manager_v1v1 zwp_relative_pointer_manager_v1v1 zwp_pointer_constraints_v1v1 wp_presentationv2 wp_alpha_modifier_v1v1 zwlr_output_manager_v1v4 zwlr_output_power_manager_v1v1 zwp_input_method_manager_v2v1 zwp_text_input_manager_v3v1 ext_foreign_toplevel_list_v1v1 zwlr_foreign_toplevel_manager_v1v3 ext_session_lock_manager_v1v1 ext_workspace_manager_v1v1 wp_drm_lease_device_v1v1 zwlr_export_dmabuf_manager_v1v1 zwlr_screencopy_manager_v1v3 ext_image_copy_capture_manager_v1v1 ext_output_image_capture_source_manager_v1v1 zwlr_data_control_manager_v1v2 ext_data_control_manager_v1v1 wp_security_context_manager_v1v1 wp_viewporterv1 wp_single_pixel_buffer_manager_v1v1 wp_content_type_manager_v1v1 wp_fractional_scale_manager_v1v1 ext_foreign_toplevel_image_capture_source_manager_v1v1 wp_tearing_control_manager_v1v1 zxdg_exporter_v1v1 zxdg_importer_v1v1 zxdg_exporter_v2v1 zxdg_importer_v2v1 xdg_activation_v1v1 xdg_toplevel_tag_manager_v1v1 wp_cursor_shape_manager_v1v2 wp_color_representation_manager_v1v1 zwp_virtual_keyboard_manager_v1v1 zwlr_virtual_pointer_manager_v1v2 zwp_keyboard_shortcuts_inhibit_manager_v1v1 zwp_pointer_gestures_v1v3 ext_transient_seat_manager_v1v1 wl_seatv9 zwp_primary_selection_device_manager_v1v1 wl_outputv4
+[1797502512.371] output 57 gamma size 256 set to zero
+[1797502512.371] output Virtual-1 (57) covered
+[1797502512.371] BLACKOUT_DONE in 109.594µs
+CRC samples=108 unique=2 top=    108 0x4c4126bf       1  
+CRC samples=179 unique=10 top=     37 0xef43050e      32 0x1a5644e5      26 0xd3dccff6 
+### C: input grab
+GRAB physical before grab: 2 events (expect >0)
+GRAB physical while grabbed: 0 new (expect 0)
+GRAB own uinput while grabbed: 4 (expect 4)
+GRAB foreign uinput while grabbed: 0 (expect 0)
+GRAB physical after release: 2 new (expect >0)
+[1797502529.268] mode=grab secs=25 restore=true pid=2430
+[1797502529.268] GRABBED /dev/input/event4 'VirtualPS/2 VMware VMMouse' virtual=false released_keys=0
+[1797502529.268] GRABBED /dev/input/event3 'VirtualPS/2 VMware VMMouse' virtual=false released_keys=0
+[1797502529.275] GRABBED /dev/input/event1 'AT Translated Set 2 keyboard' virtual=false released_keys=1
+[1797502529.289] GRAB_READY 3 devices
+[1797502540.535] GRABBED /dev/input/event5 'Some Other Keyboard' virtual=true released_keys=0
+[1797502554.939] GRAB_RELEASED
+[1797502554.939] OK
+ADD /dev/input/event4 'VirtualPS/2 VMware VMMouse'
+ADD /dev/input/event3 'VirtualPS/2 VMware VMMouse'
+ADD /dev/input/event2 'PC Speaker'
+ADD /dev/input/event1 'AT Translated Set 2 keyboard'
+ADD /dev/input/event0 'Power Button'
+ADD /dev/input/event5 'RustDesk UInput Keyboard'
+DEL /dev/input/event5
+ADD /dev/input/event5 'Some Other Keyboard'
+DEL /dev/input/event5
+      2 'RustDesk UInput Keyboard' 1 44 1
+      2 'RustDesk UInput Keyboard' 1 44 0
+      1 'AT Translated Set 2 keyboard' 1 46 1
+      1 'AT Translated Set 2 keyboard' 1 46 0
+      1 'AT Translated Set 2 keyboard' 1 42 1
+      1 'AT Translated Set 2 keyboard' 1 42 0
+      1 'AT Translated Set 2 keyboard' 1 30 1
+      1 'AT Translated Set 2 keyboard' 1 30 0
+exit=0 10:16:04
