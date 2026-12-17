@@ -1,0 +1,99 @@
+b74a01f722d5d7b4cef11e214d32ad0e  /usr/local/bin/privacy-probe
+### id collision setup
+2
+3
+true
+### probe with ack
+[1797504044.806] mode=kwin secs=200 restore=true pid=2772
+[1797504044.808] kwin: Version
+[1797504044.808] kwin: KWin version: 6.8.4
+[1797504044.808] kwin: Qt Version: 6.12.1
+[1797504044.808] kwin: Qt compile version: 6.12.1
+[1797504044.809] stale kwin script unloaded in 430.989µs
+[1797504044.811] kwin script id 2 (ack to :1.174)
+[1797504044.813] overlay on output 64 configured 1920x1080
+[1797504044.813] overlay on output 65 configured 1024x768
+[1797504044.813] output Virtual-1 (64) covered
+[1797504044.813] output Virtual-2 (65) covered
+[1797504047.820] KWIN_ACK 0/2 in 3.007397947s
+[1797504047.820] BLACKOUT_DONE in 3.008097144s
+-- 01-on: 0.530538
+KDBG {"c":"","rc":"privacy-probe","pid":2772,"layer":9,"excl":true,"x":0,"w":1920}
+KDBG {"c":"","rc":"privacy-probe","pid":2772,"layer":9,"excl":true,"x":1920,"w":1024}
+kde-u-cap.png mean=0.480708
+### portal dialog open (live previews), then a 40 s cast
+-- 02-dialog-1: 0.530538
+-- 02-dialog-2: 0.530546
+-- 02-dialog-3: 0.530546
+-- 02-dialog-4: 0.530546
+-- 02-dialog-5: 0.530546
+-- 02-dialog-6: 0.530546
+press Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+-- 03-cast-1: 0.530546
+-- 03-cast-2: 0.530546
+-- 03-cast-3: 0.530546
+-- 03-cast-4: 0.530538
+-- 03-cast-5: 0.530538
+-- 03-cast-6: 0.530538
+-- 03-cast-7: 0.530538
+-- 03-cast-8: 0.530546
+-- 03-cast-9: 0.530546
+-- 03-cast-10: 0.530546
+PORTAL CreateSession 0
+PORTAL SelectSources 0
+PORTAL Start 0
+STREAMS [(61, {dbus.String('mapping_id'): dbus.String('Virtual-1', variant_level=1), dbus.String('pipewire-serial'): dbus.UInt64(139, variant_level=1), dbus.Str
+CAST ran 
+20
+kde-u-pc-000.png mean=0.530546
+kde-u-pc-004.png mean=0.530546
+kde-u-pc-009.png mean=0.530546
+kde-u-pc-019.png mean=0.530546
+KDBG {"c":"","rc":"privacy-probe","pid":2772,"layer":9,"excl":true,"x":0,"w":1920}
+KDBG {"c":"","rc":"privacy-probe","pid":2772,"layer":9,"excl":true,"x":1920,"w":1024}
+### notify-send activation (no plasmashell)
+-- 04-notify-1: 0.530538
+-- 04-notify-2: 0.530538
+-- 04-notify-3: 0.530538
+-- 04-notify-4: 0.530538
+-- 04-notify-5: 0.530546
+-- 04-notify-6: 0.530546
+-- 04-notify-7: 0.530546
+-- 04-notify-8: 0.530546
+-- 04-notify-9: 0.530538
+-- 05-fullscreen: 0.530546
+KDBG {"c":"","rc":"privacy-probe","pid":2772,"layer":9,"excl":true,"x":0,"w":1920}
+KDBG {"c":"","rc":"privacy-probe","pid":2772,"layer":9,"excl":true,"x":1920,"w":1024}
+KDBG {"c":"~ : bash — Konsole","rc":"org.kde.konsole","pid":3104,"layer":5,"excl":false,"x":0,"w":1920}
+[1797504044.806] mode=kwin secs=200 restore=true pid=2772
+[1797504044.808] kwin: Version
+[1797504044.808] kwin: KWin version: 6.8.4
+[1797504044.808] kwin: Qt Version: 6.12.1
+[1797504044.808] kwin: Qt compile version: 6.12.1
+[1797504044.809] stale kwin script unloaded in 430.989µs
+[1797504044.811] kwin script id 2 (ack to :1.174)
+[1797504044.813] overlay on output 64 configured 1920x1080
+[1797504044.813] overlay on output 65 configured 1024x768
+[1797504044.813] output Virtual-1 (64) covered
+[1797504044.813] output Virtual-2 (65) covered
+[1797504047.820] KWIN_ACK 0/2 in 3.007397947s
+[1797504047.820] BLACKOUT_DONE in 3.008097144s
+Dec 17 10:40:33.418566 archlinux kwin_wayland[530]: Input method is trying to show itself but without a context. Aborting.
+Dec 17 10:40:33.418608 archlinux kwin_wayland[530]: Input method is trying to show itself but without a context. Aborting.
+Dec 17 10:40:42.558344 archlinux kwin_wayland[530]: dummyA
+Dec 17 10:40:42.558491 archlinux kwin_wayland[530]: dummyB
+Dec 17 10:40:48.320711 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:40:48.320882 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:40:54.162429 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "0x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:40:54.162446 archlinux xdg-desktop-portal-kde[703]: Failed to get desktop containment image for output "1920x0" : QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+Dec 17 10:40:54.253913 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:40:54.253935 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:40:54.253940 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:40:54.254816 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:40:54.254828 archlinux xdg-desktop-portal-kde[703]: Stream error:  target not found
+Dec 17 10:40:54.254833 archlinux xdg-desktop-portal-kde[703]: PipeWire remote error:  -2 target not found
+Dec 17 10:41:19.284134 archlinux systemd[495]: Started dbus-:1.2-org.freedesktop.Notifications@4.service.
+Dec 17 10:42:19.117248 archlinux systemd[495]: dbus-:1.2-org.freedesktop.Notifications@4.service: Main process exited, code=exited, status=1/FAILURE
+Dec 17 10:42:19.117272 archlinux systemd[495]: dbus-:1.2-org.freedesktop.Notifications@4.service: Failed with result 'exit-code'.
+Dec 17 10:42:19.120708 archlinux systemd[495]: Started dbus-:1.2-org.freedesktop.Notifications@5.service.
+exit=0 10:43:00
