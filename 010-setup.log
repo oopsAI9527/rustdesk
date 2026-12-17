@@ -1,0 +1,80 @@
++ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'
++ sudo tee /etc/udev/rules.d/99-kvm4all.rules
+KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
++ sudo udevadm control --reload-rules
++ sudo udevadm trigger --name-match=kvm
++ sudo apt-get update -q
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [899 kB]
+Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [977 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1315 kB]
+Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+Fetched 14.6 MB in 1s (11.4 MB/s)
+Reading package lists...
++ sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq qemu-system-x86 qemu-utils cloud-image-utils socat imagemagick
++ echo apt=0
+apt=0
++ cd /home/runner/w
++ curl -sfLo base.img https://geo.mirror.pkgbuild.com/images/v20261201.633489/Arch-Linux-x86_64-cloudimg-20261201.633489.qcow2
++ echo '5f4797b16fa8a3eb8a0fcb1bb14ba779e5f229122a23c605715ad43a4d57f361  base.img'
++ sha256sum -c
+base.img: OK
++ qemu-img create -f qcow2 -F qcow2 -b base.img vm.qcow2 60G
+Formatting 'vm.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=64424509440 backing_file=base.img backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
++ ssh-keygen -q -t ed25519 -N '' -f vmkey
++ cat
+++ cat vmkey.pub
++ cloud-localds seed.img user-data
++ set +x
+status: done
+7.3.6-arch1-2
+4
+               total        used        free      shared  buff/cache   available
+Mem:              11           0          11           0           0          11
+pacman=0
+(26/28) Updating GTK4 module cache...
+(27/28) Reloading GVFS config...
+(28/28) Updating the desktop file MIME type cache...
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/gdm.service'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+Connection to 127.0.0.1 closed by remote host.
+mutter 51.2-1
+gnome-shell 1:51.2-1
+colord 1.4.8-2
+1 1000 alice seat0 487  user          tty2 no -
+2 1000 alice -     496  manager       -    no -
+5    0 root  -     1085 user          -    no -
+6    0 root  -     1090 manager-early -    no -
+/sys/class/drm/card0 faux_driver
+Dec 17 10:18:44 archlinux gdm[457]: GLib: g_strrstr: assertion 'haystack != NULL' failed
+Dec 17 10:18:44 archlinux gdm[457]: GLib: g_strrstr: assertion 'haystack != NULL' failed
+Dec 17 10:18:44 archlinux systemd[1]: Started GNOME Display Manager.
+Dec 17 10:18:54 archlinux gdm[457]: Gdm: It appears that your system does not have a primary GPU! Proceeding with any GPU
+Dec 17 10:18:54 archlinux gdm-autologin][487]: pam_unix(gdm-autologin:session): session opened for user alice(uid=1000) by alice(uid=0)
+DISPLAY=:0
+GNOME_SETUP_DISPLAY=unix:/tmp/.X11-unix/X1
+WAYLAND_DISPLAY=wayland-0
+XDG_CURRENT_DESKTOP=GNOME
+CRC samples=172 unique=5 top=     55 0xddd3484d      55 0x4afc0ba9      54 0x8dae09fd 
+exit=0 10:20:26
