@@ -1,0 +1,55 @@
+a8bc96a682af0104bce9603bbc97333e  /usr/local/bin/privacy-probe
+inhibit 3411
+-- 00-unlocked: 0.178957
+### start
+[1797504312.374] stale kwin script unloaded in 146.199µs
+[1797504312.374] kwin script id 2 (ack to :1.206)
+[1797504315.384] KWIN_ACK 0/2 in 3.007539331s
+[1797504315.384] BLACKOUT_DONE in 3.008211788s
+[1797504316.385] KWIN_ACK_RECV #1
+[1797504316.885] KWIN_ACK_RECV #2
+[1797504321.408] kwin script unloaded: true
+[1797504321.408] RESTORE_DONE in 19.404576ms
+Dec 17 10:45:15.884523 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:45:15.884772 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+### start
+[1797504321.902] kwin script id 2 (ack to :1.210)
+[1797504324.912] KWIN_ACK 0/2 in 3.007674996s
+[1797504324.912] BLACKOUT_DONE in 3.008307262s
+[1797504325.913] KWIN_ACK_RECV #1
+[1797504326.414] KWIN_ACK_RECV #2
+[1797504330.936] kwin script unloaded: true
+[1797504330.936] RESTORE_DONE in 18.814021ms
+Dec 17 10:45:25.412378 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:45:25.412569 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+### runid
+[1797504331.436] kwin script id 2 (ack to :1.214)
+[1797504334.444] KWIN_ACK 0/2 in 3.007468621s
+[1797504334.444] BLACKOUT_DONE in 3.007766849s
+[1797504335.445] KWIN_ACK_RECV #1
+[1797504335.946] KWIN_ACK_RECV #2
+[1797504340.468] kwin script unloaded: true
+[1797504340.469] RESTORE_DONE in 20.089835ms
+Dec 17 10:45:34.944731 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:45:34.944920 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+### runid
+[1797504340.970] kwin script id 2 (ack to :1.218)
+[1797504343.978] KWIN_ACK 0/2 in 3.007043888s
+[1797504343.978] BLACKOUT_DONE in 3.007340713s
+[1797504344.979] KWIN_ACK_RECV #1
+[1797504345.480] KWIN_ACK_RECV #2
+[1797504350.003] kwin script unloaded: true
+[1797504350.003] RESTORE_DONE in 19.817016ms
+Dec 17 10:45:44.478788 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:45:44.478977 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+### start
+[1797504350.505] kwin script id 2 (ack to :1.222)
+[1797504353.515] KWIN_ACK 0/2 in 3.007717052s
+[1797504353.515] BLACKOUT_DONE in 3.008424042s
+[1797504354.516] KWIN_ACK_RECV #1
+[1797504355.016] KWIN_ACK_RECV #2
+[1797504359.540] kwin script unloaded: true
+[1797504359.540] RESTORE_DONE in 19.656637ms
+Dec 17 10:45:54.015433 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+Dec 17 10:45:54.015685 archlinux kwin_wayland[530]: rustdesk-privacy marked privacy-probe layer=9
+exit=0 10:45:59

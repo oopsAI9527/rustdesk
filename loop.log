@@ -10,3 +10,5 @@
 == 050-steps2 end 10:35:43
 == 060-ack start 10:40:41
 == 060-ack end 10:43:00
+== 070-timing start 10:45:04
+== 070-timing end 10:45:59
