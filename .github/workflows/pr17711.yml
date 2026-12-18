@@ -1,0 +1,26 @@
+name: PR 17711 macOS input regression
+on:
+  push:
+    branches: [test/pr17711-macos-input-m8eyxjsq]
+
+permissions:
+  contents: read
+
+jobs:
+  input:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Check macOS session and RustDesk input filter
+        run: |
+          sw_vers
+          echo "Image $ImageOS $ImageVersion $(uname -m)"
+          clang++ -std=c++17 e2e/pr17711/session.mm -framework AppKit -framework AVFoundation -framework ApplicationServices -framework Security -framework IOKit -o "$RUNNER_TEMP/session"
+          "$RUNNER_TEMP/session"
