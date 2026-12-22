@@ -1,0 +1,183 @@
+# Throwaway: issue 17530 Caps Lock e2e, round 6. A Windows controller (master, and master without
+# #17552) types into two macOS hosts (official 1.5.5 and the nightly) with Zhuyin selected. They meet
+# through a temporary rendezvous/relay server; its address, the host IDs and the password arrive
+# encrypted (see e2e/17530/secret.sh).
+name: Issue 17530 Caps Lock e2e
+
+on:
+  push:
+    branches: [e2e/issue17530-capslock-r6]
+    paths: [e2e/17530/RUN]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  mac-host:
+    runs-on: macos-15
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: r155
+            dmg: https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg
+            sha256: 9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a
+          # Built from master bfd51e925 by nightly run 50932714137.
+          - host: nightly
+            dmg: https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-aarch64.dmg
+            sha256: 7be4c8f38af9682c8a4aafbf0bd950884dd5563f2d4d981558c7a4197eeac9ff
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: e2e/17530
+
+      - name: Key for the secret
+        run: bash e2e/17530/secret.sh keygen "$RUNNER_TEMP/s"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pubkey-mac-${{ matrix.host }}
+          path: ${{ runner.temp }}/s/pub.pem
+
+      - name: Fetch RustDesk and build the sink
+        run: |
+          mkdir -p /tmp/e2e17530/Sink.app/Contents/MacOS
+          curl -fsSL -o /tmp/e2e17530/rustdesk.dmg "${{ matrix.dmg }}"
+          echo "${{ matrix.sha256 }}  /tmp/e2e17530/rustdesk.dmg" | shasum -a 256 -c -
+          swiftc -O e2e/17530/Sink.swift -o /tmp/e2e17530/Sink.app/Contents/MacOS/Sink
+          cp e2e/17530/Info.plist /tmp/e2e17530/Sink.app/Contents/Info.plist
+
+      - name: Wait for the secret
+        run: |
+          bash e2e/17530/secret.sh wait "$RUNNER_TEMP/s" mac-${{ matrix.host }}
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < "$RUNNER_TEMP/s/secret.txt"
+
+      - name: Start the host
+        run: bash e2e/17530/mac-host.sh start /tmp/e2e17530/rustdesk.dmg "$RUNNER_TEMP/s/secret.txt"
+
+      - name: Ready
+        run: date -u > /tmp/e2e17530/ready.txt
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: mac-ready-${{ matrix.host }}
+          path: /tmp/e2e17530/ready.txt
+
+      - name: Wait for the controller
+        run: |
+          for _ in $(seq 1080); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=win-done" --jq .total_count 2>/dev/null || echo 0)
+            if [ "$n" -gt 0 ]; then exit 0; fi
+            sleep 10
+          done
+          echo "the controller never finished"
+          exit 1
+
+      - name: Collect
+        if: always()
+        run: bash e2e/17530/mac-host.sh collect
+
+      - name: Seal
+        if: always()
+        run: bash e2e/17530/secret.sh seal /tmp/e2e17530/out "$RUNNER_TEMP/sealed"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: results-mac-${{ matrix.host }}
+          path: ${{ runner.temp }}/sealed
+
+  win-controller:
+    runs-on: windows-2022
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: e2e/17530
+
+      - name: Build run
+        id: run
+        shell: bash
+        run: echo "build=$(head -1 e2e/17530/RUN)" >> "$GITHUB_OUTPUT"
+
+      - name: Key for the secret
+        shell: bash
+        run: bash e2e/17530/secret.sh keygen "$(cygpath -u "$RUNNER_TEMP")/s"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pubkey-win
+          path: ${{ runner.temp }}/s/pub.pem
+
+      - name: Wait for the builds
+        shell: bash
+        run: |
+          B=${{ steps.run.outputs.build }}
+          for _ in $(seq 360); do
+            [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B" --jq .status)" = completed ] && break
+            sleep 10
+          done
+          c=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B" --jq .conclusion)
+          echo "build run $B: $c"
+          test "$c" = success
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: rustdesk-windows-x86_64-*
+          path: ${{ runner.temp }}/builds
+          run-id: ${{ steps.run.outputs.build }}
+          github-token: ${{ github.token }}
+
+      - name: Wait for the secret
+        shell: bash
+        run: |
+          S="$(cygpath -u "$RUNNER_TEMP")/s"
+          bash e2e/17530/secret.sh wait "$S" win
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < "$S/secret.txt"
+
+      - name: Wait for the host
+        shell: bash
+        run: |
+          for _ in $(seq 1260); do
+            a=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=mac-ready-r155" --jq .total_count 2>/dev/null || echo 0)
+            b=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=mac-ready-nightly" --jq .total_count 2>/dev/null || echo 0)
+            if [ "$a" -gt 0 ] && [ "$b" -gt 0 ]; then exit 0; fi
+            sleep 10
+          done
+          echo "the hosts never came up"
+          exit 1
+
+      - name: Type into the host
+        shell: pwsh
+        run: ./e2e/17530/win-controller.ps1 -Builds "${{ runner.temp }}\builds" -Secret "${{ runner.temp }}\s\secret.txt" -Out "${{ runner.temp }}\out"
+
+      - name: Done
+        if: always()
+        shell: bash
+        run: date -u > "$(cygpath -u "$RUNNER_TEMP")/done.txt"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: win-done
+          path: ${{ runner.temp }}/done.txt
+
+      - name: Seal
+        if: always()
+        shell: bash
+        run: |
+          T="$(cygpath -u "$RUNNER_TEMP")"
+          bash e2e/17530/secret.sh seal "$T/out" "$T/sealed"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: results-win
+          path: ${{ runner.temp }}/sealed
