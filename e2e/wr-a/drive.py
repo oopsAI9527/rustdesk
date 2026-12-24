@@ -88,6 +88,18 @@ if os.environ.get('PLAN') == 'test':
     transfer('t-c-d', 'r155', ID_REL, 'down', {'RUST_LOG': DBG})
     probe('test')
     sys.exit(0)
+if os.environ.get('PLAN') == 'c1024':
+    # counting only: the receiver's window at 64 and at 1024, both directions (the hosts log their own side)
+    W1 = {'RD_REPLAY_WINDOW': '1024', 'RUST_LOG': DBG}
+    probe('start')
+    for i in (1, 2):
+        r = transfer('c-d-w64-%d' % i, 'w', ID_REL, 'down', {'RUST_LOG': DBG})
+        if i == 1 and not r['done']: sys.exit('the first transfer did not finish')
+        transfer('c-d-w1024-%d' % i, 'w', ID_REL, 'down', W1)
+        transfer('c-u-w1024-%d' % i, 'r155', ID_WIN, 'up', {})
+        transfer('c-u-r155-%d' % i, 'r155', ID_CNT, 'up', {})
+    probe('end')
+    sys.exit(0)
 probe('start')
 for i in range(1, ROUNDS + 1):
     r = transfer('d-r155-%d' % i, 'r155', ID_REL, 'down', {})

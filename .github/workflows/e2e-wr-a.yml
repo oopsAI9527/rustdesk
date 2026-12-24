@@ -105,7 +105,7 @@ jobs:
           sleep 2
           (DISPLAY=:99 openbox > /dev/null 2>&1 &)
           sleep 1
-          MB=$(sed -n 2p e2e/wr-a/RUN) ROUNDS=$(sed -n 3p e2e/wr-a/RUN) python3 -u e2e/wr-a/drive.py "$RUNNER_TEMP/s/secret.txt" "$W" "$RUNNER_TEMP/out"
+          MB=$(sed -n 2p e2e/wr-a/RUN) ROUNDS=$(sed -n 3p e2e/wr-a/RUN) PLAN=$(sed -n 6p e2e/wr-a/RUN) python3 -u e2e/wr-a/drive.py "$RUNNER_TEMP/s/secret.txt" "$W" "$RUNNER_TEMP/out"
 
       - name: Both peers here
         if: matrix.job != 'wan'
