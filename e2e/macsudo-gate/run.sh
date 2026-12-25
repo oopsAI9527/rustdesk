@@ -6,7 +6,8 @@
 #         for these commands only while the root service is installed (both launchd plists).
 # States: no service with the app open, no service before the first launch, no service with a
 # changed ID, the service installed, the documentation's macOS deployment script followed by the
-# service install, and the service installed and then removed as the app's "Stop service" does.
+# service install, the service installed and then removed as the app's "Stop service" does, and a
+# profile that the nightly build's own sudo command damaged before the update to this build.
 # usage: run.sh <RustDesk.app> <base|pr>
 set -u
 SRC_APP="$1"
@@ -498,6 +499,160 @@ stopped() {
   save_logs "stopped-$V"
 }
 
+# The nightly build of master, for the scenario that starts on its behaviour. The base variant is
+# that build already.
+OLD_APP=""
+get_old_app() {
+  local a=rustdesk-1.5.5-aarch64.dmg
+  local sum=a62f5b8cf3a47ae1cfe9cda767ec381f48e59358dbc645e7e3e09fc47f3139c2
+  if [ "$V" = base ]; then
+    OLD_APP="$SRC_APP"
+    return 0
+  fi
+  OLD_APP="$WORK/old/RustDesk.app"
+  [ -x "$OLD_APP/Contents/MacOS/RustDesk" ] && return 0
+  mkdir -p "$WORK/old" "$WORK/dl"
+  curl -fsSL --max-time 300 -o "$WORK/dl/$a" "https://github.com/rustdesk/rustdesk/releases/download/nightly/$a" || return 1
+  echo "$sum  $WORK/dl/$a" | shasum -a 256 -c - >/dev/null || return 1
+  hdiutil attach -nobrowse -readonly -mountpoint "$WORK/mnt" "$WORK/dl/$a" >/dev/null || return 1
+  ditto "$WORK/mnt/RustDesk.app" "$OLD_APP"
+  hdiutil detach "$WORK/mnt" >/dev/null
+  [ -x "$OLD_APP/Contents/MacOS/RustDesk" ]
+}
+
+# put_app <app>: replace the bundle in /Applications. With the service installed, both jobs are
+# stopped first, the plists are written again by the new build and both jobs are started, as an
+# update does.
+put_app() {
+  local svc=no i
+  [ -e "$DAEMON_PLIST" ] && svc=yes
+  if [ "$svc" = yes ]; then
+    launchctl bootout gui/"$UID_"/$AGT_LABEL 2>/dev/null
+    sudo launchctl bootout system/$SVC_LABEL 2>/dev/null
+  fi
+  quit_app
+  rm -rf "$APP" 2>/dev/null || sudo rm -rf "$APP"
+  ditto "$1" "$APP"
+  if [ "$svc" = yes ]; then
+    sleep 3
+    sudo "$APP/Contents/MacOS/service" --write-plists
+    # launchd may still be removing the old jobs.
+    for i in 1 2 3 4; do
+      sudo launchctl bootstrap system "$DAEMON_PLIST" 2>/dev/null
+      sudo launchctl print system/$SVC_LABEL >/dev/null 2>&1 && break
+      sleep 3
+    done
+    for i in 1 2 3 4; do
+      launchctl bootstrap gui/"$UID_" "$AGENT_PLIST" 2>/dev/null
+      launchctl print gui/"$UID_"/$AGT_LABEL >/dev/null 2>&1 && break
+      sleep 3
+    done
+  fi
+}
+
+app_version() { "$BIN" --version 2>/dev/null | tail -1; }
+app_built() { "$BIN" --build-date 2>/dev/null | tail -1; }
+
+# The user's first settings without an API server, so that root's copy has none either.
+drop_api_server() {
+  "$PY" - "$USER_PREFS/RustDesk2.toml" <<'EOF'
+import sys
+p = sys.argv[1]
+s = [l for l in open(p).read().splitlines(True) if not l.startswith("api-server = ")]
+open(p, "w").write("".join(s))
+EOF
+}
+
+# A Mac with the service on which the nightly build's `sudo RustDesk --option` already made the
+# user's RustDesk2.toml root-owned, and on which two settings were made after that; then the update
+# to this build, the commands in that state, and a repair.
+# damaged <owner|copy>: the repair gives the user's files back; `copy` first puts the user's
+# RustDesk2.toml over root's.
+damaged() {
+  local rec=$1 out out2 n upw rpw
+  step "[$V] profile damaged under the nightly build, then this build; repair: $rec"
+  if ! get_old_app; then
+    say "[$V] == damaged profile ($rec): the nightly build could not be fetched, not run =="
+    return 0
+  fi
+  reset_all
+  put_app "$OLD_APP"
+  KEYS="whitelist api-server enable-file-transfer custom-rendezvous-server"
+  write_user_prefs
+  drop_api_server
+  mark
+  install_services
+  wait_services
+  sleep 25
+  say "[$V] == a profile the nightly build's sudo command damaged, then updated to this build; repair: $rec =="
+  say "[$V] nightly, installed   : build date $(app_built) | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners)"
+
+  out=$(cli --option enable-file-transfer Y 2>&1 | clean)
+  sleep 3
+  say "[$V] nightly: sudo --option enable-file-transfer Y: output=[$out] | $(owners) | root file:$(opts_of "$ROOT_PREFS")"
+  mark
+  restart_server
+  sleep 5
+  wait_services
+  sleep 25
+  say "[$V] nightly: server restarted: load errors logged: $(load_errors) | sync errors logged: $(sync_errors) | server holds:$(holds)"
+
+  out=$(cli --option whitelist 127.0.0.9 2>&1 | clean)
+  out2=$(cli --option api-server "$SELF_API" 2>&1 | clean)
+  sleep 3
+  say "[$V] nightly: sudo --option whitelist 127.0.0.9 and --option api-server <self-hosted>: output=[$out][$out2] | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | server holds:$(holds)"
+
+  mark
+  put_app "$SRC_APP"
+  wait_services
+  sleep 25
+  say "[$V] updated to this build: build date $(app_built) | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | load errors logged: $(load_errors) | sync errors logged: $(sync_errors)"
+
+  n=$(mock_lines)
+  out=$(cli --assign --token "$TOKEN" --user_name e2e 2>&1 | clean)
+  say "[$V] --assign             : output=[$out] | $(mock_report "$n") | $(owners)"
+  # Only in the first run: the read caches what the server holds, which on the nightly build
+  # rewrites the user's file and would leave the `copy` repair nothing to keep.
+  if [ "$rec" = owner ]; then
+    out=$(cli --option whitelist 2>&1 | clean)
+    say "[$V] --option whitelist   : prints [$out] | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS")"
+  fi
+  out=$(cli --password "e2e$(openssl rand -hex 10)" 2>&1 | clean)
+  say "[$V] --password           : output=[$out] | $(owners) | server holds:$(holds)"
+
+  if [ "$rec" = copy ]; then
+    sudo cp -f "$USER_PREFS/RustDesk2.toml" "$ROOT_PREFS/RustDesk2.toml"
+  fi
+  sudo chown "$(id -un)" "$USER_PREFS"/RustDesk*.toml
+  mark
+  sudo launchctl kickstart -k system/$SVC_LABEL
+  sleep 3
+  restart_server
+  sleep 5
+  wait_services
+  sleep 25
+  say "[$V] repaired ($rec)$([ "$rec" = copy ] && echo ": the user's RustDesk2.toml copied over root's,") owner given back, service and server restarted: user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | load errors logged: $(load_errors) | sync errors logged: $(sync_errors) | server holds:$(holds)"
+
+  n=$(mock_lines)
+  out=$(cli --assign --token "$TOKEN" --user_name e2e 2>&1 | clean)
+  say "[$V] --assign             : output=[$out] | $(mock_report "$n")"
+  upw=$(pw_of "$USER_PREFS")
+  rpw=$(pw_of "$ROOT_PREFS")
+  out=$(cli --password "e2e$(openssl rand -hex 10)" 2>&1 | clean)
+  sleep 5
+  say "[$V] --password           : output=[$out] | stored password changed in the user's file: $(changed "$upw" "$(pw_of "$USER_PREFS")") | in root's file: $(changed "$rpw" "$(pw_of "$ROOT_PREFS")")"
+  out=$(cli --option whitelist 127.0.0.8 2>&1 | clean)
+  sleep 5
+  say "[$V] --option whitelist 127.0.0.8: output=[$out] | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners)"
+  mark
+  restart_server
+  sleep 5
+  wait_services
+  sleep 25
+  say "[$V] server restarted     : user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | server holds:$(holds) | load errors logged: $(load_errors) | sync errors logged: $(sync_errors)"
+  save_logs "damaged-$rec-$V"
+}
+
 # Local check of the helpers only.
 [ "${RGATE_LIB_ONLY:-}" = 1 ] && return 0
 
@@ -539,6 +694,9 @@ get_id_no_peer
 installed
 doc_script
 stopped
+# In subshells: KEYS and the installed bundle of one run do not reach the next.
+( damaged owner )
+( damaged copy )
 reset_all
 sudo kill "$MOCK_PID" 2>/dev/null
 
