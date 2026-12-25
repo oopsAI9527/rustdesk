@@ -125,11 +125,15 @@ quit_app() {
   sleep 1
 }
 
+# CP: how the two copies of the last install went.
+CP=""
 install_services() {
   sudo "$APP/Contents/MacOS/service" --write-plists
-  sudo mkdir -p "$ROOT_PREFS"
-  # What install.scpt does: the user's two files go over root's.
-  sudo cp -f "$USER_PREFS/RustDesk.toml" "$USER_PREFS/RustDesk2.toml" "$ROOT_PREFS/"
+  # install.scpt, sh3 and sh4: the user's two files go over root's. It does not create root's
+  # directory, so on a first install there may be nothing to copy into.
+  CP="root's directory before the copy: $(sudo test -d "$ROOT_PREFS" && echo yes || echo no)"
+  sudo cp -rf "$USER_PREFS/RustDesk.toml" "$ROOT_PREFS/" 2>/dev/null && CP="$CP, RustDesk.toml copied" || CP="$CP, RustDesk.toml not copied"
+  sudo cp -rf "$USER_PREFS/RustDesk2.toml" "$ROOT_PREFS/" 2>/dev/null && CP="$CP, RustDesk2.toml copied" || CP="$CP, RustDesk2.toml not copied"
   sudo launchctl enable system/$SVC_LABEL 2>/dev/null
   sudo launchctl bootstrap system "$DAEMON_PLIST"
   launchctl bootstrap gui/"$UID_" "$AGENT_PLIST" 2>/dev/null ||
@@ -418,7 +422,7 @@ app_uid() { ps -axo uid=,comm= | awk '$2 == "/Applications/RustDesk.app/Contents
 # without added waits. The script runs itself through `exec sudo bash "$0"`, so root runs them with
 # the caller's HOME. Its download and copy to /Applications are already done here.
 doc_script() {
-  local out
+  local out n
   step "[$V] the documentation's deployment script on a Mac without a profile"
   reset_all
   say "[$V] == the documentation's macOS deployment script on a Mac without a profile, then the service installed =="
@@ -448,14 +452,17 @@ doc_script() {
   install_services
   wait_services
   sleep 25
-  say "[$V] service installed    : user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | password stored in root's file: $(has_pw "$ROOT_PREFS") | server holds:$(holds) | load errors logged: $(load_errors) | sync errors logged: $(sync_errors)"
+  say "[$V] service installed    : $CP | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | password stored in root's file: $(has_pw "$ROOT_PREFS") | server holds:$(holds)"
   mark
   restart_server
   sleep 5
   wait_services
   sleep 25
-  say "[$V] server restarted     : user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | server holds:$(holds) | load errors logged: $(load_errors) | sync errors logged: $(sync_errors)"
-  save_logs "doc-$V"
+  say "[$V] server restarted     : user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | server holds:$(holds)"
+  n=$(mock_lines)
+  out=$(cli --assign --token "$TOKEN" --user_name e2e 2>&1 | clean)
+  say "[$V] --assign             : output=[$out] | $(mock_report "$n")"
+  save_logs "doc-$V-$(date +%H%M%S)"
 }
 
 # The user's own file gets the option the app stores after its uninstall script.
@@ -653,6 +660,66 @@ damaged() {
   save_logs "damaged-$rec-$V"
 }
 
+# A healthy user profile, the service installed for the first time, and --assign and --deploy at
+# once: whether root's copy is there yet when these commands read it.
+first_install() {
+  local out n t0 i upk ppk
+  step "[$V] first install, then --assign and --deploy at once"
+  reset_all
+  write_user_prefs
+  say "[$V] == the service installed for the first time over a healthy profile, commands at once =="
+  t0=$("$PY" -c 'import time; print(time.time())')
+  install_services
+  n=$(mock_lines)
+  out=$(cli --assign --token "$TOKEN" --user_name e2e 2>&1 | clean)
+  say "[$V] --assign at once     : $CP | output=[$out] | $(mock_report "$n")"
+  n=$(mock_lines)
+  upk=$(pk_of "$USER_PREFS")
+  out=$(cli --deploy --token "$TOKEN" 2>&1 | clean)
+  ppk=$(mock_pk "$n")
+  say "[$V] --deploy next        : output=[$out] | $(mock_report "$n") | key sent is the user's: $(same "$ppk" "$upk")"
+  for i in $(seq 1 120); do
+    sudo grep -q '^api-server = ' "$ROOT_PREFS/RustDesk2.toml" 2>/dev/null && break
+    sleep 0.25
+  done
+  say "[$V] root's copy has the user's API server $("$PY" -c "import time; print('%.1f' % (time.time() - $t0))") s after the install began | root file:$(opts_of "$ROOT_PREFS") | $(owners)"
+  wait_services
+  sleep 10
+  n=$(mock_lines)
+  out=$(cli --assign --token "$TOKEN" --user_name e2e 2>&1 | clean)
+  say "[$V] --assign later       : output=[$out] | $(mock_report "$n")"
+  save_logs "first-install-$V"
+}
+
+# No service, the app open, a changed ID and a stored key pair; `sudo RustDesk --password`, then
+# the app started again.
+no_service_password() {
+  local out upk upw
+  step "[$V] no service, app open, --password"
+  reset_all
+  write_user_prefs "$CUSTOM_ID"
+  start_app
+  wait_ipc
+  sleep 8
+  say "[$V] == no root service, the app is open: --password =="
+  upk=$(pk_of "$USER_PREFS")
+  upw=$(pw_of "$USER_PREFS")
+  out=$(cli --password "e2e$(openssl rand -hex 10)" 2>&1 | clean)
+  sleep 2
+  say "[$V] --password           : output=[$out] | stored password changed in the user's file: $(changed "$upw" "$(pw_of "$USER_PREFS")") | $(owners)"
+  upw=$(pw_of "$USER_PREFS")
+  quit_app
+  mark
+  start_app
+  wait_ipc
+  sleep 8
+  say "[$V] app restarted        : $(owners) | load errors logged: $(load_errors) | the changed ID is still used: $(same "$("$BIN" --get-id 2>/dev/null | tail -1)" "$CUSTOM_ID") | key pair in the file changed: $(changed "$upk" "$(pk_of "$USER_PREFS")") | password in the file changed: $(changed "$upw" "$(pw_of "$USER_PREFS")"), present: $(has_pw "$USER_PREFS")"
+  save_logs "nosvc-password-$V"
+}
+
+damaged_owner() { damaged owner; }
+damaged_copy() { damaged copy; }
+
 # Local check of the helpers only.
 [ "${RGATE_LIB_ONLY:-}" = 1 ] && return 0
 
@@ -688,15 +755,12 @@ curl -s -o /dev/null -w 'self-hosted mock: HTTP %{http_code}\n' "$SELF_API/"
 curl -sk -o /dev/null -w 'default mock: HTTP %{http_code}\n' https://admin.rustdesk.com/
 grep -c '"ready"' "$MOCK_LOG" >/dev/null || { echo "mock did not start"; exit 1; }
 
-app_open
-before_first_launch
-get_id_no_peer
-installed
-doc_script
-stopped
-# In subshells: KEYS and the installed bundle of one run do not reach the next.
-( damaged owner )
-( damaged copy )
+# A line `only: <scenarios>` in RERUN limits the run to those. In subshells, so that one
+# scenario's variables do not reach the next.
+ONLY=$(sed -n 's/^only: //p' "$HERE/RERUN" 2>/dev/null)
+for s in ${ONLY:-app_open before_first_launch get_id_no_peer installed doc_script stopped damaged_owner damaged_copy first_install no_service_password}; do
+  ("$s")
+done
 reset_all
 sudo kill "$MOCK_PID" 2>/dev/null
 
