@@ -5,8 +5,8 @@
 #   pr:   master with PR #17600 applied, built in this workflow. Its hook switches HOME to root's
 #         for these commands only while the root service is installed (both launchd plists).
 # States: no service with the app open, no service before the first launch, no service with a
-# changed ID, the service installed, and the service installed and then removed as the app's
-# "Stop service" does.
+# changed ID, the service installed, the documentation's macOS deployment script followed by the
+# service install, and the service installed and then removed as the app's "Stop service" does.
 # usage: run.sh <RustDesk.app> <base|pr>
 set -u
 SRC_APP="$1"
@@ -406,6 +406,57 @@ installed() {
   save_logs "installed-$V"
 }
 
+# has_pw <config dir>: whether a permanent password is stored there.
+has_pw() {
+  if sudo cat "$1/RustDesk.toml" 2>/dev/null | grep -qE "^password = ['\"].+['\"]"; then echo yes; else echo no; fi
+}
+
+app_uid() { ps -axo uid=,comm= | awk '$2 == "/Applications/RustDesk.app/Contents/MacOS/RustDesk" { print $1; exit }'; }
+
+# The RustDesk lines of the macOS script in the client deployment documentation, in its order and
+# without added waits. The script runs itself through `exec sudo bash "$0"`, so root runs them with
+# the caller's HOME. Its download and copy to /Applications are already done here.
+doc_script() {
+  local out
+  step "[$V] the documentation's deployment script on a Mac without a profile"
+  reset_all
+  say "[$V] == the documentation's macOS deployment script on a Mac without a profile, then the service installed =="
+  # Output goes to a file: a command substitution would wait for the background server's pipe.
+  sudo env PW="e2e$(openssl rand -hex 6)" CFG="$CFG" bash -c '
+    cd /Applications/RustDesk.app/Contents/MacOS/
+    rustdesk_id=$(./RustDesk --get-id)
+    ./RustDesk --server &
+    /Applications/RustDesk.app/Contents/MacOS/RustDesk --password $PW &> /dev/null
+    /Applications/RustDesk.app/Contents/MacOS/RustDesk --config $CFG
+    rdpid=$(pgrep RustDesk)
+    kill $rdpid &> /dev/null
+    if [ -n "$rustdesk_id" ]; then echo "an ID was printed"; else echo "Failed to get RustDesk ID."; fi
+  ' >"$WORK/doc.out" 2>&1
+  out=$(clean <"$WORK/doc.out")
+  sleep 3
+  say "[$V] script done          : output=[$out] | RustDesk processes left: $(pgrep -x RustDesk | wc -l | tr -d ' ') | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | owner of the user's log directory: $(/usr/bin/stat -f '%u' "$USER_LOGS" 2>/dev/null) | password stored in the user's file: $(has_pw "$USER_PREFS")"
+  # "Please complete install on GUI, launching RustDesk now."
+  mark
+  sudo open -n "$APP"
+  wait_ipc
+  sleep 8
+  say "[$V] app launched by it   : app runs as uid $(app_uid) | app holds:$(holds) | user file:$(opts_of "$USER_PREFS") | $(owners) | load errors logged: $(load_errors)"
+  quit_app
+  # The app's Install button: install.scpt copies the user's two files over root's.
+  mark
+  install_services
+  wait_services
+  sleep 25
+  say "[$V] service installed    : user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | password stored in root's file: $(has_pw "$ROOT_PREFS") | server holds:$(holds) | load errors logged: $(load_errors) | sync errors logged: $(sync_errors)"
+  mark
+  restart_server
+  sleep 5
+  wait_services
+  sleep 25
+  say "[$V] server restarted     : user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | server holds:$(holds) | load errors logged: $(load_errors) | sync errors logged: $(sync_errors)"
+  save_logs "doc-$V"
+}
+
 # The user's own file gets the option the app stores after its uninstall script.
 set_stop_service() {
   "$PY" - "$USER_PREFS/RustDesk2.toml" <<'EOF'
@@ -486,6 +537,7 @@ app_open
 before_first_launch
 get_id_no_peer
 installed
+doc_script
 stopped
 reset_all
 sudo kill "$MOCK_PID" 2>/dev/null
