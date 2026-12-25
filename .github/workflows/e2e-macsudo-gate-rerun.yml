@@ -1,0 +1,104 @@
+# Throwaway: run the scenarios again without rebuilding. e2e/macsudo-gate/RERUN holds the variants
+# on its first line (base, pr, or both) and, for pr, the id of the build run on its second.
+name: macOS sudo CLI service gate (e2e rerun)
+
+on:
+  push:
+    branches: [e2e/macsudo-gate]
+    paths: [e2e/macsudo-gate/RERUN]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  ASSET: rustdesk-1.5.5-aarch64.dmg
+  # The nightly asset built from master c73b624d4 (uploaded 2026-12-25T00:55:27Z).
+  ASSET_SHA256: a62f5b8cf3a47ae1cfe9cda767ec381f48e59358dbc645e7e3e09fc47f3139c2
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      base: ${{ steps.p.outputs.base }}
+      pr: ${{ steps.p.outputs.pr }}
+      run: ${{ steps.p.outputs.run }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: e2e/macsudo-gate
+      - id: p
+        run: |
+          v=" $(sed -n 1p e2e/macsudo-gate/RERUN) "
+          case "$v" in *" base "*) echo "base=1" >> "$GITHUB_OUTPUT" ;; esac
+          case "$v" in *" pr "*) echo "pr=1" >> "$GITHUB_OUTPUT" ;; esac
+          echo "run=$(sed -n 2p e2e/macsudo-gate/RERUN | tr -cd '0-9')" >> "$GITHUB_OUTPUT"
+
+  base:
+    needs: plan
+    if: needs.plan.outputs.base == '1'
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: e2e/macsudo-gate
+
+      - name: Download the nightly build of master
+        run: |
+          mkdir -p "$RUNNER_TEMP/dl" "$RUNNER_TEMP/rd"
+          cd "$RUNNER_TEMP/dl"
+          curl -fsSL -o "$ASSET" "https://github.com/rustdesk/rustdesk/releases/download/nightly/$ASSET"
+          echo "$ASSET_SHA256  $ASSET" | shasum -a 256 -c -
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/mnt" "$ASSET"
+          ditto "$RUNNER_TEMP/mnt/RustDesk.app" "$RUNNER_TEMP/rd/RustDesk.app"
+          hdiutil detach "$RUNNER_TEMP/mnt"
+
+      - name: Run the scenarios
+        run: bash e2e/macsudo-gate/run.sh "$RUNNER_TEMP/rd/RustDesk.app" base
+
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: macsudo-gate-base
+          path: |
+            ${{ runner.temp }}/rgate/out/summary.txt
+            ${{ runner.temp }}/rgate/out/logs.tar.enc
+            ${{ runner.temp }}/rgate/out/logs.key.enc
+          retention-days: 3
+
+  pr:
+    needs: plan
+    if: needs.plan.outputs.pr == '1'
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: e2e/macsudo-gate
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rustdesk-macos-aarch64-pr
+          path: ${{ runner.temp }}/rd
+          run-id: ${{ needs.plan.outputs.run }}
+          github-token: ${{ github.token }}
+
+      - name: Unpack RustDesk
+        run: cd "$RUNNER_TEMP/rd" && ditto -x -k RustDesk.app.zip .
+
+      - name: Run the scenarios
+        run: bash e2e/macsudo-gate/run.sh "$RUNNER_TEMP/rd/RustDesk.app" pr
+
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: macsudo-gate-pr
+          path: |
+            ${{ runner.temp }}/rgate/out/summary.txt
+            ${{ runner.temp }}/rgate/out/logs.tar.enc
+            ${{ runner.temp }}/rgate/out/logs.key.enc
+          retention-days: 3
