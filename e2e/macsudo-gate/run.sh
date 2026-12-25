@@ -717,6 +717,50 @@ no_service_password() {
   save_logs "nosvc-password-$V"
 }
 
+# The service installed and synced, then both jobs unloaded with `launchctl bootout` while the
+# plists stay, and two settings changed in the user's profile after that, so root's copy is old.
+jobs_unloaded() {
+  local out n
+  step "[$V] plists present, jobs unloaded, settings changed since"
+  reset_all
+  write_user_prefs
+  drop_api_server
+  mark
+  install_services
+  wait_services
+  sleep 25
+  say "[$V] == service installed and synced, both jobs unloaded with the plists left, then two settings changed in the user's profile =="
+  launchctl bootout gui/"$UID_"/$AGT_LABEL 2>/dev/null
+  sudo launchctl bootout system/$SVC_LABEL 2>/dev/null
+  quit_app
+  sleep 2
+  "$PY" - "$USER_PREFS/RustDesk2.toml" "$SELF_API" <<'EOF'
+import re, sys
+p, api = sys.argv[1:3]
+s = open(p).read()
+s = re.sub(r"(?m)^whitelist = .*$", "whitelist = '127.0.0.9'", s)
+s = s.replace("[options]\n", "[options]\napi-server = '%s'\n" % api, 1)
+open(p, "w").write(s)
+EOF
+  start_app
+  wait_ipc
+  sleep 8
+  say "[$V] app open             : $(plists) | daemon loaded: $(sudo launchctl print system/$SVC_LABEL >/dev/null 2>&1 && echo yes || echo no), agent loaded: $(launchctl print gui/"$UID_"/$AGT_LABEL >/dev/null 2>&1 && echo yes || echo no) | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | app holds:$(holds)"
+  n=$(mock_lines)
+  out=$(cli --assign --token "$TOKEN" --user_name e2e 2>&1 | clean)
+  say "[$V] --assign             : output=[$out] | $(mock_report "$n") | $(owners)"
+  out=$(cli --config "$CFG" 2>&1 | clean)
+  sleep 3
+  say "[$V] --config             : output=[$out] | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | app holds:$(holds)"
+  quit_app
+  mark
+  start_app
+  wait_ipc
+  sleep 8
+  say "[$V] app restarted        : user file:$(opts_of "$USER_PREFS") | $(owners) | app holds:$(holds) | load errors logged: $(load_errors)"
+  save_logs "unloaded-$V"
+}
+
 damaged_owner() { damaged owner; }
 damaged_copy() { damaged copy; }
 
@@ -758,7 +802,7 @@ grep -c '"ready"' "$MOCK_LOG" >/dev/null || { echo "mock did not start"; exit 1;
 # A line `only: <scenarios>` in RERUN limits the run to those. In subshells, so that one
 # scenario's variables do not reach the next.
 ONLY=$(sed -n 's/^only: //p' "$HERE/RERUN" 2>/dev/null)
-for s in ${ONLY:-app_open before_first_launch get_id_no_peer installed doc_script stopped damaged_owner damaged_copy first_install no_service_password}; do
+for s in ${ONLY:-app_open before_first_launch get_id_no_peer installed doc_script stopped damaged_owner damaged_copy first_install no_service_password jobs_unloaded}; do
   ("$s")
 done
 reset_all
