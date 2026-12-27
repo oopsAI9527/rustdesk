@@ -133,6 +133,14 @@ def exit_codes(rounds, codes=(0, 1, 255, 259)):
     print(f'exit codes {codes} x {rounds}: wrong {len(bad)} of {tid} {bad[:6]}, closed after {min(took)} to {max(took)} s', flush=True); t.leave(); time.sleep(GAP)
 
 
+def startup(rounds):
+    """Seconds from the opening of a tab to its prompt."""
+    t = Term(); took = []
+    for tid in range(1, rounds + 1):
+        t0 = time.time(); t.open(tid); t.until(lambda: ('PS ' if WIN else '$') in t.text(tid), 60); took.append(round(time.time() - t0, 2)); t.type('exit 0' + ENTER, tid); t.hold(1)
+    print(f'startup: median {sorted(took)[rounds // 2]} s, {took}', flush=True); t.leave(); time.sleep(GAP)
+
+
 def background():
     """The shell exits while a job in its terminal keeps printing."""
     t = Term(); t.open(); ready(t); t0 = time.time()

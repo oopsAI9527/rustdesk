@@ -14,8 +14,13 @@ Start-Process C:\w\python.exe.setup.exe '/quiet InstallAllUsers=1 PrependPath=1 
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 python -m pip install --disable-pip-version-check -q psutil==7.1.3 grpcio-tools==1.76.0 protobuf==6.33.0 zstandard pillow pynacl 2>&1 | Out-String
 python -m grpc_tools.protoc -Iprotos --python_out=e2e/t protos/message.proto
-Expand-Archive C:\w\native.zip C:\w\native -Force
+if (Test-Path C:\w\native.zip) { Expand-Archive C:\w\native.zip C:\w\native -Force }
 Say 'tools-ready'
+if (Test-Path C:\w\native-master.zip) {
+  foreach ($b in 'master', 'term') { Expand-Archive "C:\w\native-$b.zip" "C:\w\native-$b" -Force }
+  powershell -NoProfile -ExecutionPolicy Bypass -File C:\w\e2e\t\ab.ps1 *> C:\res\console-ab.log
+  Put 'console-ab.log' C:\res\console-ab.log; Say 'done'; exit
+}
 foreach ($part in 'portable', 'term') {
   Get-Process rustdesk -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
   Remove-Item C:\w\out -Recurse -Force -ErrorAction SilentlyContinue
