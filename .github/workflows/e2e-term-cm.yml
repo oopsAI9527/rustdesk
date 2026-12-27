@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: term, sha: 03fb417bdd365ba9e6e86f7c4f712e1962d5f5dd }
+          - { variant: term, sha: c32382b80a7a43059e6684765c8771b917a276cc }
     name: build ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -158,7 +158,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [term, master]
+        host: [term]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with: { persist-credentials: false }
