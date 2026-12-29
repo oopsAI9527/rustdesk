@@ -10,4 +10,5 @@ go() { echo "### $1, layout $2"; sess_bg entry "python3 /usr/local/bin/entry.py"
 layout us; for v in nightly fix; do use $v; go $v us; done
 layout fr; for v in nightly fix; do use $v; go $v fr; done
 layout de; for v in nightly fix; do use $v; go $v de; done
+layout ru; for v in nightly fix; do use $v; go $v ru; done
 rlogs 'ERROR|WARN|ayout' 1; cp -r $O/* ../out/ 2>/dev/null
