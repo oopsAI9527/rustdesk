@@ -1,0 +1,53 @@
+diff --git a/src/gpu_egl.c b/src/gpu_egl.c
+index 6ab726c..2039194 100644
+--- a/src/gpu_egl.c
++++ b/src/gpu_egl.c
+@@ -846,6 +846,31 @@ static EGLDisplay egl_display_for_ctx(const drmtap_ctx *ctx) {
+     return display;
+ }
+ 
++/* Before 23.1, Mesa runs its software driver kms_swrast on the render node, where
++ * the kernel refuses DRM_IOCTL_MODE_MAP_DUMB. llvmpipe then samples a buffer that
++ * was never mapped, and the process dies with SIGSEGV. */
++static int software_mesa_crashes(const char *gl_version) {
++    const char *renderer = (const char *)glGetString(GL_RENDERER);
++    const char *mesa = gl_version ? strstr(gl_version, "Mesa ") : NULL;
++    int major = 0, minor = 0;
++    if (!renderer || !mesa || sscanf(mesa, "Mesa %d.%d", &major, &minor) != 2) {
++        return 0;
++    }
++    return (strstr(renderer, "llvmpipe") || strstr(renderer, "softpipe")) &&
++           (major < 23 || (major == 23 && minor < 1));
++}
++
++/* Make drmtap_gpu_egl_available() answer 0 for the device of @ctx. */
++static void drop_egl_display_for_ctx(const drmtap_ctx *ctx) {
++    pthread_mutex_lock(&g_egl_display_lock);
++    for (int i = 0; i < g_egl_display_count; i++) {
++        if (strcmp(g_egl_displays[i].device_path, ctx->device_path) == 0) {
++            g_egl_displays[i].display = EGL_NO_DISPLAY;
++        }
++    }
++    pthread_mutex_unlock(&g_egl_display_lock);
++}
++
+ /* ========================================================================= */
+ /* EGL state management                                                      */
+ /* ========================================================================= */
+@@ -942,6 +967,16 @@ static int egl_init(drmtap_ctx *ctx, egl_state_t *state) {
+         }
+     }
+ 
++    if (software_mesa_crashes(gl_ver)) {
++        drmtap_debug_log(ctx, "egl: %s renders in software and cannot map the "
++                         "buffer, using the CPU path", gl_ver);
++        eglMakeCurrent(state->display, EGL_NO_SURFACE, EGL_NO_SURFACE,
++                       EGL_NO_CONTEXT);
++        eglDestroyContext(state->display, state->context);
++        drop_egl_display_for_ctx(ctx);
++        return -ENOTSUP;
++    }
++
+     /* Create shader program */
+     state->program = create_program(vertex_shader_src, fragment_shader_src);
+     if (state->program == 0) {

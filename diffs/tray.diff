@@ -1,0 +1,37 @@
+diff --git a/src/tray.rs b/src/tray.rs
+index a8646118e..65dc0c83c 100644
+--- a/src/tray.rs
++++ b/src/tray.rs
+@@ -23,6 +23,20 @@ pub fn start_tray() {
+     allow_err!(make_tray());
+ }
+ 
++// `libappindicator-sys` looks for these libraries and panics without them, which is a core dump at
++// every start because release builds abort on panic.
++#[cfg(target_os = "linux")]
++fn has_appindicator() -> bool {
++    [
++        "libayatana-appindicator3.so.1",
++        "libappindicator3.so.1",
++        "libayatana-appindicator3.so",
++        "libappindicator3.so",
++    ]
++    .iter()
++    .any(|name| unsafe { hbb_common::libloading::Library::new(name) }.is_ok())
++}
++
+ fn make_tray() -> hbb_common::ResultType<()> {
+     // https://github.com/tauri-apps/tray-icon/blob/dev/examples/tao.rs
+     use hbb_common::anyhow::Context;
+@@ -40,6 +54,11 @@ fn make_tray() -> hbb_common::ResultType<()> {
+         return Ok(());
+     }
+ 
++    #[cfg(target_os = "linux")]
++    if !has_appindicator() {
++        hbb_common::bail!("No tray icon: libayatana-appindicator3 or libappindicator3 is needed");
++    }
++
+     let icon;
+     #[cfg(target_os = "macos")]
+     {

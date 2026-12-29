@@ -1,0 +1,15 @@
+import sys, act, message_pb2 as pb
+tag = sys.argv[1]; c = act.connect()
+geo = lambda n: act.box("timeout 2 xdotool search --name '^%s$' getwindowgeometry 2>&1 | grep Position || echo NO ANSWER FROM X" % n, timeout=5).strip()
+t2 = lambda: repr(act.box('cat /tmp/t2', timeout=4))
+if c:
+    c.hold(3); x, y = map(int, sys.argv[2:4]); print('  before', geo('first'))
+    c.click(700, 420); c.type('one'); c.ret(); c.hold(1); print('  second window got:', t2())
+    c.click(x, y); c.hold(1); print('  after a click on the title bar', geo('first'))
+    c.mouse(0, x, y); c.mouse(9, x, y, 1.2); c.mouse(10, x, y); c.hold(1); print('  after a long press on the title bar', geo('first'))
+    c.click(700, 420); c.type('two'); c.ret(); c.hold(1); print('  second window got:', t2())
+    f = c.frames; c.mouse(0, x, y); c.mouse(9, x, y)
+    for i in range(1, 11): c.mouse(0, x + i * 10, y + i * 20)
+    c.hold(0.5); print('  while dragging', geo('first'), 'frames', c.frames - f); c.mouse(10, x + 100, y + 200); c.hold(1); print('  after the release', geo('first'))
+    c.click(800, 450); c.type('three'); c.ret(); c.hold(1); print('  second window got:', t2()); f = c.frames; r = c.hold(3); print('  frames in the next 3 s', c.frames - f, 'ended', r)
+    c.key(control_key=pb.Escape); c.click(800, 450, 2); c.click(800, 450); c.type('four'); c.ret(); c.hold(2); print('  after Escape and a right click:', t2(), geo('first')); c.pic(tag); c.close()

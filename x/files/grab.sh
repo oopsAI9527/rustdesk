@@ -1,0 +1,7 @@
+. files/lib.sh; get nightly 0.x86_64.rpm
+start fedora:38; docker exec box bash -c "dnf install -y libvdpau xorg-x11-server-Xvfb xterm dbus-daemon dbus-x11 procps-ng mesa-dri-drivers mesa-libEGL mesa-libGLES sudo xfwm4 xfconf xfce4-settings xdotool xclip xrandr xsetroot cpio libxdo gtk3 alsa-lib libva gstreamer1-plugins-base libayatana-appindicator-gtk3 gcc libXtst-devel >/tmp/dnf.log 2>&1; echo dnf=\$?; gcc -shared -fPIC -o /usr/lib64/grabctl.so /w/files/grabctl.c -lXtst -lX11 -ldl; ls -l /usr/lib64/grabctl.so"; r user; V=nightly; r rd /w/pkg/$V.rpm | tail -1
+for s in "" /usr/lib64/grabctl.so; do echo; echo "## $V, xfwm4 without compositor, box_move on, preload=[$s]"
+u x :87 -screen 0 1280x800x24 >/dev/null; docker exec -d -u u -e DISPLAY=:87 box bash -c 'export DBUS_SESSION_BUS_ADDRESS=$(cat /tmp/bus); xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s false; xfconf-query -c xfwm4 -p /general/box_move -n -t bool -s true; xfwm4 >/tmp/wm.log 2>&1'; sleep 3
+ux "xterm -T first -geometry 60x15+100+150 -e sleep 1000"; sleep 1; ux ": > /tmp/t2; xterm -T second -geometry 60x20+600+300 -e bash -c 'while :; do cat >> /tmp/t2; done'"; sleep 1
+P=$(docker exec -u u -e DISPLAY=:87 box bash -c 'eval $(xdotool search --name "^first$" getwindowgeometry --shell); echo $((X+150)) $((Y-12))')
+docker exec -u u -e LD_PRELOAD=$s box bash /w/files/box.sh server :87 | tail -2; py c3.py grab$(basename "$s" .so) $P; docker exec box pkill -x xfwm4; done

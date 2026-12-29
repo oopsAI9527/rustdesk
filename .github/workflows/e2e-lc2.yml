@@ -1,0 +1,108 @@
+name: e2e-linux-compat2
+# throwaway: four Linux fixes on c3ba6f9b8 (master of the nightly) and one in libdrmtap
+on:
+  push:
+    branches: ['e2e/linux-compat2']
+permissions: { contents: read, actions: read }
+env:
+  BASE: c3ba6f9b8e82266c839e86d104966ec568eb5f5f
+  NIGHTLY_RUN: "52415263031"
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: h }
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.BASE }}", path: src, submodules: recursive }
+      - name: libdrmtap
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/rustdesk-org/libdrmtap dt; cd dt; git checkout -q 7cb07f45fb3a59037e9f4833e723d6cbfcd85496; git apply ../h/diffs/drmtap.diff; cd ..
+          docker run --rm -v $PWD:/b debian:12 bash -c 'apt-get update -q >/dev/null; apt-get install -yq meson ninja-build pkg-config gcc git libdrm-dev libegl-dev libgles-dev libcap-dev libseccomp-dev >/dev/null 2>&1; git config --global --add safe.directory /b/dt; cd /b/dt; meson setup bp --buildtype=release -Dhelper=disabled | tail -25; meson compile -C bp drmtap:shared_library; ls -l bp; chmod -R a+rwX .'
+          mkdir -p out; cp $(readlink -f dt/bp/libdrmtap.so) out/libdrmtap.so; readelf -Ws out/libdrmtap.so | grep -c drmtap_
+      - name: one library per fix
+        env: { GH_TOKEN: '${{ github.token }}', CARGO_PROFILE_RELEASE_LTO: "false", CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16" }
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends build-essential clang libclang-dev cmake nasm pkg-config meson ninja-build bison \
+            libgtk-3-dev libxdo-dev libpulse-dev libasound2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libva-dev libvdpau-dev \
+            libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxfixes-dev libxrandr-dev libxtst-dev \
+            libvpx-dev libyuv-dev libopus-dev libaom-dev libpam0g-dev libdbus-1-dev libssl-dev
+          mkdir -p $HOME/pc && printf 'prefix=/usr\nlibdir=${prefix}/lib/x86_64-linux-gnu\nincludedir=${prefix}/include\nName: libyuv\nDescription: libyuv\nVersion: 0\nLibs: -L${libdir} -lyuv\nCflags: -I${includedir}\n' > $HOME/pc/libyuv.pc
+          export PKG_CONFIG_PATH=$HOME/pc
+          rustup toolchain install 1.75 --profile minimal
+          gh run download $NIGHTLY_RUN -R $GITHUB_REPOSITORY -n bridge-artifact -D bridge
+          cp bridge/src/bridge_generated*.rs src/src/
+          mkdir -p out/deps; cd src
+          for d in hash tray randr; do
+            git apply ../h/diffs/$d.diff
+            cargo +1.75 build --locked --release --lib --features flutter,unix-file-copy-paste,drm,drm-wake,linux-pkg-config
+            strip -o ../out/$d.so target/release/liblibrustdesk.so
+            git apply -R ../h/diffs/$d.diff
+          done
+          for l in $(ldd ../out/hash.so | grep -oE '/[^ ]*lib(vpx|aom|yuv|opus|jpeg|SvtAv1Enc|dav1d)[^ ]*'); do cp -L $l ../out/deps/; done; ls -l ../out ../out/deps
+      - name: unit test of the keyboard layout
+        run: |
+          set -euo pipefail; export PKG_CONFIG_PATH=$HOME/pc
+          for v in 1.13.3 1.6.0; do git clone -q --depth 1 -b xkbcommon-$v https://github.com/xkbcommon/libxkbcommon xkb-$v; (cd xkb-$v; meson setup b --prefix=/tmp/xkb-$v -Denable-x11=false -Denable-wayland=false -Denable-docs=false -Denable-xkbregistry=false -Denable-tools=false >/dev/null; meson install -C b >/dev/null); done; ls -d /tmp/xkb-*/lib/*
+          cd src; git apply ../h/diffs/hash.diff
+          t() { for v in 1.13.3 1.6.0; do echo "#### $1, libxkbcommon $v"; LD_LIBRARY_PATH=$(dirname $(find /tmp/xkb-$v -name 'libxkbcommon.so.0')) cargo +1.75 test --locked --lib --features linux-pkg-config uinput::layout 2>&1 | grep -E "^test |panicked|left|right|error" || true; done; }
+          t fix | tee -a ../out/tests.txt; sed -i 's/symbol & VENDOR_KEYSYM_BIT != 0/false/' src/server/uinput/layout.rs; t "without the fix" | tee -a ../out/tests.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: libs, path: out, retention-days: 3 }
+  t:
+    needs: build
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: randr, d: x, c: 'bash files/randr.sh' }
+          - { n: tray, d: x, c: 'bash files/tray.sh' }
+          - { n: gdm12, d: g, c: 'bash s/gdm12.sh' }
+          - { n: kde, d: w, c: 'bash kde.sh' }
+    name: ${{ matrix.n }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: libs, path: libs }
+      - run: |
+          set +e
+          curl -fsSLo nightly.deb https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-x86_64.deb; sha256sum nightly.deb libs/*.so libs/deps/*; mkdir -p ${{ matrix.d }}/out out; cd ${{ matrix.d }}
+          ${{ matrix.c }} 2>&1 | tee result.txt
+          mkdir -p up; tar cz out ../out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 $GITHUB_WORKSPACE/x/files/cert.pem; cp result.txt up/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-${{ matrix.n }}', path: '${{ matrix.d }}/up', retention-days: 3 }
+  icon:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: h }
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.BASE }}", path: r }
+      - name: build as the CI job does
+        run: |
+          set -euo pipefail; mkdir -p w/built; cd r; git apply ../h/diffs/appimage.diff
+          sudo apt-get update -y >/dev/null; sudo apt-get install -y libarchive-tools libfuse2 >/dev/null
+          sudo pip3 install --only-binary=:all: --require-hashes -r .github/requirements/appimage-builder-setup.txt | tail -1
+          sudo pip3 install git+https://github.com/rustdesk-org/appimage-builder.git@4ea36c95c6f3e29ff3c35807c1651ba353302f21 | tail -1
+          for a in x86_64 aarch64; do
+            curl -fsSLo appimage/rustdesk.deb https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-$a.deb
+            pushd appimage; ./build-apprun.sh $a; sudo appimage-builder --skip-tests --recipe ./AppImageBuilder-$a.yml 2>&1 | grep -iE "icon|error|after|cp " | tail -8
+            cmp AppDir/AppRun appimage-build/AppRun/v2.0.0/AppRun-Release-$a; ls -la AppDir | grep -E "DirIcon|rustdesk"; file -L AppDir/.DirIcon
+            sudo chmod a+r rustdesk-*-$a.AppImage; cp rustdesk-*-$a.AppImage ../../w/built/$a.AppImage; sudo rm -rf AppDir appimage-build; popd; done; ls -l ../w/built
+      - run: |
+          set +e; cd w; ln -s ../h/a src; export W=$PWD; mkdir -p out up
+          bash src/t/icon.sh 2>&1 | tee up/result.txt
+          tar cz out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 src/lib/cert.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-icon', path: w/up, retention-days: 3 }

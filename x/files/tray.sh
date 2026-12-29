@@ -1,0 +1,11 @@
+. files/lib.sh; cp ../nightly.deb pkg/nightly.deb; mkdir -p libs; cp -r ../libs/* libs/
+DEPS="libvpx9 libaom3 libyuv0 libopus0 libpulse0"
+start ubuntu:24.04; docker exec -e DEBIAN_FRONTEND=noninteractive box bash -c "apt-get update -q >/dev/null; apt-get install -yq --no-install-recommends ${UB/libayatana-appindicator3-1/} $DEPS stalonetray gdb > /tmp/apt.log 2>&1; echo apt=\$?; ldconfig -p | grep -c appindicator"; r user
+swap() { [ $1 = nightly ] || docker exec box bash -c 'L=$(readlink -f /usr/share/rustdesk/lib/librustdesk.so); cp /w/libs/'$1'.so $L; ldd $L | grep "not found"; sha256sum $L | cut -c1-16'; }
+E='export XDG_RUNTIME_DIR=/run/user/$(id -u) DBUS_SESSION_BUS_ADDRESS=$(cat /tmp/bus) XDG_SESSION_TYPE=x11 LIBGL_ALWAYS_SOFTWARE=1; ulimit -c 0; cd ~;'
+xu() { docker exec -u u -e DISPLAY=:87 box bash -c "$E $1"; }
+tray() { xu 'pkill -x rustdesk; pkill -x stalonetray; sleep 1; rm -rf ~/.local/share/logs/RustDesk; (setsid stalonetray --geometry 4x1+600+300 --icon-size 48 >/dev/null 2>&1 </dev/null &); sleep 1; rustdesk --tray > /tmp/tray.log 2>&1 & p=$!; sleep 8; if kill -0 $p 2>/dev/null; then echo "  --tray: running after 8 s"; else wait $p; echo "  --tray: ended, exit status $?"; fi; tail -4 /tmp/tray.log | cut -c1-200; for f in $(find ~/.local/share/logs -path "*tray*" -name "*.log"); do echo "  == $f"; grep -aE "ERROR|panic|signal|tray" $f | tail -4 | cut -c1-240; done'; shot $V-$1-tray; }
+main() { u server :87 | tail -1; echo "  processes of the server start:"; xu 'ps -u u -o pid=,args= | grep -E "[r]ustdesk --" | cut -c1-120'; xu '(setsid rustdesk > /tmp/main.log 2>&1 </dev/null &) ; sleep 12; ps -u u -o pid=,args= | grep -E "[r]ustdesk" | grep -v "bash -c" | cut -c1-120; grep -aE "panic|appindicator|signal" /tmp/main.log /tmp/server.log | head -5 | cut -c1-200'; shot $V-$1-main; xu 'pkill -x rustdesk; true'; }
+for lib in without with; do
+[ $lib = with ] && docker exec -e DEBIAN_FRONTEND=noninteractive box bash -c 'apt-get install -yq --no-install-recommends libayatana-appindicator3-1 >/dev/null 2>&1; echo installed: $(ldconfig -p | grep -c appindicator)'
+for V in nightly tray; do echo "################ $V, $lib the library"; r rd /w/pkg/nightly.deb; swap $V; u x :87 -screen 0 1280x800x24 >/dev/null; D=:87 ux openbox; sleep 1; tray $lib; main $lib; done; done

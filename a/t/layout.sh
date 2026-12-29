@@ -1,0 +1,6 @@
+. $W/src/t/pre.sh; pair; old 1.2.0 rustdesk-1.2.0-$ARCH.deb
+# the Spanish/German controller presses the physical keys: ntilde/oe (47), cedilla/ae (48/51), y-z (52), minus-ss (20), shift+2 (11)
+for v in 1.2.0 nightly; do for p in "de us" "de de" "es us" "es es"; do set -- $p; for m in map translate; do host_run $2; conf ctl; c "mkdir -p ~/.config/rustdesk/peers; echo 'keyboard_mode = \"$m\"' > ~/.config/rustdesk/peers/$HIP.toml"; ctl_x 1280x900; c "setxkbmap $1"; bg openbox; sleep 1; connect $(bin $v) 24 >/dev/null
+WI=$(win); c "eval \$(xdotool getwindowgeometry --shell $WI); xdotool mousemove \$((X+WIDTH/2-150)) \$((Y+HEIGHT/2)); sleep 0.5; xdotool mousemove \$((X+WIDTH/2-140)) \$((Y+HEIGHT/2+4)); sleep 1; for k in 47 48 52 29 20; do xdotool key \$k 2>/dev/null; sleep 0.25; done; xdotool keydown 50 key 11 keyup 50; sleep 0.3; xdotool key 36; sleep 1.5"
+echo "$v, $m mode: controller $1, host $2 -> host got '$(h 'cat /tmp/typed')'"; done; done; done
+echo "what the same keys give locally:"; for l in de es us; do c "setxkbmap $l; xmodmap -pke | awk '\$2==47||\$2==48||\$2==52||\$2==29||\$2==20||\$2==11{printf \"%s:%s/%s \", \$2,\$4,\$5} END{print \"\"}'" | sed "s/^/$l /"; done; shot layout

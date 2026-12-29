@@ -1,0 +1,4 @@
+. $W/src/t/pre.sh; runner_tools; get nightly rustdesk-1.5.5-x86_64.deb nightly.deb; get nightly rustdesk-1.5.5-0-x86_64.pkg.tar.zst nightly.pkg.tar.zst; host_up; host_run
+mk ctl archlinux:latest; cr 'pacman -Syu --noconfirm >/dev/null 2>&1; pacman -S --noconfirm --needed libpulse >/dev/null 2>&1; pacman -U --noconfirm /pkg/nightly.pkg.tar.zst >/dev/null 2>&1; pacman -S --noconfirm --needed qtile xorg-server-xvfb xterm dbus procps-ng mesa libglvnd xdotool xorg-xprop xorg-xwininfo > /tmp/p.log 2>&1; echo pacman=$?; pacman -Q qtile rustdesk'
+base ctl :88; ctl_x 1280x800; bg 'exec qtile start > /tmp/qtile.log 2>&1'; sleep 5; bg 'exec rustdesk > /tmp/main.log 2>&1'; sleep 22; shot qtile-main
+cr 'pkill -x rustdesk; sleep 2; true'; connect /usr/bin/rustdesk 25; shot qtile-session; c 'tail -3 /tmp/qtile.log | cut -c1-200'
