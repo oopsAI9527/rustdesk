@@ -1,8 +1,8 @@
 diff --git a/src/gpu_egl.c b/src/gpu_egl.c
-index 6ab726c..2039194 100644
+index 6ab726c..1a95e28 100644
 --- a/src/gpu_egl.c
 +++ b/src/gpu_egl.c
-@@ -846,6 +846,31 @@ static EGLDisplay egl_display_for_ctx(const drmtap_ctx *ctx) {
+@@ -846,6 +846,32 @@ static EGLDisplay egl_display_for_ctx(const drmtap_ctx *ctx) {
      return display;
  }
  
@@ -23,9 +23,10 @@ index 6ab726c..2039194 100644
 +/* Make drmtap_gpu_egl_available() answer 0 for the device of @ctx. */
 +static void drop_egl_display_for_ctx(const drmtap_ctx *ctx) {
 +    pthread_mutex_lock(&g_egl_display_lock);
-+    for (int i = 0; i < g_egl_display_count; i++) {
++    for (int i = 0; i < g_egl_display_count && i < DRMTAP_EGL_DISPLAY_SLOTS; i++) {
 +        if (strcmp(g_egl_displays[i].device_path, ctx->device_path) == 0) {
 +            g_egl_displays[i].display = EGL_NO_DISPLAY;
++            break;
 +        }
 +    }
 +    pthread_mutex_unlock(&g_egl_display_lock);
@@ -34,7 +35,7 @@ index 6ab726c..2039194 100644
  /* ========================================================================= */
  /* EGL state management                                                      */
  /* ========================================================================= */
-@@ -942,6 +967,16 @@ static int egl_init(drmtap_ctx *ctx, egl_state_t *state) {
+@@ -942,6 +968,16 @@ static int egl_init(drmtap_ctx *ctx, egl_state_t *state) {
          }
      }
  
