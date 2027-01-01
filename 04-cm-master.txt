@@ -1,0 +1,157 @@
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c5 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    838 root     Fri Jan  1 02:09:54 2027 /usr/bin/rustdesk --service
+   2261 root     Fri Jan  1 02:10:35 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   2269 alice    Fri Jan  1 02:10:35 2027 /usr/share/rustdesk/rustdesk --server
+   2294 alice    Fri Jan  1 02:10:35 2027 /usr/share/rustdesk/rustdesk --tray
+##### master: 12 sessions, 9 s each; rustdesk-1.5.5-0.x86_64
+session  1 cm after 3 s: 4622(3s)       at the end: 4622(12s)      4 s later: -          host ended it: None
+session  2 cm after 3 s: 5746(3s)       at the end: 5746(12s)      4 s later: -          host ended it: None
+session  3 cm after 3 s: 6753(3s)       at the end: 6753(12s)      4 s later: -          host ended it: None
+session  4 cm after 3 s: 7740(3s)       at the end: 7740(12s)      4 s later: -          host ended it: None
+session  5 cm after 3 s: 8725(3s)       at the end: 8725(12s)      4 s later: -          host ended it: None
+session  6 cm after 3 s: 9828(3s)       at the end: 9828(12s)      4 s later: -          host ended it: None
+session  7 cm after 3 s: 10837(3s)      at the end: 10837(12s)     4 s later: -          host ended it: None
+session  8 cm after 3 s: 11821(3s)      at the end: 11821(12s)     4 s later: -          host ended it: None
+session  9 cm after 3 s: 12803(3s)      at the end: 12803(12s)     4 s later: -          host ended it: None
+session 10 cm after 3 s: 13904(3s)      at the end: 13904(12s)     4 s later: -          host ended it: None
+session 11 cm after 3 s: 14912(3s)      at the end: 14912(12s)     4 s later: -          host ended it: None
+session 12 cm after 3 s: 15896(3s)      at the end: 15896(12s)     4 s later: -          host ended it: None
+guest screen master: 1280x800 50401 colours
+     36 rustdesk: Attempted to set message handler on an FlBinaryMessenger without an engine
+     27 rustdesk: <asynchronous suspension>
+     12 rustdesk: Try setting transparent
+     12 rustdesk: flutter: registerEventHandler theme theme
+     12 rustdesk: flutter: registerEventHandler load_recent_peers recent peer
+     12 rustdesk: flutter: registerEventHandler load_lan_peers discovered peer
+     12 rustdesk: flutter: registerEventHandler load_group_peers group peer
+     12 rustdesk: flutter: registerEventHandler load_fav_peers fav peer
+     12 rustdesk: flutter: registerEventHandler load_address_book_peers address book peer
+     12 rustdesk: flutter: registerEventHandler language language
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines recent peer
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines group peer
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines fav peer
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines discovered peer
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines address book peer
+     12 rustdesk: flutter: model  closed
+     12 rustdesk: flutter: launch with 1 args
+     12 rustdesk: flutter: initializing FFI cm
+     12 rustdesk: flutter: _globalFFI init end
+     12 rustdesk: flutter: _globalFFI init
+     12 rustdesk: flutter: --cm started
+     12 rustdesk: flutter: Bring window 'null' on top
+     12 rustdesk: flutter: _appType:cm,info1-id:d2818a26ebb344c5b1f4d9a24fa56e3a,info2-name:Fedora Linux,dir:/home/alice/Documents
+      9 rustdesk: [ERROR:flutter/runtime/dart_vm_initializer.cc(41)] Unhandled Exception: PlatformException(window_destroyed, The window has been destroyed, null, null)
+      9 rustdesk: #1      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:334)
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-11-19.log
+[2027-01-01 02:11:19.397828 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:11:19.401176 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:11:19.664400 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:11:19.664464 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:11:19.664524 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 800
+[2027-01-01 02:11:19.979194 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:11:31.589509 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:11:31.589603 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-11-36.log
+[2027-01-01 02:11:36.221320 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:11:36.223197 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:11:36.482714 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:11:36.482761 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:11:36.482813 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1770
+[2027-01-01 02:11:36.502773 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:11:48.373163 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:11:48.373221 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-11-52.log
+[2027-01-01 02:11:52.993209 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:11:52.996467 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:11:53.235577 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:11:53.235630 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:11:53.235692 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1771
+[2027-01-01 02:11:53.258884 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:12:05.185903 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:12:05.185960 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-12-09.log
+[2027-01-01 02:12:09.792870 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:12:09.797322 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:12:10.050714 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:12:10.050768 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:12:10.050815 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1772
+[2027-01-01 02:12:10.081564 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:12:21.979419 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:12:21.979516 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-12-26.log
+[2027-01-01 02:12:26.611580 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:12:26.613940 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:12:26.831308 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:12:26.831360 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:12:26.831416 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1773
+[2027-01-01 02:12:26.855867 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:12:38.717391 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:12:38.717459 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-12-43.log
+[2027-01-01 02:12:43.354615 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:12:43.357005 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:12:43.609918 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:12:43.609958 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:12:43.610001 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 614
+[2027-01-01 02:12:43.629791 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:12:55.503197 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:12:55.503263 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-13-00.log
+[2027-01-01 02:13:00.179700 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:13:00.180349 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:13:00.415891 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:13:00.415955 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:13:00.416093 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 615
+[2027-01-01 02:13:00.446724 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:13:12.300923 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:13:12.300985 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-13-16.log
+[2027-01-01 02:13:16.932501 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:13:16.938328 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:13:17.172995 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:13:17.173158 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:13:17.173217 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 616
+[2027-01-01 02:13:17.197899 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:13:29.059114 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:13:29.059240 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-13-33.log
+[2027-01-01 02:13:33.710350 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:13:33.712974 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:13:33.919401 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:13:33.919458 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:13:33.919502 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 617
+[2027-01-01 02:13:33.944350 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:13:45.863590 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:13:45.863719 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-13-50.log
+[2027-01-01 02:13:50.507694 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:13:50.510602 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:13:50.747521 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:13:50.747561 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:13:50.747592 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 284
+[2027-01-01 02:13:50.765775 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:14:02.729418 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:14:02.729478 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-14-07.log
+[2027-01-01 02:14:07.362054 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:14:07.379442 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:14:07.596858 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:14:07.596940 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:14:07.597010 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 285
+[2027-01-01 02:14:07.616563 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:14:19.509595 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:14:19.509660 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+[2027-01-01 02:14:24.160442 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:14:24.181092 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:14:24.377869 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:14:24.377931 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:14:24.377983 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 286
+[2027-01-01 02:14:24.408915 +00:00] INFO [src/privacy_mode/linux/kwin.rs:38] Privacy mode: unavailable on KWin with DRM screen capture
+[2027-01-01 02:14:36.303243 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:14:36.303359 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+     12  WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+-- coredumps
+--- end 02:14:44
