@@ -1,0 +1,14 @@
+##### q1 mode=q
+client screen q1-0-greeter: Ge Friday, January 1 € a alice ; 1:44AM ii 6 @& a 2 es ¢ CO) 
+login at 01:44:58
+client screen q1-after6: ‘onr ing 
+client screen q1-after8: 
+client screen q1-after12: 
+client screen q1-after25: 
+-- client log
+[2027-01-01 01:44:38.998528 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 83.703µs
+[2027-01-01 01:45:04.309863 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+-- tcp
+-- guest processes
+tail: cannot open '/root/watch.log' for reading: No such file or directory
+--- end 01:45:56
