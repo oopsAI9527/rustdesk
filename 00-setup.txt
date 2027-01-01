@@ -1,0 +1,36 @@
+host apt=0
+b3111ed43904c42e08f10da027802c236273bb8fca2372047e361aad011e607b  rd.deb
+8a087127ff5ffd92a14f149f0e2170c0685547271da75b4638c663bb8ba4ded4  rd.rpm
+<num>
+3deac6366b7ab3a2f0c60e96292362ec707ea245c8a5d3cbdff02f5afaa6f1c0  base.img
+status: done
+7.0.0-48-generic
+Ubuntu 26.04.1 LTS
+apt=0
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+rustdesk=0
+3 Name=gdm-greeter Seat= Type=unspecified Class=manager-early Active=yes State=active 
+4 Name=root Seat= Type=tty Class=user Active=yes State=active 
+5 Name=root Seat= Type=unspecified Class=manager-early Active=yes State=active 
+c1 Name=gdm-greeter Seat=seat0 Type=wayland Class=greeter Active=yes State=active 
+   6164 root     Fri Jan  1 01:44:17 2027 /usr/bin/rustdesk --service
+   7194 root     Fri Jan  1 01:44:24 2027 sudo -u gdm-greeter -- env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.4Q3J13 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3
+   7196 gdm-gre+ Fri Jan  1 01:44:24 2027 /usr/share/rustdesk/rustdesk --server
+   7203 gdm-gre+ Fri Jan  1 01:44:24 2027 /usr/share/rustdesk/rustdesk --tray
+guest screen greeter0: 1280x800 1355 colours
+Connection refused (os error 111)
+allow-drm-capture = 'Y'
+custom-rendezvous-server = '127.0.0.1'
+direct-server = 'Y'
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=8002,fd=19))                    
+3 Name=gdm-greeter Seat= Type=unspecified Class=manager-early Active=yes State=active 
+4 Name=root Seat= Type=tty Class=user Active=yes State=active 
+5 Name=root Seat= Type=unspecified Class=manager-early Active=yes State=active 
+c1 Name=gdm-greeter Seat=seat0 Type=wayland Class=greeter Active=yes State=active 
+   1514 root     Fri Jan  1 01:47:51 2027 /usr/bin/rustdesk --service
+   2584 root     Fri Jan  1 01:47:59 2027 sudo -u gdm-greeter -- env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.YQCF13 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3
+   2586 gdm-gre+ Fri Jan  1 01:47:59 2027 /usr/share/rustdesk/rustdesk --server
+   2593 gdm-gre+ Fri Jan  1 01:47:59 2027 /usr/share/rustdesk/rustdesk --tray
+guest screen greeter1: 1280x800 1378 colours
+--- end 01:48:55
