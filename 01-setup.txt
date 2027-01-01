@@ -1,0 +1,62 @@
+grep: /tmp/dnf.log: No such file or directory
+dnf=0
+[362/369] Removing libtevent-0:0.17.2-2 100% |   1.4 KiB/s |   7.0   B |  00m00s
+[363/369] Removing dbus-libs-1:1.16.2-6 100% |   1.0   B/s |   6.0   B |  00m06s
+Complete!
+sddm-0.21.0-16.fc45.x86_64
+plasma-workspace-6.8.4-2.fc45.x86_64
+kwin-6.8.4-3.fc45.x86_64
+mesa-dri-drivers-26.3.3-1.fc45.x86_64
+pipewire-1.6.12-1.fc45.x86_64
+plasma.desktop
+[General]
+DisplayServer=wayland
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+InputMethod=
+
+[Wayland]
+CompositorCommand=kwin_wayland --no-global-shortcuts --no-lockscreen --inputmethod plasma-keyboard --locale1
+rustdesk=0
+
+After this operation, 0 B extra will be used (install 0 B, remove 0 B).
+Running transaction
+Complete!
+active
+3 Name=sddm Seat= Type=unspecified Class=manager-early Active=yes State=active 
+4 Name=root Seat= Type=tty Class=user Active=yes State=active 
+5 Name=root Seat= Type=unspecified Class=manager-early Active=yes State=active 
+c1 Name=sddm Seat=seat0 Type=wayland Class=greeter Active=yes State=active 
+c3 Name=sddm Seat= Type=unspecified Class=background-light Active=yes State=active 
+    840 root     Fri Jan  1 01:45:24 2027 /usr/bin/rustdesk --service
+   1282 root     Fri Jan  1 01:45:31 2027 sudo -E XDG_RUNTIME_DIR=/run/user/986 -u sddm /usr/share/rustdesk/rustdesk --server
+   1285 sddm     Fri Jan  1 01:45:31 2027 /usr/share/rustdesk/rustdesk --server
+   1306 sddm     Fri Jan  1 01:45:32 2027 /usr/share/rustdesk/rustdesk --tray
+guest screen greeter0: 1280x800 59975 colours
+Done!
+direct-server = 'Y'
+custom-rendezvous-server = '127.0.0.1'
+allow-drm-capture = 'Y'
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=2257,fd=12))
+1 Name=sddm Seat= Type=unspecified Class=manager-early Active=yes State=active 
+4 Name=root Seat= Type=tty Class=user Active=yes State=active 
+5 Name=root Seat= Type=unspecified Class=manager-early Active=yes State=active 
+c1 Name=sddm Seat=seat0 Type=wayland Class=greeter Active=yes State=active 
+c4 Name=sddm Seat= Type=unspecified Class=background-light Active=yes State=active 
+    840 root     Fri Jan  1 01:46:43 2027 /usr/bin/rustdesk --service
+   1288 root     Fri Jan  1 01:46:51 2027 sudo -E XDG_RUNTIME_DIR=/run/user/986 -u sddm /usr/share/rustdesk/rustdesk --server
+   1290 sddm     Fri Jan  1 01:46:51 2027 /usr/share/rustdesk/rustdesk --server
+   1312 sddm     Fri Jan  1 01:46:51 2027 /usr/share/rustdesk/rustdesk --tray
+guest screen greeter1: 1280x800 60037 colours
+Jan 01 01:46:50 localhost sudo[1117]:     root : PWD=/ ; USER=sddm ; ENV=XDG_RUNTIME_DIR=/run/user/986 ; COMMAND=/usr/share/rustdesk/rustdesk --server
+Jan 01 01:46:50 localhost audit[1117]: CRED_REFR pid=1117 uid=0 auid=<num> ses=<num> subj=system_u:system_r:unconfined_service_t:s0 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="sddm" exe="/usr/bin/sudo" 
+Jan 01 01:46:50 localhost systemd-logind[680]: New session 'c3' of user 'sddm' with class 'background-light' and type 'unspecified'.
+Jan 01 01:46:50 localhost systemd[1]: Started session-c3.scope - Session c3 of User sddm.
+Jan 01 01:46:50 localhost sudo[1117]: pam_unix(sudo:session): session opened for user sddm(uid=986) by (uid=0)
+Jan 01 01:46:50 localhost audit[1117]: USER_START pid=1117 uid=0 auid=<num> ses=<num> subj=system_u:system_r:unconfined_service_t:s0 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limi
+Jan 01 01:46:51 localhost sudo[1288]:     root : PWD=/ ; USER=sddm ; ENV=XDG_RUNTIME_DIR=/run/user/986 ; COMMAND=/usr/share/rustdesk/rustdesk --server
+Jan 01 01:46:51 localhost audit[1288]: CRED_REFR pid=1288 uid=0 auid=<num> ses=<num> subj=system_u:system_r:unconfined_service_t:s0 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="sddm" exe="/usr/bin/sudo" 
+Jan 01 01:46:51 localhost systemd-logind[680]: New session 'c4' of user 'sddm' with class 'background-light' and type 'unspecified'.
+Jan 01 01:46:51 localhost systemd[1]: Started session-c4.scope - Session c4 of User sddm.
+Jan 01 01:46:51 localhost sudo[1288]: pam_unix(sudo:session): session opened for user sddm(uid=986) by (uid=0)
+Jan 01 01:46:51 localhost audit[1288]: USER_START pid=1288 uid=0 auid=<num> ses=<num> subj=system_u:system_r:unconfined_service_t:s0 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limi
+--- end 01:47:33
