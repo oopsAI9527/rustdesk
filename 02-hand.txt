@@ -1,0 +1,73 @@
+##### c1 mode=c
+client screen c1-0-greeter: © O@10.77.0.2 q a Yd | ae 
+login at 01:48:43
+client screen c1-after6: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen c1-after8: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen c1-after12: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen c1-after25: Connection error 10 111 8 oni tion Failed toc efu r later 
+-- client log
+[2027-01-01 01:48:24.316628 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 82.404µs
+[2027-01-01 01:48:48.931074 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 01:48:49.937254 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+01:48:22.938683 IP 10.77.0.1.35935 > 10.77.0.2.21118: Flags [S],  
+01:48:22.938927 IP 10.77.0.2.21118 > 10.77.0.1.35935: Flags [S.],  ack <num>, 
+01:48:48.930798 IP 10.77.0.2.21118 > 10.77.0.1.35935: Flags [F.],  ack 427, 
+01:48:48.931233 IP 10.77.0.1.35935 > 10.77.0.2.21118: Flags [F.],  ack 36137, 
+01:48:49.936899 IP 10.77.0.1.33721 > 10.77.0.2.21118: Flags [S],  
+01:48:49.937172 IP 10.77.0.2.21118 > 10.77.0.1.33721: Flags [R.],  ack <num>, 
+-- guest processes
+01:47:57.149 1290:sddm:--server 
+01:48:46.796 1290:sddm:--server 5057:sddm:--cm 
+01:48:47.914 1290:sddm:--server 
+01:48:48.931 
+01:48:49.317 5366:alice:--server 
+##### c2 mode=c
+client screen c2-0-greeter: 1c 7.0 Log n SITOr Me un ified" 11 or ct 
+login at 01:50:24
+client screen c2-after6: 
+client screen c2-after8: 
+client screen c2-after12: 
+client screen c2-after25: 
+-- client log
+flutter: model 10.77.0.2 closed
+-- tcp
+01:50:04.372792 IP 10.77.0.1.36009 > 10.77.0.2.21118: Flags [S],  
+01:50:04.373003 IP 10.77.0.2.21118 > 10.77.0.1.36009: Flags [S.],  ack <num>, 
+01:50:04.749851 IP 10.77.0.1.36009 > 10.77.0.2.21118: Flags [F.],  ack 122, 
+01:50:04.750177 IP 10.77.0.1.36009 > 10.77.0.2.21118: Flags [R],  
+-- guest processes
+01:47:57.149 1290:sddm:--server 
+01:48:46.796 1290:sddm:--server 5057:sddm:--cm 
+01:48:47.914 1290:sddm:--server 
+01:48:48.931 
+01:48:49.317 5366:alice:--server 
+01:49:41.721 
+01:49:48.638 8556:root:--server 
+01:49:49.000 
+01:49:49.339 8748:sddm:--server 
+##### c3 mode=c
+client screen c3-0-greeter: 1c 7.0 Log n SITOr Me un ified" 11 or ct 
+login at 01:52:05
+client screen c3-after6: 
+client screen c3-after8: 
+client screen c3-after12: 
+client screen c3-after25: 
+-- client log
+flutter: model 10.77.0.2 closed
+-- tcp
+01:51:44.581015 IP 10.77.0.1.33155 > 10.77.0.2.21118: Flags [S],  
+01:51:44.581242 IP 10.77.0.2.21118 > 10.77.0.1.33155: Flags [S.],  ack <num>, 
+01:51:44.879906 IP 10.77.0.1.33155 > 10.77.0.2.21118: Flags [F.],  ack 125, 
+01:51:44.881881 IP 10.77.0.2.21118 > 10.77.0.1.33155: Flags [F.],  ack 120, 
+-- guest processes
+01:47:57.149 1290:sddm:--server 
+01:48:46.796 1290:sddm:--server 5057:sddm:--cm 
+01:48:47.914 1290:sddm:--server 
+01:48:48.931 
+01:48:49.317 5366:alice:--server 
+01:49:41.721 
+01:49:48.638 8556:root:--server 
+01:49:49.000 
+01:49:49.339 8748:sddm:--server 
+--- end 01:53:02
