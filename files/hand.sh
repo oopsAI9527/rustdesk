@@ -3,7 +3,7 @@ cl_type() { export DISPLAY=:1; xdotool mousemove 640 ${CLICKY:-512}; sleep 0.3; 
 mover() { export DISPLAY=:1; while sleep 0.02; do xdotool mousemove $((500+RANDOM%280)) $((400+RANDOM%200)); done; }
 hand() {
   local t=$1 m=$2; echo "##### $t mode=$m"
-  vm 'loginctl terminate-user alice 2>/dev/null; sleep 1; true'; sleep ${GW:-20}
+  if [ -n "$BOOT" ]; then vmreboot $BOOT; watcher; else vm 'loginctl terminate-user alice 2>/dev/null; sleep 1; true'; sleep ${GW:-20}; fi
   [ -n "$QWAKE" ] && mon "sendkey shift"
   sudo timeout 200 tcpdump -l -i tap0 -nn -tttt 'tcp port 21118 and (tcp[tcpflags] & (tcp-rst|tcp-fin|tcp-syn) != 0)' > $W/td.txt 2>/dev/null &
   client; sleep 22; cshot $t-0-greeter
