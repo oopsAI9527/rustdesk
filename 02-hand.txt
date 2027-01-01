@@ -1,0 +1,93 @@
+##### c1 mode=c
+client screen c1-0-greeter: a u Connection error 10 111 8 oni tion Failed toc efu r later 
+login at 01:46:58
+client screen c1-after6: 
+client screen c1-after8: 
+client screen c1-after12: 
+client screen c1-after25: 
+-- client log
+[2027-01-01 01:46:37.080618 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+flutter: model 10.77.0.2 closed
+-- tcp
+01:44:37.895911 IP 10.77.0.1.36065 > 10.77.0.2.21118: Flags [S],  
+01:44:37.896119 IP 10.77.0.2.21118 > 10.77.0.1.36065: Flags [S.],  ack <num>, 
+01:45:04.309762 IP 10.77.0.2.21118 > 10.77.0.1.36065: Flags [F.],  ack 295, 
+01:45:04.310011 IP 10.77.0.1.36065 > 10.77.0.2.21118: Flags [F.],  ack 60282, 
+01:45:05.311928 IP 10.77.0.1.39655 > 10.77.0.2.21118: Flags [S],  
+01:45:05.312124 IP 10.77.0.2.21118 > 10.77.0.1.39655: Flags [S.],  ack <num>, 
+01:45:53.135773 IP 10.77.0.1.39655 > 10.77.0.2.21118: Flags [F.],  ack 12792, 
+01:45:53.137015 IP 10.77.0.2.21118 > 10.77.0.1.39655: Flags [F.],  ack 398, 
+01:46:37.080343 IP 10.77.0.1.37027 > 10.77.0.2.21118: Flags [S],  
+01:46:37.080548 IP 10.77.0.2.21118 > 10.77.0.1.37027: Flags [R.],  ack <num>, 
+
+-- guest processes
+01:47:03.950 
+01:47:05.749 6883:cosmic-greeter:--server 
+01:47:13.095 
+01:47:14.914 7461:cosmic-greeter:--server 
+01:47:21.772 
+01:47:23.580 8020:cosmic-greeter:--server 
+01:47:30.939 
+01:47:32.731 8598:cosmic-greeter:--server 
+01:47:40.232 
+01:47:42.026 9184:cosmic-greeter:--server 
+01:47:48.870 
+01:47:50.672 9741:cosmic-greeter:--server 
+##### c2 mode=c
+client screen c2-0-greeter: 10.77.0.26 tu Connection error 10 111 8 Qn tion Failed to conn efu r later 
+login at 01:48:33
+client screen c2-after6: 
+client screen c2-after8: 
+client screen c2-after12: 
+client screen c2-after25: 
+-- client log
+[2027-01-01 01:48:15.826115 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 94.078µs
+[2027-01-01 01:48:15.889441 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 01:48:16.996242 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+01:48:12.198419 IP 10.77.0.1.33061 > 10.77.0.2.21118: Flags [S],  
+01:48:12.198664 IP 10.77.0.2.21118 > 10.77.0.1.33061: Flags [S.],  ack <num>, 
+01:48:15.889378 IP 10.77.0.2.21118 > 10.77.0.1.33061: Flags [F.],  ack 121, 
+01:48:15.889547 IP 10.77.0.1.33061 > 10.77.0.2.21118: Flags [F.],  ack 513, 
+01:48:16.996031 IP 10.77.0.1.35199 > 10.77.0.2.21118: Flags [S],  
+01:48:16.996181 IP 10.77.0.2.21118 > 10.77.0.1.35199: Flags [R.],  ack <num>, 
+-- guest processes
+01:48:33.801 
+01:48:35.595 12815:cosmic-greeter:--server 
+01:48:43.101 
+01:48:44.901 13402:cosmic-greeter:--server 
+01:48:52.238 
+01:48:54.042 13980:cosmic-greeter:--server 
+01:49:00.907 
+01:49:02.714 14539:cosmic-greeter:--server 
+01:49:10.060 
+01:49:11.856 15118:cosmic-greeter:--server 
+01:49:18.708 
+01:49:20.509 15680:cosmic-greeter:--server 
+##### c3 mode=c
+client screen c3-0-greeter: a u Connection error 10 111 8 oni tion Failed toc efu r later 
+login at 01:50:08
+client screen c3-after6: 
+client screen c3-after8: 
+client screen c3-after12: 
+client screen c3-after25: 
+-- client log
+[2027-01-01 01:49:47.429805 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+flutter: model 10.77.0.2 closed
+-- tcp
+01:49:47.429503 IP 10.77.0.1.36675 > 10.77.0.2.21118: Flags [S],  
+01:49:47.429744 IP 10.77.0.2.21118 > 10.77.0.1.36675: Flags [R.],  ack <num>, 
+-- guest processes
+01:50:12.940 
+01:50:14.738 19252:cosmic-greeter:--server 
+01:50:22.070 
+01:50:23.860 19830:cosmic-greeter:--server 
+01:50:30.887 
+01:50:32.691 20395:cosmic-greeter:--server 
+01:50:40.051 
+01:50:41.859 20975:cosmic-greeter:--server 
+01:50:49.229 
+01:50:51.043 21555:cosmic-greeter:--server 
+01:50:57.925 
+01:50:59.733 22112:cosmic-greeter:--server 
+--- end 01:51:05
