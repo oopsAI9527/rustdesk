@@ -1,0 +1,191 @@
+##### f1 mode=c
+client screen f1-0-greeter: © W©& 10.77.0.2@localhost a | Yd | ae 
+login at 01:55:50
+client screen f1-after6: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f1-after8: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f1-after12: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f1-after25: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen f1-guest: 1280x800 50402 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c6 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    838 root     Fri Jan  1 01:54:51 2027 /usr/bin/rustdesk --service
+   4206 root     Fri Jan  1 01:55:57 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4210 alice    Fri Jan  1 01:55:57 2027 /usr/share/rustdesk/rustdesk --server
+   4227 alice    Fri Jan  1 01:55:57 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 01:55:30.932584 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 88.265µs
+[2027-01-01 01:55:56.569989 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 01:55:57.574045 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+01:55:29.574424 IP 10.77.0.1.43851 > 10.77.0.2.21118: Flags [S],  
+01:55:29.574626 IP 10.77.0.2.21118 > 10.77.0.1.43851: Flags [S.],  ack <num>, 
+01:55:56.569919 IP 10.77.0.2.21118 > 10.77.0.1.43851: Flags [F.],  ack 436, 
+01:55:56.570313 IP 10.77.0.1.43851 > 10.77.0.2.21118: Flags [F.],  ack 59116, 
+01:55:57.573338 IP 10.77.0.1.41011 > 10.77.0.2.21118: Flags [S],  
+01:55:57.573952 IP 10.77.0.2.21118 > 10.77.0.1.41011: Flags [R.],  ack <num>, 
+-- guest processes
+01:55:28.132 1289:sddm:--server 
+01:55:52.537 1289:sddm:--server 3499:sddm:--cm 
+01:55:52.720 1289:sddm:--server 
+01:55:56.661 
+01:55:57.092 4089:alice:--server 
+01:55:57.284 
+01:55:57.681 4210:alice:--server 
+##### f2 mode=m
+client screen f2-0-greeter: © W©& 10.77.0.2@localhost qa Yd | ae 
+login at 01:58:05
+client screen f2-after6: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen f2-after8: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen f2-after12: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen f2-after25: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+guest screen f2-guest: 1280x800 50402 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c6 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    838 root     Fri Jan  1 01:57:06 2027 /usr/bin/rustdesk --service
+   4159 root     Fri Jan  1 01:58:12 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4180 alice    Fri Jan  1 01:58:13 2027 /usr/share/rustdesk/rustdesk --server
+   4212 alice    Fri Jan  1 01:58:13 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 01:57:45.904836 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 130.193µs
+[2027-01-01 01:58:11.635413 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+-- tcp
+01:57:44.711818 IP 10.77.0.1.42501 > 10.77.0.2.21118: Flags [S],  
+01:57:44.712016 IP 10.77.0.2.21118 > 10.77.0.1.42501: Flags [S.],  ack <num>, 
+01:58:11.634801 IP 10.77.0.2.21118 > 10.77.0.1.42501: Flags [R.],  ack 1434, 
+-- guest processes
+01:57:43.296 1292:sddm:--server 
+01:58:11.764 
+01:58:12.187 3964:alice:--server 
+01:58:13.008 
+01:58:13.449 4180:alice:--server 
+##### f3 mode=m
+client screen f3-0-greeter: © W©& 10.77.0.2@localhost qa Yd ae 
+login at 02:00:23
+client screen f3-after6: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen f3-after8: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen f3-after12: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen f3-after25: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+guest screen f3-guest: 1280x800 50399 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c6 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    842 root     Fri Jan  1 01:59:24 2027 /usr/bin/rustdesk --service
+   4202 root     Fri Jan  1 02:00:30 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4211 alice    Fri Jan  1 02:00:30 2027 /usr/share/rustdesk/rustdesk --server
+   4229 alice    Fri Jan  1 02:00:30 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:00:03.248029 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 84.898µs
+[2027-01-01 02:00:29.864770 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+-- tcp
+02:00:01.961711 IP 10.77.0.1.45113 > 10.77.0.2.21118: Flags [S],  
+02:00:01.961948 IP 10.77.0.2.21118 > 10.77.0.1.45113: Flags [S.],  ack <num>, 
+02:00:29.863775 IP 10.77.0.2.21118 > 10.77.0.1.45113: Flags [R.],  ack 1663, 
+-- guest processes
+02:00:00.562 1291:sddm:--server 
+02:00:26.255 1291:sddm:--server 3594:sddm:--cm 
+02:00:27.905 1291:sddm:--server 
+02:00:29.825 
+02:00:30.246 4051:alice:--server 
+02:00:30.694 
+02:00:31.120 4211:alice:--server 
+##### f4 mode=q
+client screen f4-0-greeter: © W©& 10.77.0.2@localhost q a Yd ae 
+login at 02:02:42
+client screen f4-after6: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f4-after8: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f4-after12: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f4-after25: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen f4-guest: 1280x800 50401 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c6 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    839 root     Fri Jan  1 02:01:42 2027 /usr/bin/rustdesk --service
+   4199 root     Fri Jan  1 02:02:48 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4203 alice    Fri Jan  1 02:02:48 2027 /usr/share/rustdesk/rustdesk --server
+   4221 alice    Fri Jan  1 02:02:48 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:02:22.362963 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 98.986µs
+[2027-01-01 02:02:47.678788 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 02:02:48.681844 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+02:02:21.129240 IP 10.77.0.1.44561 > 10.77.0.2.21118: Flags [S],  
+02:02:21.129441 IP 10.77.0.2.21118 > 10.77.0.1.44561: Flags [S.],  ack <num>, 
+02:02:47.678663 IP 10.77.0.2.21118 > 10.77.0.1.44561: Flags [F.],  ack 290, 
+02:02:47.678947 IP 10.77.0.1.44561 > 10.77.0.2.21118: Flags [F.],  ack 47928, 
+02:02:48.681557 IP 10.77.0.1.38083 > 10.77.0.2.21118: Flags [S],  
+02:02:48.681762 IP 10.77.0.2.21118 > 10.77.0.1.38083: Flags [R.],  ack <num>, 
+-- guest processes
+02:02:19.642 1291:sddm:--server 
+02:02:44.940 1291:sddm:--server 3606:sddm:--cm 
+02:02:46.222 1291:sddm:--server 
+02:02:47.644 
+02:02:48.050 4027:alice:--server 
+02:02:48.432 
+02:02:48.803 4203:alice:--server 
+##### f5 mode=c
+client screen f5-0-greeter: © W©& 10.77.0.2@localhost q @ Yd ae 
+login at 02:04:57
+client screen f5-after6: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f5-after8: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f5-after12: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f5-after25: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen f5-guest: 1280x800 50698 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c6 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    840 root     Fri Jan  1 02:03:57 2027 /usr/bin/rustdesk --service
+   4200 root     Fri Jan  1 02:05:03 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4207 alice    Fri Jan  1 02:05:03 2027 /usr/share/rustdesk/rustdesk --server
+   4221 alice    Fri Jan  1 02:05:03 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:04:37.064873 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 91.271µs
+[2027-01-01 02:05:02.561009 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 02:05:03.570433 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+02:04:35.861569 IP 10.77.0.1.35463 > 10.77.0.2.21118: Flags [S],  
+02:04:35.861783 IP 10.77.0.2.21118 > 10.77.0.1.35463: Flags [S.],  ack <num>, 
+02:05:02.560799 IP 10.77.0.2.21118 > 10.77.0.1.35463: Flags [F.],  ack 447, 
+02:05:02.561135 IP 10.77.0.1.35463 > 10.77.0.2.21118: Flags [F.],  ack 52444, 
+02:05:03.565702 IP 10.77.0.1.33439 > 10.77.0.2.21118: Flags [S],  
+02:05:03.570021 IP 10.77.0.2.21118 > 10.77.0.1.33439: Flags [R.],  ack <num>, 
+-- guest processes
+02:04:34.463 1289:sddm:--server 
+02:04:59.612 1289:sddm:--server 3613:sddm:--cm 
+02:05:00.912 1289:sddm:--server 
+02:05:02.536 
+02:05:02.949 4077:alice:--server 
+02:05:03.317 
+02:05:03.710 4207:alice:--server 
+##### f6 mode=m
+client screen f6-0-greeter: © W©& 10.77.0.2@localhost 4 @ Yd ae 
+login at 02:07:11
+client screen f6-after6: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen f6-after8: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen f6-after12: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen f6-after25: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+guest screen f6-guest: 1280x800 50405 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c6 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    836 root     Fri Jan  1 02:06:12 2027 /usr/bin/rustdesk --service
+   4189 root     Fri Jan  1 02:07:18 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4210 alice    Fri Jan  1 02:07:18 2027 /usr/share/rustdesk/rustdesk --server
+   4232 alice    Fri Jan  1 02:07:18 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:06:51.334590 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 100.578µs
+[2027-01-01 02:07:17.686754 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+-- tcp
+02:06:50.125405 IP 10.77.0.1.40929 > 10.77.0.2.21118: Flags [S],  
+02:06:50.125596 IP 10.77.0.2.21118 > 10.77.0.1.40929: Flags [S.],  ack <num>, 
+02:07:17.683799 IP 10.77.0.2.21118 > 10.77.0.1.40929: Flags [R.],  ack 1592, 
+-- guest processes
+02:06:48.728 1291:sddm:--server 
+02:07:14.388 1291:sddm:--server 3617:sddm:--cm 
+02:07:16.136 1291:sddm:--server 
+02:07:17.695 
+02:07:18.119 4042:alice:--server 
+02:07:18.536 
+02:07:19.038 4210:alice:--server 
+--- end 02:08:14
