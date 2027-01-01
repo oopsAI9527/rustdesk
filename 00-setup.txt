@@ -1,0 +1,94 @@
+host apt=0
+b3111ed43904c42e08f10da027802c236273bb8fca2372047e361aad011e607b  rd.deb
+8a087127ff5ffd92a14f149f0e2170c0685547271da75b4638c663bb8ba4ded4  rd.rpm
+<num>
+ce8aacfc51dca2628edf87901336f21d0443bb9961d8523e727f33d76c2c77e2  base.img
+status: done
+6.8.0-155-generic
+Ubuntu 24.04.5 LTS
+Get:55 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 c-n-f Metadata [468 B]
+Fetched 39.7 MB in 5s (8403 kB/s)
+Reading package lists...
+apt=0
+ root @ user manager service: systemd[1096]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+cosmic-comp 0.1~<num>~24.04~2b5c481
+cosmic-greeter 1.12.0~<num>~24.04~55719f9
+cosmic-session 1.12.0~<num>~24.04~c59ef03
+greetd 0.10.0~<num>~24.04~5ebaac2
+libegl-mesa0:amd64 26.1.6-1pop0~<num>~24.04~a5619ea
+pipewire:amd64 1.6.8-1pop1~<num>~24.04~fdff050
+xdg-desktop-portal-cosmic 1.12.0~<num>~24.04~d48ec8b
+cosmic-greeter-daemon.service                enabled         enabled
+cosmic-greeter.service                       indirect        enabled
+display-manager.service                      alias           -
+greetd.service                               disabled        enabled
+graphical.target
+[terminal]
+# The VT to run the greeter on. Can be "next", "current" or a number
+# designating the VT.
+vt = 1
+
+# The default session, also known as the greeter.
+[default_session]
+
+# `agreety` is the bundled agetty/login-lookalike. You can replace `/bin/sh`
+# with whatever you want started, such as `sway`.
+command = "agreety --cmd /bin/sh"
+
+# The user to run the command as. The privileges this user must have depends
+# on the greeter. A graphical greeter may for example require the user to be
+# in the `video` group.
+user = "greeter"
+[terminal]
+vt = "1"
+
+[general]
+service = "cosmic-greeter"
+
+[default_session]
+command = "cosmic-greeter-start"
+user = "cosmic-greeter"
+rustdesk=0
+Created symlink /etc/systemd/system/default.target → /usr/lib/systemd/system/graphical.target.
+1 Name=cosmic-greeter Seat=seat0 Type=tty Class=greeter Active=yes State=active 
+5 Name=root Seat= Type=tty Class=user Active=yes State=active 
+    968 root     Fri Jan  1 01:39:45 2027 /usr/bin/rustdesk --service
+   1297 root     Fri Jan  1 01:39:52 2027 sudo -E XDG_RUNTIME_DIR=/run/user/986 -u cosmic-greeter /usr/share/rustdesk/rustdesk --server
+   1298 cosmic-+ Fri Jan  1 01:39:52 2027 /usr/share/rustdesk/rustdesk --server
+   1305 cosmic-+ Fri Jan  1 01:39:52 2027 /usr/share/rustdesk/rustdesk --tray
+guest screen greeter0: 1280x800 39197 colours
+Done!
+direct-server = 'Y'
+allow-drm-capture = 'Y'
+custom-rendezvous-server = '127.0.0.1'
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=1998,fd=20))                   
+1 Name=cosmic-greeter Seat=seat0 Type=tty Class=greeter Active=yes State=active 
+5 Name=root Seat= Type=tty Class=user Active=yes State=active 
+    972 root     Fri Jan  1 01:40:59 2027 /usr/bin/rustdesk --service
+   1214 root     Fri Jan  1 01:41:00 2027 sudo -E XDG_RUNTIME_DIR=/run/user/986 -u cosmic-greeter /usr/share/rustdesk/rustdesk --server
+   1215 cosmic-+ Fri Jan  1 01:41:00 2027 /usr/share/rustdesk/rustdesk --server
+   1225 cosmic-+ Fri Jan  1 01:41:00 2027 [rustdesk] <defunct>
+guest screen greeter1: 1280x800 39162 colours
+Jan 01 01:41:01 ubuntu cosmic-greeter[1167]: Failed to apply user display config
+Jan 01 01:41:01 ubuntu cosmic-greeter[1167]: Failed to apply user display config
+Jan 01 01:41:01 ubuntu sudo[1214]:     root : PWD=/ ; USER=cosmic-greeter ; ENV=XDG_RUNTIME_DIR=/run/user/986 ; COMMAND=/usr/share/rustdesk/rustdesk --server
+Jan 01 01:41:01 ubuntu sudo[1214]: pam_unix(sudo:session): session opened for user cosmic-greeter(uid=986) by (uid=0)
+Jan 01 01:41:01 ubuntu cosmic-greeter[1167]: no rectangle for surface Id(3)
+Jan 01 01:41:02 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Dark
+Jan 01 01:41:02 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTk
+Jan 01 01:41:02 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Mode
+Jan 01 01:41:04 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Dark
+Jan 01 01:41:04 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Mode
+Jan 01 01:41:04 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTk
+Jan 01 01:41:08 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTk
+Jan 01 01:41:08 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Dark
+Jan 01 01:41:08 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Mode
+Jan 01 01:41:16 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Mode
+Jan 01 01:41:16 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTk
+Jan 01 01:41:16 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Dark
+Jan 01 01:41:32 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Mode
+Jan 01 01:41:32 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTheme.Dark
+Jan 01 01:41:32 ubuntu cosmic-greeter[1167]: Failed to create watcher for com.system76.CosmicTk
+--- end 01:41:50
