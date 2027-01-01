@@ -25,7 +25,7 @@ while time.time() - T0 < seconds:
     except Exception as e:
         s = repr(e)
         if s != last: log('no session:', s); last = s
-        time.sleep(2); continue
+        time.sleep(float(os.environ.get("POLL") or 2)); continue
     n += 1; last = None
     if os.environ.get('DISP'): c.send(pb.Message(misc=pb.Misc(switch_display=pb.SwitchDisplay(display=int(os.environ['DISP'])))))
     t1 = time.time(); data = []; log('session', n)
