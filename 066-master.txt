@@ -1,0 +1,381 @@
+##### p1 early=1
+login at 02:31:47
+guest screen p1-guest: 1280x800 2 colours
+   0.3 session 1
+  20.5 session 1 ended after 20.1 s: EOFError()
+  20.5 session 1 frames 131
+  22.8 picture p1-1 1280x800 5 colours
+  22.8 no session: ConnectionRefusedError(111, 'Connection refused')
+  26.6 session 2
+  50.0 session 2 frames 203
+  51.5 picture p1-2 1280x800 2 colours
+02:31:49.955 1183:cosmic-greeter:--server 
+02:31:53.613 
+02:31:54.914 24620:alice:--server 
+02:31:59.541 24620:alice:--server 29093:alice:--cm 
+02:31:59.890 24620:alice:--server 
+-- master
+02:31:32.984 systemd-logind:743:yx1 
+02:31:33.213 rustdesk:969:nx1 systemd-logind:743:yx1 
+02:31:33.221 systemd-logind:743:yx1 
+02:31:33.230 rustdesk:969:nx1 systemd-logind:743:yx1 
+02:31:33.253 rustdesk:969:nx3 systemd-logind:743:yx1 
+02:31:33.262 systemd-logind:743:yx1 
+02:31:33.268 rustdesk:969:nx1 systemd-logind:743:yx1 
+02:31:33.274 rustdesk:969:nx2 systemd-logind:743:yx1 
+02:31:33.290 systemd-logind:743:yx1 
+02:31:34.011 rustdesk:969:nx1 systemd-logind:743:yx1 
+02:31:34.047 rustdesk:969:nx2 systemd-logind:743:yx1 
+02:31:34.053 rustdesk:1183:nx1 systemd-logind:743:yx1 
+02:31:34.066 rustdesk:1183:nx1 rustdesk:969:nx2 systemd-logind:743:yx1 
+02:31:34.073 rustdesk:1183:nx1 rustdesk:969:nx1 systemd-logind:743:yx1 
+02:31:34.080 rustdesk:1183:nx1 rustdesk:969:nx2 systemd-logind:743:yx1 
+02:31:34.096 rustdesk:1183:nx1 rustdesk:969:nx3 systemd-logind:743:yx1 
+02:31:34.102 rustdesk:1183:nx1 rustdesk:969:nx1 systemd-logind:743:yx1 
+02:31:34.118 rustdesk:1183:nx2 rustdesk:969:nx1 systemd-logind:743:yx1 
+02:31:48.954 rustdesk:1183:nx1 systemd-logind:743:yx1 
+02:31:49.002 rustdesk:1183:nx1 
+02:31:49.202 rustdesk:1183:nx1 rustdesk:969:nx1 
+02:31:49.212 rustdesk:1183:nx1 rustdesk:969:nx2 
+02:31:49.222 rustdesk:1183:nx1 rustdesk:969:nx3 
+02:31:49.245 rustdesk:1183:nx1 rustdesk:969:nx1 
+02:31:49.283 rustdesk:1183:nx1 rustdesk:969:nx2 
+02:31:49.379 rustdesk:1183:nx1 rustdesk:969:nx1 
+02:31:49.518 rustdesk:1183:nx1 rustdesk:969:nx2 
+02:31:49.607 rustdesk:1183:nx1 rustdesk:969:nx1 rustdesk:969:yx1 
+02:31:52.940 rustdesk:1183:nx1 rustdesk:969:yx1 
+02:31:53.554 rustdesk:969:yx1 
+02:31:56.755 rustdesk:969:nx1 rustdesk:969:yx1 
+02:31:56.797 rustdesk:969:nx2 rustdesk:969:yx1 
+02:31:56.809 rustdesk:969:yx1 
+02:31:57.813 rustdesk:26680:nx1 rustdesk:969:yx1 
+02:31:57.904 rustdesk:969:yx1 
+02:31:57.915 rustdesk:26680:nx1 rustdesk:969:yx1 
+02:31:57.947 rustdesk:969:yx1 
+02:31:57.954 rustdesk:26680:nx1 rustdesk:969:yx1 
+02:31:57.987 rustdesk:969:yx1 
+02:31:59.193 rustdesk:969:nx1 rustdesk:969:yx1 
+02:31:59.225 rustdesk:969:nx2 rustdesk:969:yx1 
+02:31:59.231 rustdesk:969:yx1 
+02:32:01.162 rustdesk:969:nx1 rustdesk:969:yx1 
+02:32:01.186 rustdesk:969:nx2 rustdesk:969:yx1 
+02:32:01.192 rustdesk:969:yx1 
+02:32:01.199 rustdesk:24620:nx1 rustdesk:969:yx1 
+02:32:01.207 rustdesk:24620:nx1 rustdesk:969:nx2 rustdesk:969:yx1 
+02:32:01.219 rustdesk:24620:nx1 rustdesk:969:nx1 rustdesk:969:yx1 
+02:32:01.227 rustdesk:24620:nx1 rustdesk:969:nx2 rustdesk:969:yx1 
+02:32:01.235 rustdesk:24620:nx1 rustdesk:969:nx3 rustdesk:969:yx1 
+02:32:01.243 rustdesk:24620:nx1 rustdesk:969:nx1 rustdesk:969:yx1 
+02:32:01.399 rustdesk:24620:nx2 rustdesk:969:nx1 rustdesk:969:yx1 
+02:32:23.260 rustdesk:24620:nx1 rustdesk:969:nx1 rustdesk:969:yx1 
+02:32:23.334 rustdesk:24620:nx1 rustdesk:969:yx1 
+-- strace
+102297:31254 02:32:21.213859 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+102362:31254 02:32:21.242636 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+102506:31254 02:32:21.278945 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+102654:31254 02:32:21.315330 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+102840:31254 02:32:21.346012 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY <unfinished ...>
+102968:31254 02:32:21.379717 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY <unfinished ...>
+103132:31254 02:32:21.411814 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103198:31254 02:32:21.448565 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103263:31254 02:32:21.476358 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103320:31254 02:32:21.508788 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103382:31254 02:32:21.545178 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY <unfinished ...>
+103444:31254 02:32:21.578526 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103501:31254 02:32:21.617808 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103568:31254 02:32:21.644046 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103631:31254 02:32:21.677812 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY <unfinished ...>
+103723:31254 02:32:21.707331 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103774:31254 02:32:21.744982 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103845:31254 02:32:21.776773 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 50
+103896:31254 02:32:21.806909 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103955:31254 02:32:21.839097 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104012:31254 02:32:21.872954 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104071:31254 02:32:21.904193 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104130:31254 02:32:21.952987 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 56
+104197:31254 02:32:21.975847 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104250:31254 02:32:22.004045 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104332:31254 02:32:22.037857 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104391:31254 02:32:22.075274 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104452:31254 02:32:22.110902 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104509:31254 02:32:22.137830 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104566:31254 02:32:22.169340 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104624:31254 02:32:22.202630 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104687:31254 02:32:22.233890 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104755:31254 02:32:22.268855 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104812:31254 02:32:22.300155 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104874:31254 02:32:22.335173 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104962:31254 02:32:22.366767 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105021:31254 02:32:22.401274 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105082:31254 02:32:22.437043 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105144:31254 02:32:22.480362 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105201:31254 02:32:22.504926 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105258:31254 02:32:22.531062 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105315:31254 02:32:22.564238 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105381:31254 02:32:22.597561 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 50
+105433:31254 02:32:22.638643 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105496:31254 02:32:22.661837 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105697:31254 02:32:22.698423 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105900:31254 02:32:22.735248 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106036:31254 02:32:22.765774 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106162:31254 02:32:22.806617 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY <unfinished ...>
+106218:31254 02:32:22.827000 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106275:31254 02:32:22.862927 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106332:31254 02:32:22.897126 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106390:31254 02:32:22.928718 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106449:31254 02:32:22.962032 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106512:31254 02:32:22.997295 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106571:31254 02:32:23.025727 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106795:31254 02:32:23.061127 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106861:25811 02:32:23.088358 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, c
+106930:25811 02:32:23.106452 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, c
+106934:31254 02:32:23.118866 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 31
+-rw-r--r-- 1 root root 7838334 Jan  1 02:32 /root/st.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+[2027-01-01 02:31:02.244831 +00:00] INFO [src/ipc/drm.rs:827] drm: pre-warm framebuffer primed in 440.749µs
+[2027-01-01 02:31:02.250145 +00:00] INFO [src/ipc/drm.rs:696] drm: display cache refreshed (topology changed)
+[2027-01-01 02:31:33.254886 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:31:33.284344 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:31:34.057814 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 1.353465ms
+[2027-01-01 02:31:34.060062 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:31:34.071804 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 70.322107ms (dma-buf packet path)
+[2027-01-01 02:31:34.189458 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 15 fps
+[2027-01-01 02:31:44.193290 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:31:48.941853 +00:00] WARN [src/ipc/drm.rs:1460] drm: capture error: drmtap_grab_packet failed: errno 19; closing _drm connection
+[2027-01-01 02:31:49.219196 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:31:49.270160 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 4.41114ms
+[2027-01-01 02:31:49.272752 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:31:50.170677 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 969.795687ms (cpu path)
+[2027-01-01 02:31:50.229631 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:31:52.925006 +00:00] WARN [src/ipc/drm.rs:1095] drm: _drm peer no longer matches the active session (or it is unknown); closing
+[2027-01-01 02:31:53.093800 +00:00] WARN [src/ipc/auth.rs:544] Rejected unauthorized connection on protected service-scoped IPC channel: postfix=_drm, peer_uid=Some(986), active_uid=Some(1000)
+[2027-01-01 02:31:56.802975 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:31:59.229964 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:32:01.198835 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 1.734698ms
+[2027-01-01 02:32:01.199880 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:32:01.219658 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 63.035184ms (dma-buf packet path)
+[2027-01-01 02:32:02.044852 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:32:17.508753 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 29 fps
+[2027-01-01 02:32:23.291834 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: Connection reset by peer (os error 104)
+== /root/.local/share/logs/RustDesk/option/rustdesk_rCURRENT.log
+[2027-01-01 01:40:35.124372 +00:00] INFO [src/platform/linux.rs:1692] allow-drm-capture changed as root, config synced to the service
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+[2027-01-01 02:31:02.244831 +00:00] INFO [src/ipc/drm.rs:827] drm: pre-warm framebuffer primed in 440.749µs
+[2027-01-01 02:31:02.250145 +00:00] INFO [src/ipc/drm.rs:696] drm: display cache refreshed (topology changed)
+[2027-01-01 02:31:33.254886 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:31:33.284344 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:31:34.057814 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 1.353465ms
+[2027-01-01 02:31:34.060062 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:31:34.071804 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 70.322107ms (dma-buf packet path)
+[2027-01-01 02:31:34.189458 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 15 fps
+[2027-01-01 02:31:44.193290 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:31:48.941853 +00:00] WARN [src/ipc/drm.rs:1460] drm: capture error: drmtap_grab_packet failed: errno 19; closing _drm connection
+[2027-01-01 02:31:49.219196 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:31:49.270160 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 4.41114ms
+[2027-01-01 02:31:49.272752 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:31:50.170677 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 969.795687ms (cpu path)
+[2027-01-01 02:31:50.229631 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:31:52.925006 +00:00] WARN [src/ipc/drm.rs:1095] drm: _drm peer no longer matches the active session (or it is unknown); closing
+[2027-01-01 02:31:53.093800 +00:00] WARN [src/ipc/auth.rs:544] Rejected unauthorized connection on protected service-scoped IPC channel: postfix=_drm, peer_uid=Some(986), active_uid=Some(1000)
+[2027-01-01 02:31:56.802975 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:31:59.229964 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:32:01.198835 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 1.734698ms
+[2027-01-01 02:32:01.199880 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:32:01.219658 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 63.035184ms (dma-buf packet path)
+[2027-01-01 02:32:02.044852 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:32:17.508753 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 29 fps
+[2027-01-01 02:32:23.291834 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: Connection reset by peer (os error 104)
+##### p2 early=1
+login at 02:33:23
+guest screen p2-guest: 1280x800 2 colours
+   0.4 session 1
+  21.0 session 1 ended after 20.6 s: EOFError()
+  21.0 session 1 frames 131
+  23.1 picture p2-1 1280x800 5 colours
+  23.1 no session: ConnectionRefusedError(111, 'Connection refused')
+  26.9 session 2
+  50.0 session 2 frames 201
+  51.6 picture p2-2 1280x800 7 colours
+02:33:26.756 1287:cosmic-greeter:--server 
+02:33:30.923 
+02:33:31.973 24989:alice:--server 
+02:33:36.644 24989:alice:--server 29711:alice:--cm 
+02:33:37.169 24989:alice:--server 
+-- master
+02:33:09.832 systemd-logind:739:yx1 
+02:33:10.073 rustdesk:966:nx1 systemd-logind:739:yx1 
+02:33:10.083 rustdesk:966:nx2 systemd-logind:739:yx1 
+02:33:10.094 systemd-logind:739:yx1 
+02:33:10.101 rustdesk:966:nx1 systemd-logind:739:yx1 
+02:33:10.123 rustdesk:966:nx2 systemd-logind:739:yx1 
+02:33:10.140 systemd-logind:739:yx1 
+02:33:10.899 rustdesk:966:nx1 systemd-logind:739:yx1 
+02:33:10.919 systemd-logind:739:yx1 
+02:33:10.926 rustdesk:966:nx1 systemd-logind:739:yx1 
+02:33:10.936 rustdesk:966:nx2 systemd-logind:739:yx1 
+02:33:10.947 rustdesk:1287:nx1 systemd-logind:739:yx1 
+02:33:10.968 rustdesk:1287:nx1 rustdesk:966:nx2 systemd-logind:739:yx1 
+02:33:11.041 rustdesk:1287:nx2 rustdesk:966:nx1 systemd-logind:739:yx1 
+02:33:11.054 rustdesk:1287:nx2 rustdesk:966:nx2 systemd-logind:739:yx1 
+02:33:11.063 rustdesk:1287:nx2 rustdesk:966:nx3 systemd-logind:739:yx1 
+02:33:11.071 rustdesk:1287:nx2 rustdesk:966:nx1 systemd-logind:739:yx1 
+02:33:25.853 rustdesk:1287:nx1 systemd-logind:739:yx1 
+02:33:25.912 rustdesk:1287:nx1 
+02:33:26.141 rustdesk:1287:nx1 rustdesk:966:nx2 
+02:33:26.195 rustdesk:1287:nx1 rustdesk:966:nx1 
+02:33:26.224 rustdesk:1287:nx1 rustdesk:966:nx3 
+02:33:26.239 rustdesk:1287:nx1 rustdesk:966:nx2 rustdesk:966:yx1 
+02:33:26.257 rustdesk:1287:nx1 rustdesk:966:nx3 
+02:33:26.278 rustdesk:1287:nx1 rustdesk:966:nx2 rustdesk:966:yx1 
+02:33:26.291 rustdesk:1287:nx1 rustdesk:966:nx3 
+02:33:26.301 rustdesk:1287:nx1 rustdesk:966:nx1 
+02:33:26.334 rustdesk:1287:nx1 rustdesk:966:nx2 
+02:33:26.356 rustdesk:1287:nx1 rustdesk:966:nx1 rustdesk:966:yx1 
+02:33:30.436 rustdesk:1287:nx1 rustdesk:966:yx1 
+02:33:30.863 rustdesk:966:yx1 
+02:33:33.924 rustdesk:966:nx1 rustdesk:966:yx1 
+02:33:33.944 rustdesk:966:yx1 
+02:33:33.953 rustdesk:966:nx1 rustdesk:966:yx1 
+02:33:33.969 rustdesk:966:nx2 rustdesk:966:yx1 
+02:33:33.983 rustdesk:966:yx1 
+02:33:34.965 rustdesk:27214:nx1 rustdesk:966:yx1 
+02:33:35.059 rustdesk:966:yx1 
+02:33:35.067 rustdesk:27214:nx1 rustdesk:966:yx1 
+02:33:35.093 rustdesk:966:yx1 
+02:33:35.100 rustdesk:27214:nx1 rustdesk:966:yx1 
+02:33:35.123 rustdesk:966:yx1 
+02:33:36.398 rustdesk:966:nx1 rustdesk:966:yx1 
+02:33:36.429 rustdesk:966:nx2 rustdesk:966:yx1 
+02:33:36.436 rustdesk:966:yx1 
+02:33:38.270 rustdesk:966:nx1 rustdesk:966:yx1 
+02:33:38.281 rustdesk:966:yx1 
+02:33:38.287 rustdesk:966:nx1 rustdesk:966:yx1 
+02:33:38.302 rustdesk:966:nx2 rustdesk:966:yx1 
+02:33:38.314 rustdesk:966:yx1 
+02:33:38.320 rustdesk:24989:nx1 rustdesk:966:yx1 
+02:33:38.331 rustdesk:24989:nx1 rustdesk:966:nx1 rustdesk:966:yx1 
+02:33:38.338 rustdesk:24989:nx1 rustdesk:966:nx2 rustdesk:966:yx1 
+02:33:38.348 rustdesk:24989:nx1 rustdesk:966:nx1 rustdesk:966:yx1 
+02:33:38.357 rustdesk:24989:nx1 rustdesk:966:nx2 rustdesk:966:yx1 
+02:33:38.369 rustdesk:24989:nx1 rustdesk:966:nx3 rustdesk:966:yx1 
+02:33:38.376 rustdesk:24989:nx1 rustdesk:966:nx1 rustdesk:966:yx1 
+02:33:38.526 rustdesk:24989:nx2 rustdesk:966:nx1 rustdesk:966:yx1 
+02:34:00.073 rustdesk:24989:nx1 rustdesk:966:nx1 rustdesk:966:yx1 
+02:34:00.113 rustdesk:24989:nx1 rustdesk:966:yx1 
+-- strace
+102838:31830 02:33:58.043826 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+102914:31830 02:33:58.077347 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+102988:31830 02:33:58.112743 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103056:31830 02:33:58.147672 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103115:31830 02:33:58.177777 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103172:31830 02:33:58.214582 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103229:31830 02:33:58.244884 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103280:31830 02:33:58.274880 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY <unfinished ...>
+103358:31830 02:33:58.309061 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103417:31830 02:33:58.340877 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103474:31830 02:33:58.376675 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+103569:31830 02:33:58.407287 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY <unfinished ...>
+103693:31830 02:33:58.446991 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 59
+103845:31830 02:33:58.473696 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 53
+104033:31830 02:33:58.506887 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104212:31830 02:33:58.547300 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104279:31830 02:33:58.574688 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 53
+104343:31830 02:33:58.607788 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104394:31830 02:33:58.646500 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104453:31830 02:33:58.672841 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104514:31830 02:33:58.708405 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104578:31830 02:33:58.741864 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104665:31830 02:33:58.768017 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104727:31830 02:33:58.804078 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104784:31830 02:33:58.838096 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104841:31830 02:33:58.869781 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104905:31830 02:33:58.901080 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+104962:31830 02:33:58.938361 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105024:31830 02:33:58.973431 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105083:31830 02:33:58.999604 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105140:31830 02:33:59.035758 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105199:31830 02:33:59.065461 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105284:31830 02:33:59.101357 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105376:31830 02:33:59.140643 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105445:31830 02:33:59.173722 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105515:31830 02:33:59.199977 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105572:31830 02:33:59.230117 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105641:31830 02:33:59.268620 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105700:31830 02:33:59.298822 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105751:31830 02:33:59.330832 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105814:31830 02:33:59.367616 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+105877:31830 02:33:59.399700 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 50
+105954:31830 02:33:59.434356 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106033:31830 02:33:59.467349 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106110:31830 02:33:59.503474 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106167:31830 02:33:59.534166 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106218:31830 02:33:59.567311 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106298:31830 02:33:59.600921 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 50
+106351:31830 02:33:59.626061 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106410:31830 02:33:59.662345 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106467:31830 02:33:59.694149 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106526:31830 02:33:59.728837 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106585:31830 02:33:59.766503 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106697:31830 02:33:59.799645 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 50
+106748:31830 02:33:59.824685 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106809:31830 02:33:59.862815 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106866:31830 02:33:59.889900 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 51
+106898:26318 02:33:59.918047 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, c
+106908:26318 02:33:59.920307 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, c
+106942:31830 02:33:59.928550 openat(AT_FDCWD, "/dev/dri", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 38
+-rw-r--r-- 1 root root 7826498 Jan  1 02:34 /root/st.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+[2027-01-01 02:32:39.003728 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:32:39.730480 +00:00] INFO [src/ipc/drm.rs:827] drm: pre-warm framebuffer primed in 415.801µs
+[2027-01-01 02:32:39.731273 +00:00] INFO [src/ipc/drm.rs:696] drm: display cache refreshed (topology changed)
+[2027-01-01 02:33:10.080302 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:10.135631 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:10.957575 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 6.111092ms
+[2027-01-01 02:33:10.957845 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:33:10.965155 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 69.657073ms (dma-buf packet path)
+[2027-01-01 02:33:11.124516 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 15 fps
+[2027-01-01 02:33:21.155282 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:33:25.844678 +00:00] WARN [src/ipc/drm.rs:1460] drm: capture error: drmtap_grab_packet failed: errno 19; closing _drm connection
+[2027-01-01 02:33:26.203959 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 1.543932ms
+[2027-01-01 02:33:26.205411 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:33:26.315324 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:26.849539 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 720.13443ms (cpu path)
+[2027-01-01 02:33:26.928250 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:33:30.383764 +00:00] WARN [src/ipc/drm.rs:1095] drm: _drm peer no longer matches the active session (or it is unknown); closing
+[2027-01-01 02:33:30.551668 +00:00] WARN [src/ipc/auth.rs:544] Rejected unauthorized connection on protected service-scoped IPC channel: postfix=_drm, peer_uid=Some(986), active_uid=Some(1000)
+[2027-01-01 02:33:33.979583 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:36.434450 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:38.325935 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 1.653973ms
+[2027-01-01 02:33:38.329060 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:33:38.351246 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 88.777295ms (dma-buf packet path)
+[2027-01-01 02:33:39.106243 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:34:00.053180 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: Connection reset by peer (os error 104)
+== /root/.local/share/logs/RustDesk/option/rustdesk_rCURRENT.log
+[2027-01-01 01:40:35.124372 +00:00] INFO [src/platform/linux.rs:1692] allow-drm-capture changed as root, config synced to the service
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+[2027-01-01 02:32:39.003728 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:32:39.730480 +00:00] INFO [src/ipc/drm.rs:827] drm: pre-warm framebuffer primed in 415.801µs
+[2027-01-01 02:32:39.731273 +00:00] INFO [src/ipc/drm.rs:696] drm: display cache refreshed (topology changed)
+[2027-01-01 02:33:10.080302 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:10.135631 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:10.957575 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 6.111092ms
+[2027-01-01 02:33:10.957845 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:33:10.965155 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 69.657073ms (dma-buf packet path)
+[2027-01-01 02:33:11.124516 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 15 fps
+[2027-01-01 02:33:21.155282 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:33:25.844678 +00:00] WARN [src/ipc/drm.rs:1460] drm: capture error: drmtap_grab_packet failed: errno 19; closing _drm connection
+[2027-01-01 02:33:26.203959 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 1.543932ms
+[2027-01-01 02:33:26.205411 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:33:26.315324 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:26.849539 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 720.13443ms (cpu path)
+[2027-01-01 02:33:26.928250 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:33:30.383764 +00:00] WARN [src/ipc/drm.rs:1095] drm: _drm peer no longer matches the active session (or it is unknown); closing
+[2027-01-01 02:33:30.551668 +00:00] WARN [src/ipc/auth.rs:544] Rejected unauthorized connection on protected service-scoped IPC channel: postfix=_drm, peer_uid=Some(986), active_uid=Some(1000)
+[2027-01-01 02:33:33.979583 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:36.434450 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+[2027-01-01 02:33:38.325935 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 35 opened in 1.653973ms
+[2027-01-01 02:33:38.329060 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 35 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+[2027-01-01 02:33:38.351246 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 35 in 88.777295ms (dma-buf packet path)
+[2027-01-01 02:33:39.106243 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 35: the consumer encodes at 30 fps
+[2027-01-01 02:34:00.053180 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: Connection reset by peer (os error 104)
+--- end 02:34:02
