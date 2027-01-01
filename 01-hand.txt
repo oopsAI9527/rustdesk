@@ -1,0 +1,131 @@
+##### f1 mode=c
+client screen f1-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 01:58:10
+client screen f1-after6: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f1-after8: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f1-after12: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f1-after25: Prompt PI ey it for t er mi ie te a on qu Cancel 
+guest screen f1-guest: 1280x800 1383 colours
+3 Name=gdm-greeter Seat= Type=unspecified Class=manager-early Active=yes State=active 
+c1 Name=gdm-greeter Seat=seat0 Type=wayland Class=greeter Active=yes State=active 
+   1516 root     Fri Jan  1 01:56:57 2027 /usr/bin/rustdesk --service
+   2576 root     Fri Jan  1 01:57:05 2027 sudo -u gdm-greeter -- env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.QFMZ03 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3
+   2578 gdm-gre+ Fri Jan  1 01:57:05 2027 /usr/share/rustdesk/rustdesk --server
+   2585 gdm-gre+ Fri Jan  1 01:57:05 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+-- tcp
+01:57:50.755003 IP 10.77.0.1.34735 > 10.77.0.2.21118: Flags [S],  
+01:57:50.755445 IP 10.77.0.2.21118 > 10.77.0.1.34735: Flags [S.],  ack <num>, 
+-- guest processes
+01:57:44.738 2578:gdm-greeter:--server 
+##### f2 mode=m
+client screen f2-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 02:02:35
+client screen f2-after6: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f2-after8: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f2-after12: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f2-after25: Prompt PI ey it for t er mi ie te a on qu Cancel 
+guest screen f2-guest: 1280x800 1373 colours
+3 Name=gdm-greeter Seat= Type=unspecified Class=manager-early Active=yes State=active 
+c1 Name=gdm-greeter Seat=seat0 Type=wayland Class=greeter Active=yes State=active 
+   1528 root     Fri Jan  1 02:01:25 2027 /usr/bin/rustdesk --service
+   2590 root     Fri Jan  1 02:01:32 2027 sudo -u gdm-greeter -- env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.7CMY03 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3
+   2592 gdm-gre+ Fri Jan  1 02:01:32 2027 /usr/share/rustdesk/rustdesk --server
+   2599 gdm-gre+ Fri Jan  1 02:01:33 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+-- tcp
+02:02:14.465425 IP 10.77.0.1.34949 > 10.77.0.2.21118: Flags [S],  
+02:02:14.465643 IP 10.77.0.2.21118 > 10.77.0.1.34949: Flags [S.],  ack <num>, 
+-- guest processes
+02:02:12.733 2592:gdm-greeter:--server 
+##### f3 mode=m
+client screen f3-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 02:07:00
+client screen f3-after6: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f3-after8: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f3-after12: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f3-after25: Prompt PI ey it for t er mi ie te a on qu Cancel 
+guest screen f3-guest: 1280x800 1357 colours
+3 Name=gdm-greeter Seat= Type=unspecified Class=manager-early Active=yes State=active 
+c1 Name=gdm-greeter Seat=seat0 Type=wayland Class=greeter Active=yes State=active 
+   1522 root     Fri Jan  1 02:05:51 2027 /usr/bin/rustdesk --service
+   2586 root     Fri Jan  1 02:05:58 2027 sudo -u gdm-greeter -- env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.W0C103 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3
+   2588 gdm-gre+ Fri Jan  1 02:05:58 2027 /usr/share/rustdesk/rustdesk --server
+   2595 gdm-gre+ Fri Jan  1 02:05:58 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+-- tcp
+02:06:39.802941 IP 10.77.0.1.39917 > 10.77.0.2.21118: Flags [S],  
+02:06:39.803153 IP 10.77.0.2.21118 > 10.77.0.1.39917: Flags [S.],  ack <num>, 
+-- guest processes
+02:06:38.529 2588:gdm-greeter:--server 
+##### f4 mode=q
+client screen f4-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 02:11:26
+client screen f4-after6: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f4-after8: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f4-after12: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen f4-after25: Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen f4-guest: 1280x800 6396 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+   1527 root     Fri Jan  1 02:10:16 2027 /usr/bin/rustdesk --service
+   5355 root     Fri Jan  1 02:11:32 2027 sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.0S8C13 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SES
+   5367 alice    Fri Jan  1 02:11:32 2027 /usr/share/rustdesk/rustdesk --server
+   5404 alice    Fri Jan  1 02:11:32 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:11:33.399555 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 02:11:34.403609 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+02:11:05.640009 IP 10.77.0.1.44367 > 10.77.0.2.21118: Flags [S],  
+02:11:05.640261 IP 10.77.0.2.21118 > 10.77.0.1.44367: Flags [S.],  ack <num>, 
+02:11:33.399164 IP 10.77.0.2.21118 > 10.77.0.1.44367: Flags [F.],  ack 210, 
+02:11:33.399762 IP 10.77.0.1.44367 > 10.77.0.2.21118: Flags [F.],  ack 162, 
+02:11:34.402547 IP 10.77.0.1.34421 > 10.77.0.2.21118: Flags [S],  
+02:11:34.403519 IP 10.77.0.2.21118 > 10.77.0.1.34421: Flags [R.],  ack <num>, 
+-- guest processes
+02:11:03.651 2586:gdm-greeter:--server 
+02:11:30.261 2586:gdm-greeter:--server 4617:gdm-greeter:--cm 
+02:11:32.789 4617:gdm-greeter:--cm 
+02:11:33.251 4617:gdm-greeter:--cm 5367:alice:--server 
+02:11:34.249 5367:alice:--server 
+##### f5 mode=c
+client screen f5-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 02:15:55
+client screen f5-after6: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f5-after8: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f5-after12: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f5-after25: Prompt PI ey it for t er mi ie te a on qu Cancel 
+guest screen f5-guest: 1280x800 1377 colours
+3 Name=gdm-greeter Seat= Type=unspecified Class=manager-early Active=yes State=active 
+c1 Name=gdm-greeter Seat=seat0 Type=wayland Class=greeter Active=yes State=active 
+   1519 root     Fri Jan  1 02:14:45 2027 /usr/bin/rustdesk --service
+   2579 root     Fri Jan  1 02:14:53 2027 sudo -u gdm-greeter -- env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.YPLI13 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3
+   2581 gdm-gre+ Fri Jan  1 02:14:53 2027 /usr/share/rustdesk/rustdesk --server
+   2588 gdm-gre+ Fri Jan  1 02:14:53 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+-- tcp
+02:15:34.654764 IP 10.77.0.1.36241 > 10.77.0.2.21118: Flags [S],  
+02:15:34.654974 IP 10.77.0.2.21118 > 10.77.0.1.36241: Flags [S.],  ack <num>, 
+-- guest processes
+02:15:32.851 2581:gdm-greeter:--server 
+##### f6 mode=m
+client screen f6-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 02:20:20
+client screen f6-after6: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f6-after8: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f6-after12: Prompt PI ey it for t er mi ie te a on qu Cancel 
+client screen f6-after25: Prompt PI ey it for t er mi ie te a on qu Cancel 
+guest screen f6-guest: 1280x800 1325 colours
+3 Name=gdm-greeter Seat= Type=unspecified Class=manager-early Active=yes State=active 
+c1 Name=gdm-greeter Seat=seat0 Type=wayland Class=greeter Active=yes State=active 
+   1519 root     Fri Jan  1 02:19:09 2027 /usr/bin/rustdesk --service
+   2573 root     Fri Jan  1 02:19:17 2027 sudo -u gdm-greeter -- env XDG_RUNTIME_DIR=/run/user/60578 DISPLAY=:1024 XAUTHORITY=/run/user/60578/.mutter-Xwaylandauth.EEX503 WAYLAND_DISPLAY=wayland-0 HOME=/run/gdm3
+   2575 gdm-gre+ Fri Jan  1 02:19:17 2027 /usr/share/rustdesk/rustdesk --server
+   2582 gdm-gre+ Fri Jan  1 02:19:17 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+-- tcp
+02:19:59.222928 IP 10.77.0.1.44353 > 10.77.0.2.21118: Flags [S],  
+02:19:59.223152 IP 10.77.0.2.21118 > 10.77.0.1.44353: Flags [S.],  ack <num>, 
+-- guest processes
+02:19:57.359 2575:gdm-greeter:--server 
+--- end 02:21:21
