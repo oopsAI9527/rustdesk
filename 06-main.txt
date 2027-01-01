@@ -1,0 +1,18 @@
+SESSION  UID USER  SEAT  LEADER CLASS         TTY  IDLE SINCE
+      7 1000 alice seat0 1784   user          tty2 no   -
+     70    0 root  -     94023  manager-early -    no   -
+     73    0 root  -     94169  user          -    no   -
+      8 1000 alice -     1801   manager       -    no   -
+     c8 1000 alice -     13580  background    -    no   -
+
+5 sessions listed.
+94181 bash -c loginctl; systemctl stop rustdesk; sleep 1; pgrep -af rustdesk | cut -c1-90
+guest screen gui0: 1280x800 2 colours
+guest screen gui1: 1280x800 2 colours
+94328 rustdesk
+flutter: registerEventHandler load_lan_peers discovered peer
+flutter: CustomTouchGestureRecognizer init
+flutter: onFocusChange(window active:true) true
+flutter: onFocusChange(window active:true) false
+flutter: create pixelbuffer texture: peerId: 10.77.0.12 display:0, textureId:139925404320896, texturePtr:139925404320896
+--- end 02:43:39
