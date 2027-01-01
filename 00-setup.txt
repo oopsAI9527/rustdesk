@@ -1,0 +1,38 @@
+host apt=0
+b3111ed43904c42e08f10da027802c236273bb8fca2372047e361aad011e607b  rd.deb
+8a087127ff5ffd92a14f149f0e2170c0685547271da75b4638c663bb8ba4ded4  rd.rpm
+<num>
+50bdc5e70f6a24f540932d15411c1c6ae9fcfa40fb990d876d83c5cc823b2ad0  base.img
+status: done
+7.2.11-300.fc45.x86_64
+Fedora Linux 45 (Cloud Edition)
+dnf=1
+Package "iproute-7.0.0-2.fc45.x86_64" is already installed.
+You can try to add to command line:
+  --skip-unavailable to skip unavailable packages
+package sddm is not installed
+package plasma-workspace is not installed
+package kwin is not installed
+package mesa-dri-drivers is not installed
+package pipewire is not installed
+cat: '/usr/lib/sddm/sddm.conf.d/*.conf': No such file or directory
+Failed to enable unit: Unit sddm.service does not exist
+Removed '/etc/systemd/system/default.target'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+Enforcing
+rustdesk=1
+active
+3 Name=root Seat= Type=tty Class=user Active=yes State=active 
+4 Name=root Seat= Type=unspecified Class=manager-early Active=yes State=active 
+    823 root     Fri Jan  1 01:38:24 2027 /usr/bin/rustdesk --service
+guest screen greeter0: 1280x800 218 colours
+No --server process found for user main IPC
+direct-server = 'Y'
+custom-rendezvous-server = '127.0.0.1'
+allow-drm-capture = 'Y'
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=1781,fd=17))
+3 Name=root Seat= Type=tty Class=user Active=yes State=active 
+4 Name=root Seat= Type=unspecified Class=manager-early Active=yes State=active 
+    826 root     Fri Jan  1 01:39:45 2027 /usr/bin/rustdesk --service
+guest screen greeter1: 1280x800 218 colours
+--- end 01:40:33
