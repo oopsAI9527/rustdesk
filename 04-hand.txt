@@ -1,0 +1,121 @@
+Jan 01 01:52:46 ubuntu greetd[29343]: gkr-pam: couldn't unlock the login keyring.
+Jan 01 01:52:54 ubuntu greetd[29336]: error: check_children: greeter exited without creating a session
+Jan 01 01:52:54 ubuntu systemd[1]: cosmic-greeter.service: Deactivated successfully.
+Jan 01 01:52:55 ubuntu systemd[1]: cosmic-greeter.service: Scheduled restart job, restart counter is at 44.
+Jan 01 01:52:55 ubuntu systemd[1]: Started cosmic-greeter.service - COSMIC Greeter.
+Jan 01 01:52:55 ubuntu greetd[29924]: pam_unix(cosmic-greeter:session): session opened for user cosmic-greeter(uid=986) by cosmic-greeter(uid=0)
+Jan 01 01:52:55 ubuntu greetd[29924]: gkr-pam: couldn't unlock the login keyring.
+Jan 01 01:53:03 ubuntu greetd[29923]: error: check_children: greeter exited without creating a session
+Jan 01 01:53:03 ubuntu systemd[1]: cosmic-greeter.service: Deactivated successfully.
+Jan 01 01:53:04 ubuntu systemd[1]: cosmic-greeter.service: Scheduled restart job, restart counter is at 45.
+Jan 01 01:53:04 ubuntu systemd[1]: Started cosmic-greeter.service - COSMIC Greeter.
+Jan 01 01:53:04 ubuntu greetd[30495]: pam_unix(cosmic-greeter:session): session opened for user cosmic-greeter(uid=986) by cosmic-greeter(uid=0)
+Jan 01 01:53:04 ubuntu greetd[30495]: gkr-pam: couldn't unlock the login keyring.
+Jan 01 01:53:12 ubuntu greetd[30494]: error: check_children: greeter exited without creating a session
+Jan 01 01:53:12 ubuntu systemd[1]: cosmic-greeter.service: Deactivated successfully.
+Jan 01 01:53:13 ubuntu systemd[1]: cosmic-greeter.service: Scheduled restart job, restart counter is at 46.
+Jan 01 01:53:13 ubuntu systemd[1]: Started cosmic-greeter.service - COSMIC Greeter.
+Jan 01 01:53:13 ubuntu greetd[31067]: pam_unix(cosmic-greeter:session): session opened for user cosmic-greeter(uid=986) by cosmic-greeter(uid=0)
+Jan 01 01:53:13 ubuntu greetd[31067]: gkr-pam: couldn't unlock the login keyring.
+Jan 01 01:53:21 ubuntu greetd[31066]: error: check_children: greeter exited without creating a session
+Jan 01 01:53:21 ubuntu systemd[1]: cosmic-greeter.service: Deactivated successfully.
+Jan 01 01:53:22 ubuntu systemd[1]: cosmic-greeter.service: Scheduled restart job, restart counter is at 47.
+Jan 01 01:53:22 ubuntu systemd[1]: Started cosmic-greeter.service - COSMIC Greeter.
+Jan 01 01:53:22 ubuntu greetd[31638]: pam_unix(cosmic-greeter:session): session opened for user cosmic-greeter(uid=986) by cosmic-greeter(uid=0)
+Jan 01 01:53:22 ubuntu greetd[31638]: gkr-pam: couldn't unlock the login keyring.
+Jan 01 01:46:30 ubuntu systemd[3709]: Removed slice session.slice - User Core Session Slice.
+Jan 01 01:47:51 ubuntu systemd[9878]: Created slice session.slice - User Core Session Slice.
+Jan 01 01:48:06 ubuntu systemd[9878]: Removed slice session.slice - User Core Session Slice.
+Jan 01 01:49:26 ubuntu systemd[16053]: Created slice session.slice - User Core Session Slice.
+Jan 01 01:49:41 ubuntu systemd[16053]: Removed slice session.slice - User Core Session Slice.
+Jan 01 01:51:01 ubuntu systemd[22308]: Created slice session.slice - User Core Session Slice.
+Jan 01 01:51:20 ubuntu systemd[22308]: Removed slice session.slice - User Core Session Slice.
+Jan 01 01:52:41 ubuntu systemd[28935]: Created slice session.slice - User Core Session Slice.
+Jan 01 01:52:52 ubuntu systemd[28935]: Removed slice session.slice - User Core Session Slice.
+Jan 01 01:53:27 ubuntu systemd[32000]: Created slice session.slice - User Core Session Slice.
+##### e1 mode=c
+client screen e1-0-greeter: ie Friday, January 1 € alice | 1:54AM ii 6 @& a 2 es ¢ 
+login at 01:54:34
+client screen e1-after6: Friday, January 1 alice Authenticating 1:54AM Connection error Failed t jon 111 6 @& cd 
+client screen e1-after8: Friday, January 1 alice Authenticating 1:54AM Connection error Failed t jon 111 6 @& cd 
+client screen e1-after12: Friday, January 1 alice Authenticating 1:54AM Connection error Failed t jon 111 6 @& cd 
+client screen e1-after25: Friday, January 1 alice Authenticating 1:54AM Connection error Failed t jon 111 6 @& cd 
+guest screen e1-guest: 1280x800 68779 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    966 root     Fri Jan  1 01:53:39 2027 /usr/bin/rustdesk --service
+   3685 root     Fri Jan  1 01:54:38 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3713 alice    Fri Jan  1 01:54:38 2027 /usr/share/rustdesk/rustdesk --server
+   3871 alice    Fri Jan  1 01:54:38 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 01:54:14.580906 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 49.072µs
+[2027-01-01 01:54:36.716401 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 01:54:37.723037 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+01:54:13.667174 IP 10.77.0.1.38641 > 10.77.0.2.21118: Flags [S],  
+01:54:13.667609 IP 10.77.0.2.21118 > 10.77.0.1.38641: Flags [S.],  ack <num>, 
+01:54:36.716312 IP 10.77.0.2.21118 > 10.77.0.1.38641: Flags [F.],  ack 435, 
+01:54:36.716533 IP 10.77.0.1.38641 > 10.77.0.2.21118: Flags [F.],  ack 80442, 
+01:54:37.721602 IP 10.77.0.1.42541 > 10.77.0.2.21118: Flags [S],  
+01:54:37.721986 IP 10.77.0.2.21118 > 10.77.0.1.42541: Flags [R.],  ack <num>, 
+-- guest processes
+01:54:12.493 1311:cosmic-greeter:--server 
+01:54:36.853 
+01:54:38.724 3713:alice:--server 
+##### e2 mode=c
+client screen e2-0-greeter: Friday, January 1 alice 1:56AM A & 6 8 a 2 es ¢ 
+login at 01:56:41
+client screen e2-after6: ‘onr ing 
+client screen e2-after8: 
+client screen e2-after12: 
+client screen e2-after25: 
+guest screen e2-guest: 1280x800 1 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    969 root     Fri Jan  1 01:55:45 2027 /usr/bin/rustdesk --service
+   3461 root     Fri Jan  1 01:56:46 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3462 alice    Fri Jan  1 01:56:46 2027 /usr/share/rustdesk/rustdesk --server
+   3469 alice    Fri Jan  1 01:56:46 2027 [rustdesk] <defunct>
+-- client log
+[2027-01-01 01:56:20.596160 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 82.301µs
+[2027-01-01 01:56:46.194494 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+-- tcp
+01:56:19.734124 IP 10.77.0.1.34311 > 10.77.0.2.21118: Flags [S],  
+01:56:19.734322 IP 10.77.0.2.21118 > 10.77.0.1.34311: Flags [S.],  ack <num>, 
+01:56:46.194276 IP 10.77.0.2.21118 > 10.77.0.1.34311: Flags [F.],  ack 437, 
+01:56:46.194635 IP 10.77.0.1.34311 > 10.77.0.2.21118: Flags [F.],  ack 60118, 
+01:56:47.196721 IP 10.77.0.1.33057 > 10.77.0.2.21118: Flags [S],  
+01:56:47.196911 IP 10.77.0.2.21118 > 10.77.0.1.33057: Flags [S.],  ack <num>, 
+-- guest processes
+01:56:18.581 1181:cosmic-greeter:--server 
+01:56:46.274 
+01:56:46.604 3462:alice:--server 
+01:56:47.458 3462:alice:--server 3620:alice:--cm 
+01:56:47.629 3462:alice:--server 
+##### e3 mode=c
+client screen e3-0-greeter: Friday, January 1 alice 1:58AM A & 6 & 2 e ¢ 
+login at 01:58:46
+client screen e3-after6: Friday, January 1 alice Authenticating. 1:58AM Connection error Failed t jon 111 6 @& us ff 
+client screen e3-after8: Friday, January 1 alice Authenticating. 1:58AM Connection error Failed t jon 111 6 @& us ff 
+client screen e3-after12: Friday, January 1 alice Authenticating. 1:58AM Connection error Failed t jon 111 6 @& us ff 
+client screen e3-after25: Friday, January 1 alice Authenticating. 1:58AM Connection error Failed t jon 111 6 @& us ff 
+guest screen e3-guest: 1280x800 68794 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    968 root     Fri Jan  1 01:57:50 2027 /usr/bin/rustdesk --service
+   3696 root     Fri Jan  1 01:58:49 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3745 alice    Fri Jan  1 01:58:49 2027 /usr/share/rustdesk/rustdesk --server
+   3869 alice    Fri Jan  1 01:58:49 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 01:58:25.853883 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 143.251µs
+[2027-01-01 01:58:48.020351 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 01:58:49.024889 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+01:58:24.956649 IP 10.77.0.1.34459 > 10.77.0.2.21118: Flags [S],  
+01:58:24.956840 IP 10.77.0.2.21118 > 10.77.0.1.34459: Flags [S.],  ack <num>, 
+01:58:48.020181 IP 10.77.0.2.21118 > 10.77.0.1.34459: Flags [F.],  ack 404, 
+01:58:48.020495 IP 10.77.0.1.34459 > 10.77.0.2.21118: Flags [F.],  ack 60449, 
+01:58:49.023933 IP 10.77.0.1.39959 > 10.77.0.2.21118: Flags [S],  
+01:58:49.024208 IP 10.77.0.2.21118 > 10.77.0.1.39959: Flags [R.],  ack 89399478, 
+-- guest processes
+01:58:23.805 1183:cosmic-greeter:--server 
+01:58:48.025 
+01:58:49.710 3745:alice:--server 
+--- end 01:59:46
