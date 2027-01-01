@@ -65,7 +65,7 @@ ps -eo pid,user,lstart,args | grep -E "[r]ustdesk" | cut -c1-210
 X
 }
 # server processes of the guest over time
-watcher() { vmcp files/watch.sh root@$G:/root/; vm 'pkill -f [w]atch.sh; systemd-run -q --unit=w$RANDOM bash /root/watch.sh'; }
+watcher() { vmcp files/watch.sh root@$G:/root/; vm 'systemctl stop rdwatch 2>/dev/null; rm -f /root/watch.log; systemd-run -q --collect --unit=rdwatch bash /root/watch.sh'; }
 xv() { pgrep -x Xvfb >/dev/null || { Xvfb :1 -screen 0 1280x1024x24 >/dev/null 2>&1 & sleep 2; DISPLAY=:1 openbox >/dev/null 2>&1 & sleep 1; }; }
 client() { # client [extra args]: a real Flutter client
   xv; rm -rf $W/ch; mkdir -p $W/ch/.config/rustdesk; printf "rendezvous_server = '127.0.0.1:21116'\n[options]\ncustom-rendezvous-server = '127.0.0.1'\nallow-auto-update = 'N'\nenable-check-update = 'N'\n" > $W/ch/.config/rustdesk/RustDesk2.toml

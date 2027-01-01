@@ -5,7 +5,7 @@ hand() {
   local t=$1 m=$2; echo "##### $t mode=$m"
   vm 'loginctl terminate-user alice 2>/dev/null; sleep 1; true'; sleep ${GW:-20}
   [ -n "$QWAKE" ] && mon "sendkey shift"
-  sudo timeout 150 tcpdump -i tap0 -nn -tttt 'tcp port 21118 and (tcp[tcpflags] & (tcp-rst|tcp-fin|tcp-syn) != 0)' > $W/td.txt 2>/dev/null &
+  sudo timeout 200 tcpdump -l -i tap0 -nn -tttt 'tcp port 21118 and (tcp[tcpflags] & (tcp-rst|tcp-fin|tcp-syn) != 0)' > $W/td.txt 2>/dev/null &
   client; sleep 22; cshot $t-0-greeter
   local mp=; [ $m = m ] && { mover & mp=$!; }
   echo "login at $(date -u +%T)"
@@ -15,5 +15,5 @@ hand() {
   echo "-- client log"; clog 25; grep -aE "relay|msgbox|closed" $W/client.out | head -5
   echo "-- tcp"; sed -E 's/^[0-9-]+ //; s/win.*//; s/seq [0-9:]+,?//' $W/td.txt | tail -30
   echo "-- guest processes"; vm "tail -12 /root/watch.log"
-  client_stop
+  client_stop; sudo pkill tcpdump; true
 }
