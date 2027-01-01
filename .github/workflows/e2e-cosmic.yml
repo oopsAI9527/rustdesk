@@ -1,0 +1,19 @@
+name: e2e-cosmic
+# throwaway: greeter handover and connection manager on COSMIC, KDE and GNOME guests
+on:
+  push:
+    branches: ['e2e/cosmic-loop']
+    paths: ['.github/workflows/e2e-cosmic.yml']
+permissions: { contents: write, actions: read }
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix: { vm: [pop, kde, gdm] }
+    name: ${{ matrix.vm }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}', VM: '${{ matrix.vm }}' }
+        run: bash files/loop.sh
