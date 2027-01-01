@@ -12,6 +12,7 @@ hand() {
   if [ $m = q ]; then for k in $QPRE; do mon "sendkey $k"; sleep 2; done; type_ $OSPW; mon "sendkey ret"; else cl_type; fi
   for s in 6 8 12 25; do sleep $s; cshot $t-after$s; done
   [ -n "$mp" ] && kill $mp
+  shot $t-guest; state | grep -v "Name=root"
   echo "-- client log"; clog 25; grep -aE "relay|msgbox|closed" $W/client.out | head -5
   echo "-- tcp"; sed -E 's/^[0-9-]+ //; s/win.*//; s/seq [0-9:]+,?//' $W/td.txt | tail -30
   echo "-- guest processes"; vm "tail -12 /root/watch.log"
