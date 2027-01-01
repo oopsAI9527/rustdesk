@@ -1,0 +1,108 @@
+##### f1 mode=m
+client screen f1-0-greeter: Friday, January 1 alice 2:00AM A & 6 8 a 2 es ¢ 
+login at 02:00:55
+client screen f1-after6: a, rene Friday, January 1 alice 2:00 AM Connection error Failed t nection 111 6 @& us df 
+client screen f1-after8: a, rene Friday, January 1 alice 2:00 AM Connection error Failed t nection 111 6 @& us df 
+client screen f1-after12: a, rene Friday, January 1 alice 2:00 AM Connection error Failed t nection 111 6 @& us df 
+client screen f1-after25: a, rene Friday, January 1 alice 2:00 AM Connection error Failed t nection 111 6 @& us df 
+guest screen f1-guest: 1280x800 2 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    964 root     Fri Jan  1 01:59:59 2027 /usr/bin/rustdesk --service
+   3451 root     Fri Jan  1 02:01:00 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3452 alice    Fri Jan  1 02:01:00 2027 /usr/share/rustdesk/rustdesk --server
+   3467 alice    Fri Jan  1 02:01:00 2027 [rustdesk] <defunct>
+-- client log
+[2027-01-01 02:00:34.952917 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 71.516µs
+[2027-01-01 02:00:57.308792 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 02:00:58.311508 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+02:00:33.891403 IP 10.77.0.1.32865 > 10.77.0.2.21118: Flags [S],  
+02:00:33.891606 IP 10.77.0.2.21118 > 10.77.0.1.32865: Flags [S.],  ack <num>, 
+02:00:57.308713 IP 10.77.0.2.21118 > 10.77.0.1.32865: Flags [F.],  ack 806, 
+02:00:57.309470 IP 10.77.0.1.32865 > 10.77.0.2.21118: Flags [F.],  ack 65011, 
+02:00:58.311249 IP 10.77.0.1.32777 > 10.77.0.2.21118: Flags [S],  
+02:00:58.311442 IP 10.77.0.2.21118 > 10.77.0.1.32777: Flags [R.],  ack <num>, 
+-- guest processes
+02:00:32.745 1197:cosmic-greeter:--server 
+02:00:57.449 
+02:01:01.319 3452:alice:--server 
+##### f2 mode=m
+client screen f2-0-greeter: Friday, January 1 — 4 alice | 2:03 AM if a4 6 8 a 2 es ¢ 
+login at 02:03:01
+client screen f2-after6: ‘onr ing 
+client screen f2-after8: 
+client screen f2-after12: 
+client screen f2-after25: 
+guest screen f2-guest: 1280x800 2 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    972 root     Fri Jan  1 02:02:05 2027 /usr/bin/rustdesk --service
+   3458 root     Fri Jan  1 02:03:06 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3459 alice    Fri Jan  1 02:03:06 2027 /usr/share/rustdesk/rustdesk --server
+   3466 alice    Fri Jan  1 02:03:06 2027 [rustdesk] <defunct>
+-- client log
+[2027-01-01 02:02:41.440642 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 81.249µs
+[2027-01-01 02:03:07.020863 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+-- tcp
+02:02:40.468549 IP 10.77.0.1.33397 > 10.77.0.2.21118: Flags [S],  
+02:02:40.468752 IP 10.77.0.2.21118 > 10.77.0.1.33397: Flags [S.],  ack <num>, 
+02:03:07.019729 IP 10.77.0.2.21118 > 10.77.0.1.33397: Flags [F.],  ack 1748, 
+02:03:07.020990 IP 10.77.0.1.33397 > 10.77.0.2.21118: Flags [F.],  ack 78075, 
+02:03:08.022916 IP 10.77.0.1.41469 > 10.77.0.2.21118: Flags [S],  
+02:03:08.023121 IP 10.77.0.2.21118 > 10.77.0.1.41469: Flags [S.],  ack <num>, 
+-- guest processes
+02:02:39.284 1289:cosmic-greeter:--server 
+02:03:07.113 
+02:03:07.452 3459:alice:--server 
+##### f3 mode=q
+client screen f3-0-greeter: Friday, January 1 alice 2:05AM A & 6 & 2 e ¢ 
+login at 02:05:07
+client screen f3-after6: (SEEDS Friday, January 1 alice 2:05AM Connection error Failed t nection 111 6 @& us ff 
+client screen f3-after8: (SEEDS Friday, January 1 alice 2:05AM Connection error Failed t nection 111 6 @& us ff 
+client screen f3-after12: (SEEDS Friday, January 1 alice 2:05AM Connection error Failed t nection 111 6 @& us ff 
+client screen f3-after25: (SEEDS Friday, January 1 alice 2:05AM Connection error Failed t nection 111 6 @& us ff 
+guest screen f3-guest: 1280x800 68810 colours
+9 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    967 root     Fri Jan  1 02:04:12 2027 /usr/bin/rustdesk --service
+   3641 root     Fri Jan  1 02:05:10 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3662 alice    Fri Jan  1 02:05:10 2027 /usr/share/rustdesk/rustdesk --server
+   3734 alice    Fri Jan  1 02:05:10 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:04:46.960922 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 84.484µs
+[2027-01-01 02:05:09.253017 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 02:05:10.261193 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+02:04:45.994855 IP 10.77.0.1.46145 > 10.77.0.2.21118: Flags [S],  
+02:04:45.995092 IP 10.77.0.2.21118 > 10.77.0.1.46145: Flags [S.],  ack <num>, 
+02:05:09.252190 IP 10.77.0.2.21118 > 10.77.0.1.46145: Flags [F.],  ack 278, 
+02:05:09.253169 IP 10.77.0.1.46145 > 10.77.0.2.21118: Flags [F.],  ack 60747, 
+02:05:10.259380 IP 10.77.0.1.38313 > 10.77.0.2.21118: Flags [S],  
+02:05:10.261034 IP 10.77.0.2.21118 > 10.77.0.1.38313: Flags [R.],  ack <num>, 
+-- guest processes
+02:04:44.824 1289:cosmic-greeter:--server 
+02:05:09.263 
+02:05:10.919 3662:alice:--server 
+##### f4 mode=m
+client screen f4-0-greeter: Friday, January 1 alice 2:07 AM ue an —4 6 & a 2 e ¢ 
+login at 02:07:14
+client screen f4-after6: Connection error Co ction reset by p (os error 104) ch nne ja relay 
+client screen f4-after8: Connection error Co ction reset by p (os error 104) ch nne ja relay 
+client screen f4-after12: Connection error Co ction reset by p (os error 104) ch nne ja relay 
+client screen f4-after25: Connection error Co ction reset by p (os error 104) ch Mnect via r 
+guest screen f4-guest: 1280x800 2 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    968 root     Fri Jan  1 02:06:18 2027 /usr/bin/rustdesk --service
+   3459 root     Fri Jan  1 02:07:19 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3460 alice    Fri Jan  1 02:07:19 2027 /usr/share/rustdesk/rustdesk --server
+   3473 alice    Fri Jan  1 02:07:19 2027 [rustdesk] <defunct>
+-- client log
+[2027-01-01 02:06:53.929518 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: No such file or directory (os error 2), elapsed: 140.107µs
+[2027-01-01 02:07:19.498026 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+-- tcp
+02:06:52.937356 IP 10.77.0.1.46739 > 10.77.0.2.21118: Flags [S],  
+02:06:52.937568 IP 10.77.0.2.21118 > 10.77.0.1.46739: Flags [S.],  ack <num>, 
+02:07:19.497572 IP 10.77.0.2.21118 > 10.77.0.1.46739: Flags [R.],  ack 1769, 
+-- guest processes
+02:06:51.706 1247:cosmic-greeter:--server 
+02:07:19.534 
+02:07:19.893 3460:alice:--server 
+--- end 02:08:13
