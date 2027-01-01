@@ -1,0 +1,540 @@
+##### a1 early=1
+login at 02:09:14
+guest screen a1-guest: 1280x800 69251 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    964 root     Fri Jan  1 02:08:27 2027 /usr/bin/rustdesk --service
+   3132 root     Fri Jan  1 02:09:18 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3155 alice    Fri Jan  1 02:09:18 2027 /usr/share/rustdesk/rustdesk --server
+   3282 alice    Fri Jan  1 02:09:18 2027 /usr/share/rustdesk/rustdesk --tray
+   3637 alice    Fri Jan  1 02:09:18 2027 /usr/share/rustdesk/rustdesk --cm
+-- processes
+02:09:00.726 1288:cosmic-greeter:--server 
+02:09:16.553 
+02:09:18.827 3155:alice:--server 
+02:09:19.583 3155:alice:--server 3637:alice:--cm 
+-- client
+   0.2 session 1
+  15.9 session 1 ended after 15.7 s: EOFError()
+  15.9 session 1 frames 61
+  17.1 picture early-a1-1 1280x800 38127 colours
+  17.1 no session: ConnectionRefusedError(111, 'Connection refused')
+  18.9 session 2
+  75.2 session 2 frames 123
+  77.5 picture early-a1-2 1280x800 51355 colours
+-- compositor
+Jan 01 02:09:16.784672 ubuntu wireplumber[2607]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:09:16.784683 ubuntu wireplumber[2607]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:09:16.784691 ubuntu wireplumber[2607]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:09:16.784700 ubuntu wireplumber[2607]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:09:16.837582 ubuntu wireplumber[2607]: wp-node: failed to create node from factory 'spa-node-factory'
+Jan 01 02:09:16.837665 ubuntu wireplumber[2607]: s-monitors: Failed to create BLE MIDI server.
+Jan 01 02:09:16.931377 ubuntu gnome-keyring-daemon[2606]: The PKCS#11 component was already initialized
+Jan 01 02:09:16.931382 ubuntu gnome-keyring-d[2606]: The PKCS#11 component was already initialized
+Jan 01 02:09:17.048482 ubuntu cosmic-session[2628]: Starting cosmic-session
+Jan 01 02:09:17.052748 ubuntu cosmic-session[2628]: starting process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp '
+Jan 01 02:09:17.063189 ubuntu cosmic-comp[2711]: Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:09:17.071787 ubuntu cosmic-comp[2711]: shortcuts custom config error: NotFound
+Jan 01 02:09:17.324073 ubuntu cosmic-comp[2711]: Unable to become drm master, assuming unprivileged mode
+Jan 01 02:09:17.434455 ubuntu cosmic-comp[2711]: Erroneous EGL call didn't set EGLError
+Jan 01 02:09:17.665154 ubuntu cosmic-comp[2711]: Erroneous EGL call didn't set EGLError
+Jan 01 02:09:17.704692 ubuntu cosmic-comp[2711]: Preferred format AB30 not available: NoSupportedPlaneFormat
+Jan 01 02:09:17.704716 ubuntu cosmic-comp[2711]: Preferred format AR30 not available: NoSupportedPlaneFormat
+Jan 01 02:09:17.704724 ubuntu cosmic-comp[2711]: Preferred format AB24 not available: NoSupportedPlaneFormat
+Jan 01 02:09:17.813069 ubuntu cosmic-session[2628]: got environmental variables from cosmic-comp: [("WAYLAND_DISPLAY", "wayland-1"), ("DISPLAY", ":1")]
+Jan 01 02:09:17.814370 ubuntu cosmic-comp[2711]: Error reading from session socket
+Jan 01 02:09:17.833900 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-settings-daemon '
+Jan 01 02:09:17.871528 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 DAEMON_NOTIFICATIONS_FD=23 cosmic-notifications '
+Jan 01 02:09:17.874080 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 PANEL_NOTIFICATIONS_FD=21 cosmic-panel '
+Jan 01 02:09:17.876810 ubuntu cosmic-session[2628]:   ERROR  Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:09:17.876821 ubuntu cosmic-session[2628]:     at /build/cosmic-settings-daemon-bqhi6q/cosmic-settings-daemon-1.12.0~<num>~24.04~966416c/vendor/i18n-embed/src/requester.rs:293 on main
+Jan 01 02:09:17.876826 ubuntu cosmic-session[2628]: 
+Jan 01 02:09:17.878014 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-app-library '
+Jan 01 02:09:17.882595 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-launcher '
+Jan 01 02:09:17.887614 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-workspaces '
+Jan 01 02:09:17.895115 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-osd '
+Jan 01 02:09:17.905488 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-osk '
+Jan 01 02:09:17.911610 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-bg '
+Jan 01 02:09:17.921483 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-greeter '
+Jan 01 02:09:17.928400 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-files-applet '
+Jan 01 02:09:17.942435 ubuntu cosmic-session[2628]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-idle '
+Jan 01 02:09:17.958155 ubuntu cosmic-greeter[2840]: Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:09:17.958663 ubuntu cosmic-greeter[2840]: failed to open icon "/var/lib/AccountsService/icons/alice": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+Jan 01 02:09:17.958798 ubuntu cosmic-greeter[2840]: failed to open icon "/var/cache/systemd/home/alice/avatar": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+Jan 01 02:09:17.958895 ubuntu cosmic-greeter[2840]: failed to load icon for user "alice"
+Jan 01 02:09:17.969113 ubuntu cosmic-session[2628]:  ERROR i18n_embed::requester > Unable to parse your locale: ParserError(InvalidLanguage)
+-- kernel
+[    1.683239] [drm] features: -virgl +edid -resource_blob -host_visible
+[    1.683242] [drm] features: -context_init
+[    1.688048] [drm] number of scanouts: 1
+[    1.691270] [drm] number of cap sets: 0
+[    1.695122] [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:02.0 on minor 0
+[    1.708208] fbcon: virtio_gpudrmfb (fb0) is primary device
+[    1.725967] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    2.880741] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+-- who holds the card
+1 root     /sbin/init
+742 root     /usr/lib/systemd/systemd-logind
+2711 alice    cosmic-comp
+             command  tgid dev master a   uid      magic
+      systemd-logind   742   0   y    y     0          0
+             command  tgid dev master a   uid      magic
+      systemd-logind   742   0   y    y     0          0
+             command  tgid dev master a   uid      magic
+      systemd-logind   742   0   y    y     0          0
+plane[31]: plane-0
+	crtc=crtc-0
+	fb=40
+	crtc-pos=1280x800+0+0
+plane[32]: plane-1
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+crtc[35]: crtc-0
+	enable=1
+	active=1
+	self_refresh_active=0
+##### a2 early=0
+login at 02:11:02
+guest screen a2-guest: 1280x800 68783 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    965 root     Fri Jan  1 02:10:28 2027 /usr/bin/rustdesk --service
+   2236 root     Fri Jan  1 02:11:05 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   2246 alice    Fri Jan  1 02:11:05 2027 /usr/share/rustdesk/rustdesk --server
+   2279 alice    Fri Jan  1 02:11:05 2027 /usr/share/rustdesk/rustdesk --tray
+-- processes
+02:11:02.424 1177:cosmic-greeter:--server 
+02:11:05.531 
+02:11:05.734 2246:alice:--server 
+-- compositor
+Jan 01 02:11:04.373612 ubuntu wireplumber[1768]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:11:04.373621 ubuntu wireplumber[1768]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:11:04.373629 ubuntu wireplumber[1768]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:11:04.373635 ubuntu wireplumber[1768]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:11:04.393071 ubuntu wireplumber[1768]: wp-node: failed to create node from factory 'spa-node-factory'
+Jan 01 02:11:04.393079 ubuntu wireplumber[1768]: s-monitors: Failed to create BLE MIDI server.
+Jan 01 02:11:04.410964 ubuntu gnome-keyring-daemon[1766]: The PKCS#11 component was already initialized
+Jan 01 02:11:04.410968 ubuntu gnome-keyring-d[1766]: The PKCS#11 component was already initialized
+Jan 01 02:11:04.457008 ubuntu cosmic-session[1779]: Starting cosmic-session
+Jan 01 02:11:04.458561 ubuntu cosmic-session[1779]: starting process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp '
+Jan 01 02:11:04.464091 ubuntu cosmic-comp[1857]: Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:11:04.466202 ubuntu cosmic-comp[1857]: shortcuts custom config error: NotFound
+Jan 01 02:11:04.641904 ubuntu cosmic-comp[1857]: Unable to become drm master, assuming unprivileged mode
+Jan 01 02:11:04.688434 ubuntu cosmic-comp[1857]: Erroneous EGL call didn't set EGLError
+Jan 01 02:11:04.789586 ubuntu cosmic-comp[1857]: Erroneous EGL call didn't set EGLError
+Jan 01 02:11:04.827396 ubuntu cosmic-comp[1857]: Preferred format AB30 not available: NoSupportedPlaneFormat
+Jan 01 02:11:04.827419 ubuntu cosmic-comp[1857]: Preferred format AR30 not available: NoSupportedPlaneFormat
+Jan 01 02:11:04.827427 ubuntu cosmic-comp[1857]: Preferred format AB24 not available: NoSupportedPlaneFormat
+Jan 01 02:11:04.929404 ubuntu cosmic-session[1779]: got environmental variables from cosmic-comp: [("WAYLAND_DISPLAY", "wayland-1"), ("DISPLAY", ":1")]
+Jan 01 02:11:04.930908 ubuntu cosmic-comp[1857]: Error reading from session socket
+Jan 01 02:11:04.942960 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-settings-daemon '
+Jan 01 02:11:04.973044 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 DAEMON_NOTIFICATIONS_FD=23 cosmic-notifications '
+Jan 01 02:11:04.976768 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 PANEL_NOTIFICATIONS_FD=21 cosmic-panel '
+Jan 01 02:11:04.980225 ubuntu cosmic-session[1779]:   ERROR  Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:11:04.980247 ubuntu cosmic-session[1779]:     at /build/cosmic-settings-daemon-bqhi6q/cosmic-settings-daemon-1.12.0~<num>~24.04~966416c/vendor/i18n-embed/src/requester.rs:293 on main
+Jan 01 02:11:04.980254 ubuntu cosmic-session[1779]: 
+Jan 01 02:11:04.980355 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-app-library '
+Jan 01 02:11:04.984095 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-launcher '
+Jan 01 02:11:04.988191 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-workspaces '
+Jan 01 02:11:04.993058 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-osd '
+Jan 01 02:11:04.994615 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-osk '
+Jan 01 02:11:04.997955 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-bg '
+Jan 01 02:11:05.002476 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-greeter '
+Jan 01 02:11:05.008574 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-files-applet '
+Jan 01 02:11:05.013284 ubuntu cosmic-greeter[1961]: Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:11:05.015930 ubuntu cosmic-greeter[1961]: failed to open icon "/var/lib/AccountsService/icons/alice": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+Jan 01 02:11:05.016002 ubuntu cosmic-greeter[1961]: failed to open icon "/var/cache/systemd/home/alice/avatar": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+Jan 01 02:11:05.016008 ubuntu cosmic-greeter[1961]: failed to load icon for user "alice"
+Jan 01 02:11:05.020773 ubuntu cosmic-session[1779]: starting process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-idle '
+Jan 01 02:11:05.036676 ubuntu cosmic-session[1779]:  ERROR i18n_embed::requester > Unable to parse your locale: ParserError(InvalidLanguage)
+-- kernel
+[    1.733643] [drm] features: -virgl +edid -resource_blob -host_visible
+[    1.733646] [drm] features: -context_init
+[    1.738530] [drm] number of scanouts: 1
+[    1.739400] [drm] number of cap sets: 0
+[    1.740984] [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:02.0 on minor 0
+[    1.745123] fbcon: virtio_gpudrmfb (fb0) is primary device
+[    1.750296] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    2.853198] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+-- who holds the card
+1 root     /sbin/init
+741 root     /usr/lib/systemd/systemd-logind
+1857 alice    cosmic-comp
+             command  tgid dev master a   uid      magic
+      systemd-logind   741   0   y    y     0          0
+             command  tgid dev master a   uid      magic
+      systemd-logind   741   0   y    y     0          0
+             command  tgid dev master a   uid      magic
+      systemd-logind   741   0   y    y     0          0
+plane[31]: plane-0
+	crtc=crtc-0
+	fb=45
+	crtc-pos=1280x800+0+0
+plane[32]: plane-1
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+crtc[35]: crtc-0
+	enable=1
+	active=1
+	self_refresh_active=0
+##### a3 early=1
+login at 02:12:49
+guest screen a3-guest: 1280x800 2 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    971 root     Fri Jan  1 02:12:02 2027 /usr/bin/rustdesk --service
+   2903 root     Fri Jan  1 02:12:54 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   2905 alice    Fri Jan  1 02:12:54 2027 /usr/share/rustdesk/rustdesk --server
+   2912 alice    Fri Jan  1 02:12:54 2027 [rustdesk] <defunct>
+-- processes
+02:12:35.566 1180:cosmic-greeter:--server 
+02:12:51.840 1180:cosmic-greeter:--server 2732:cosmic-greeter:--cm 
+02:12:52.005 1180:cosmic-greeter:--server 
+02:12:54.992 
+02:12:55.408 2905:alice:--server 
+-- client
+   0.2 session 1
+  19.4 session 1 ended after 19.2 s: EOFError()
+  19.4 session 1 frames 87
+  20.6 picture early-a3-1 1280x800 2 colours
+  22.7 session 2
+  75.1 session 2 frames 487
+  77.4 picture early-a3-2 1280x800 2 colours
+-- compositor
+Jan 01 02:12:51.548681 ubuntu gnome-keyring-daemon[2608]: The PKCS#11 component was already initialized
+Jan 01 02:12:51.534018 ubuntu wireplumber[2614]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:12:51.534029 ubuntu wireplumber[2614]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:12:51.534038 ubuntu wireplumber[2614]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:12:51.534047 ubuntu wireplumber[2614]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:12:51.548685 ubuntu gnome-keyring-d[2608]: The PKCS#11 component was already initialized
+Jan 01 02:12:51.557821 ubuntu wireplumber[2614]: wp-node: failed to create node from factory 'spa-node-factory'
+Jan 01 02:12:51.557832 ubuntu wireplumber[2614]: s-monitors: Failed to create BLE MIDI server.
+Jan 01 02:12:51.599702 ubuntu cosmic-session[2619]: Starting cosmic-session
+Jan 01 02:12:51.601186 ubuntu cosmic-session[2619]: starting process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp '
+Jan 01 02:12:51.607260 ubuntu cosmic-comp[2707]: Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:12:51.610433 ubuntu cosmic-comp[2707]: shortcuts custom config error: NotFound
+Jan 01 02:12:51.793064 ubuntu cosmic-comp[2707]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:12:51.793126 ubuntu cosmic-comp[2707]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying...
+Jan 01 02:12:52.293870 ubuntu cosmic-comp[2707]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:12:52.293932 ubuntu cosmic-comp[2707]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying
+Jan 01 02:12:53.294765 ubuntu cosmic-comp[2707]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:12:53.294846 ubuntu cosmic-comp[2707]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying
+Jan 01 02:12:55.296909 ubuntu cosmic-comp[2707]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:12:55.298851 ubuntu cosmic-comp[2707]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying
+Jan 01 02:12:55.483219 ubuntu rustdesk[2905]: Error: Can't open display: (null)
+Jan 01 02:12:58.169447 ubuntu rustdesk[2905]: Error: Can't open display: (null)
+Jan 01 02:12:59.299677 ubuntu cosmic-comp[2707]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:12:59.299727 ubuntu cosmic-comp[2707]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying
+Jan 01 02:12:59.320830 ubuntu cosmic-comp[2707]: Erroneous EGL call didn't set EGLError
+Jan 01 02:12:59.392103 ubuntu cosmic-comp[2707]: Error occured in main(): Backend initialized without output
+Jan 01 02:12:59.417624 ubuntu cosmic-session[2619]: process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp ' failed with code 1
+Jan 01 02:12:59.417664 ubuntu cosmic-session[2619]: cosmic-comp exited with error code 1
+Jan 01 02:12:59.417672 ubuntu cosmic-session[2619]: draining stdin receiver before restarting process
+Jan 01 02:12:59.417719 ubuntu cosmic-session[2619]: sleeping for 8ms before restarting process cosmic-comp (restart 0)
+Jan 01 02:12:59.427402 ubuntu cosmic-session[2619]: restarted process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp ', now at 1 restarts
+Jan 01 02:12:59.427465 ubuntu cosmic-session[2619]: process 'ProcessKey(1v1)' cancelled
+Jan 01 02:12:59.427550 ubuntu cosmic-session[2619]: cosmic-comp exited with error code 137
+Jan 01 02:12:59.905675 ubuntu rustdesk[2905]: libEGL warning: egl: failed to create dri2 screen
+Jan 01 02:12:59.909135 ubuntu rustdesk[2905]: libEGL warning: egl: failed to create dri2 screen
+-- kernel
+[    1.688559] [drm] features: -virgl +edid -resource_blob -host_visible
+[    1.688561] [drm] features: -context_init
+[    1.693771] [drm] number of scanouts: 1
+[    1.695683] [drm] number of cap sets: 0
+[    1.697405] [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:02.0 on minor 0
+[    1.701485] fbcon: virtio_gpudrmfb (fb0) is primary device
+[    1.708384] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    2.817823] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+-- who holds the card
+971 root     /usr/bin/rustdesk --service
+2905 alice    /usr/share/rustdesk/rustdesk --server
+             command  tgid dev master a   uid      magic
+            rustdesk   971   0   y    y     0          0
+            rustdesk  2905   0   n    n  1000          0
+             command  tgid dev master a   uid      magic
+            rustdesk   971   0   y    y     0          0
+            rustdesk  2905   0   n    n  1000          0
+             command  tgid dev master a   uid      magic
+            rustdesk   971   0   y    y     0          0
+            rustdesk  2905   0   n    n  1000          0
+plane[31]: plane-0
+	crtc=crtc-0
+	fb=39
+	crtc-pos=1280x800+0+0
+plane[32]: plane-1
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+crtc[35]: crtc-0
+	enable=1
+	active=1
+	self_refresh_active=0
+##### a4 early=0
+login at 02:14:36
+guest screen a4-guest: 1280x800 68794 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    971 root     Fri Jan  1 02:14:03 2027 /usr/bin/rustdesk --service
+   2414 root     Fri Jan  1 02:14:39 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   2425 alice    Fri Jan  1 02:14:39 2027 /usr/share/rustdesk/rustdesk --server
+   2507 alice    Fri Jan  1 02:14:39 2027 /usr/share/rustdesk/rustdesk --tray
+-- processes
+02:14:36.914 1186:cosmic-greeter:--server 
+02:14:38.757 
+02:14:40.462 2425:alice:--server 
+-- compositor
+Jan 01 02:14:38.821384 ubuntu wireplumber[1788]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:14:38.821409 ubuntu wireplumber[1788]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:14:38.821419 ubuntu wireplumber[1788]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:14:38.821428 ubuntu wireplumber[1788]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:14:38.842150 ubuntu wireplumber[1788]: wp-node: failed to create node from factory 'spa-node-factory'
+Jan 01 02:14:38.842159 ubuntu wireplumber[1788]: s-monitors: Failed to create BLE MIDI server.
+Jan 01 02:14:38.846103 ubuntu gnome-keyring-daemon[1787]: The PKCS#11 component was already initialized
+Jan 01 02:14:38.846107 ubuntu gnome-keyring-d[1787]: The PKCS#11 component was already initialized
+Jan 01 02:14:38.890113 ubuntu cosmic-session[1799]: Starting cosmic-session
+Jan 01 02:14:38.891584 ubuntu cosmic-session[1799]: starting process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp '
+Jan 01 02:14:38.896965 ubuntu cosmic-comp[1870]: Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:14:38.899106 ubuntu cosmic-comp[1870]: shortcuts custom config error: NotFound
+Jan 01 02:14:39.076904 ubuntu cosmic-comp[1870]: Unable to become drm master, assuming unprivileged mode
+Jan 01 02:14:39.121793 ubuntu cosmic-comp[1870]: Erroneous EGL call didn't set EGLError
+Jan 01 02:14:39.217420 ubuntu cosmic-comp[1870]: Erroneous EGL call didn't set EGLError
+Jan 01 02:14:39.257177 ubuntu cosmic-comp[1870]: Preferred format AB30 not available: NoSupportedPlaneFormat
+Jan 01 02:14:39.257197 ubuntu cosmic-comp[1870]: Preferred format AR30 not available: NoSupportedPlaneFormat
+Jan 01 02:14:39.257204 ubuntu cosmic-comp[1870]: Preferred format AB24 not available: NoSupportedPlaneFormat
+Jan 01 02:14:39.356407 ubuntu cosmic-session[1799]: got environmental variables from cosmic-comp: [("DISPLAY", ":1"), ("WAYLAND_DISPLAY", "wayland-1")]
+Jan 01 02:14:39.356906 ubuntu cosmic-comp[1870]: Error reading from session socket
+Jan 01 02:14:39.369942 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-settings-daemon '
+Jan 01 02:14:39.399720 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 DAEMON_NOTIFICATIONS_FD=23 cosmic-notifications '
+Jan 01 02:14:39.402764 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 PANEL_NOTIFICATIONS_FD=21 cosmic-panel '
+Jan 01 02:14:39.408643 ubuntu cosmic-session[1799]:   ERROR  Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:14:39.408652 ubuntu cosmic-session[1799]:     at /build/cosmic-settings-daemon-bqhi6q/cosmic-settings-daemon-1.12.0~<num>~24.04~966416c/vendor/i18n-embed/src/requester.rs:293 on main
+Jan 01 02:14:39.408657 ubuntu cosmic-session[1799]: 
+Jan 01 02:14:39.408770 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-app-library '
+Jan 01 02:14:39.411107 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-launcher '
+Jan 01 02:14:39.419603 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-workspaces '
+Jan 01 02:14:39.426741 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-osd '
+Jan 01 02:14:39.434047 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-osk '
+Jan 01 02:14:39.437384 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-bg '
+Jan 01 02:14:39.445697 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-greeter '
+Jan 01 02:14:39.449539 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-files-applet '
+Jan 01 02:14:39.471472 ubuntu cosmic-greeter[1985]: Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:14:39.471643 ubuntu cosmic-session[1799]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-idle '
+Jan 01 02:14:39.474837 ubuntu cosmic-session[1799]:  ERROR i18n_embed::requester > Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:14:39.476013 ubuntu cosmic-greeter[1985]: failed to open icon "/var/lib/AccountsService/icons/alice": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+Jan 01 02:14:39.476100 ubuntu cosmic-greeter[1985]: failed to open icon "/var/cache/systemd/home/alice/avatar": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+Jan 01 02:14:39.476177 ubuntu cosmic-greeter[1985]: failed to load icon for user "alice"
+-- kernel
+[    1.722893] [drm] features: -virgl +edid -resource_blob -host_visible
+[    1.722896] [drm] features: -context_init
+[    1.727368] [drm] number of scanouts: 1
+[    1.729295] [drm] number of cap sets: 0
+[    1.731129] [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:02.0 on minor 0
+[    1.736536] fbcon: virtio_gpudrmfb (fb0) is primary device
+[    1.745005] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    2.994416] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+-- who holds the card
+1 root     /sbin/init
+743 root     /usr/lib/systemd/systemd-logind
+1870 alice    cosmic-comp
+             command  tgid dev master a   uid      magic
+      systemd-logind   743   0   y    y     0          0
+             command  tgid dev master a   uid      magic
+      systemd-logind   743   0   y    y     0          0
+             command  tgid dev master a   uid      magic
+      systemd-logind   743   0   y    y     0          0
+plane[31]: plane-0
+	crtc=crtc-0
+	fb=45
+	crtc-pos=1280x800+0+0
+plane[32]: plane-1
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+crtc[35]: crtc-0
+	enable=1
+	active=1
+	self_refresh_active=0
+##### a5 early=1
+login at 02:16:23
+guest screen a5-guest: 1280x800 2 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    967 root     Fri Jan  1 02:15:37 2027 /usr/bin/rustdesk --service
+   2871 root     Fri Jan  1 02:16:28 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   2872 alice    Fri Jan  1 02:16:29 2027 /usr/share/rustdesk/rustdesk --server
+   2887 alice    Fri Jan  1 02:16:29 2027 [rustdesk] <defunct>
+-- processes
+02:16:10.051 1288:cosmic-greeter:--server 
+02:16:29.158 
+02:16:29.528 2872:alice:--server 
+02:16:30.842 2872:alice:--server 3045:alice:--cm 
+02:16:31.007 2872:alice:--server 
+-- client
+   0.2 session 1
+  19.2 session 1 ended after 19.0 s: EOFError()
+  19.2 session 1 frames 126
+  20.8 picture early-a5-1 1280x800 2 colours
+  22.9 session 2
+  75.0 session 2 frames 486
+  77.4 picture early-a5-2 1280x800 2 colours
+-- compositor
+Jan 01 02:16:26.061338 ubuntu wireplumber[2621]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:16:26.061816 ubuntu wireplumber[2621]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:16:26.061948 ubuntu wireplumber[2621]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:16:26.062017 ubuntu wireplumber[2621]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:16:26.086361 ubuntu wireplumber[2621]: wp-node: failed to create node from factory 'spa-node-factory'
+Jan 01 02:16:26.086368 ubuntu wireplumber[2621]: s-monitors: Failed to create BLE MIDI server.
+Jan 01 02:16:26.097366 ubuntu gnome-keyring-daemon[2604]: The PKCS#11 component was already initialized
+Jan 01 02:16:26.097369 ubuntu gnome-keyring-d[2604]: The PKCS#11 component was already initialized
+Jan 01 02:16:26.147716 ubuntu cosmic-session[2625]: Starting cosmic-session
+Jan 01 02:16:26.149421 ubuntu cosmic-session[2625]: starting process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp '
+Jan 01 02:16:26.156160 ubuntu cosmic-comp[2702]: Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:16:26.158379 ubuntu cosmic-comp[2702]: shortcuts custom config error: NotFound
+Jan 01 02:16:26.343293 ubuntu cosmic-comp[2702]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:16:26.343335 ubuntu cosmic-comp[2702]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying...
+Jan 01 02:16:26.844069 ubuntu cosmic-comp[2702]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:16:26.844117 ubuntu cosmic-comp[2702]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying
+Jan 01 02:16:27.844787 ubuntu cosmic-comp[2702]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:16:27.844849 ubuntu cosmic-comp[2702]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying
+Jan 01 02:16:29.786124 ubuntu rustdesk[2872]: Error: Can't open display: (null)
+Jan 01 02:16:29.849008 ubuntu cosmic-comp[2702]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:16:29.849048 ubuntu cosmic-comp[2702]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying
+Jan 01 02:16:32.812988 ubuntu rustdesk[2872]: Error: Can't open display: (null)
+Jan 01 02:16:33.849758 ubuntu cosmic-comp[2702]: [libseat/backend/logind.c:137] Could not take device: Device or resource busy
+Jan 01 02:16:33.849817 ubuntu cosmic-comp[2702]: Failed to add device /dev/dri/card0: Failed to open device node
+                                                     Resource temporarily unavailable (os error 11). Retrying
+Jan 01 02:16:33.871131 ubuntu cosmic-comp[2702]: Erroneous EGL call didn't set EGLError
+Jan 01 02:16:33.935353 ubuntu cosmic-comp[2702]: Error occured in main(): Backend initialized without output
+Jan 01 02:16:33.956820 ubuntu cosmic-session[2625]: process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp ' failed with code 1
+Jan 01 02:16:33.956840 ubuntu cosmic-session[2625]: cosmic-comp exited with error code 1
+Jan 01 02:16:33.956847 ubuntu cosmic-session[2625]: draining stdin receiver before restarting process
+Jan 01 02:16:33.956912 ubuntu cosmic-session[2625]: sleeping for 7ms before restarting process cosmic-comp (restart 0)
+Jan 01 02:16:33.965847 ubuntu cosmic-session[2625]: restarted process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp ', now at 1 restarts
+Jan 01 02:16:33.965944 ubuntu cosmic-session[2625]: process 'ProcessKey(1v1)' cancelled
+Jan 01 02:16:33.966056 ubuntu cosmic-session[2625]: cosmic-comp exited with error code 137
+Jan 01 02:16:34.389683 ubuntu rustdesk[2872]: libEGL warning: egl: failed to create dri2 screen
+Jan 01 02:16:34.392164 ubuntu rustdesk[2872]: libEGL warning: egl: failed to create dri2 screen
+-- kernel
+[    1.804088] [drm] features: -virgl +edid -resource_blob -host_visible
+[    1.804091] [drm] features: -context_init
+[    1.815108] [drm] number of scanouts: 1
+[    1.815979] [drm] number of cap sets: 0
+[    1.829265] [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:02.0 on minor 0
+[    1.834427] fbcon: virtio_gpudrmfb (fb0) is primary device
+[    1.843695] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    2.988826] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+-- who holds the card
+967 root     /usr/bin/rustdesk --service
+2872 alice    /usr/share/rustdesk/rustdesk --server
+             command  tgid dev master a   uid      magic
+            rustdesk   967   0   y    y     0          0
+            rustdesk  2872   0   n    n  1000          0
+             command  tgid dev master a   uid      magic
+            rustdesk   967   0   y    y     0          0
+            rustdesk  2872   0   n    n  1000          0
+             command  tgid dev master a   uid      magic
+            rustdesk   967   0   y    y     0          0
+            rustdesk  2872   0   n    n  1000          0
+plane[31]: plane-0
+	crtc=crtc-0
+	fb=39
+	crtc-pos=1280x800+0+0
+plane[32]: plane-1
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+crtc[35]: crtc-0
+	enable=1
+	active=1
+	self_refresh_active=0
+##### a6 early=0
+login at 02:18:11
+guest screen a6-guest: 1280x800 68798 colours
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    958 root     Fri Jan  1 02:17:37 2027 /usr/bin/rustdesk --service
+   2453 root     Fri Jan  1 02:18:14 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   2454 alice    Fri Jan  1 02:18:14 2027 /usr/share/rustdesk/rustdesk --server
+   2569 alice    Fri Jan  1 02:18:14 2027 /usr/share/rustdesk/rustdesk --tray
+-- processes
+02:18:11.398 1175:cosmic-greeter:--server 
+02:18:14.675 
+02:18:15.066 2454:alice:--server 
+-- compositor
+Jan 01 02:18:13.290821 ubuntu wireplumber[1770]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:18:13.290832 ubuntu wireplumber[1770]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:18:13.290839 ubuntu wireplumber[1770]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:18:13.290845 ubuntu wireplumber[1770]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Jan 01 02:18:13.310815 ubuntu wireplumber[1770]: wp-node: failed to create node from factory 'spa-node-factory'
+Jan 01 02:18:13.310822 ubuntu wireplumber[1770]: s-monitors: Failed to create BLE MIDI server.
+Jan 01 02:18:13.320030 ubuntu gnome-keyring-daemon[1769]: The PKCS#11 component was already initialized
+Jan 01 02:18:13.320034 ubuntu gnome-keyring-d[1769]: The PKCS#11 component was already initialized
+Jan 01 02:18:13.363917 ubuntu cosmic-session[1783]: Starting cosmic-session
+Jan 01 02:18:13.365417 ubuntu cosmic-session[1783]: starting process ' QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true COSMIC_SESSION_SOCK=13 cosmic-comp '
+Jan 01 02:18:13.374136 ubuntu cosmic-comp[1854]: Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:18:13.377620 ubuntu cosmic-comp[1854]: shortcuts custom config error: NotFound
+Jan 01 02:18:13.559830 ubuntu cosmic-comp[1854]: Unable to become drm master, assuming unprivileged mode
+Jan 01 02:18:13.607063 ubuntu cosmic-comp[1854]: Erroneous EGL call didn't set EGLError
+Jan 01 02:18:13.702621 ubuntu cosmic-comp[1854]: Erroneous EGL call didn't set EGLError
+Jan 01 02:18:13.743255 ubuntu cosmic-comp[1854]: Preferred format AB30 not available: NoSupportedPlaneFormat
+Jan 01 02:18:13.743275 ubuntu cosmic-comp[1854]: Preferred format AR30 not available: NoSupportedPlaneFormat
+Jan 01 02:18:13.743282 ubuntu cosmic-comp[1854]: Preferred format AB24 not available: NoSupportedPlaneFormat
+Jan 01 02:18:13.844299 ubuntu cosmic-session[1783]: got environmental variables from cosmic-comp: [("DISPLAY", ":1"), ("WAYLAND_DISPLAY", "wayland-1")]
+Jan 01 02:18:13.845549 ubuntu cosmic-comp[1854]: Error reading from session socket
+Jan 01 02:18:13.858816 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-settings-daemon '
+Jan 01 02:18:13.899462 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 DAEMON_NOTIFICATIONS_FD=23 cosmic-notifications '
+Jan 01 02:18:13.904939 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 PANEL_NOTIFICATIONS_FD=21 cosmic-panel '
+Jan 01 02:18:13.910271 ubuntu cosmic-session[1783]:   ERROR  Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:18:13.910281 ubuntu cosmic-session[1783]:     at /build/cosmic-settings-daemon-bqhi6q/cosmic-settings-daemon-1.12.0~<num>~24.04~966416c/vendor/i18n-embed/src/requester.rs:293 on main
+Jan 01 02:18:13.910288 ubuntu cosmic-session[1783]: 
+Jan 01 02:18:13.910355 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-app-library '
+Jan 01 02:18:13.913752 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-launcher '
+Jan 01 02:18:13.920535 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-workspaces '
+Jan 01 02:18:13.924806 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-osd '
+Jan 01 02:18:13.927993 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-osk '
+Jan 01 02:18:13.933473 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-bg '
+Jan 01 02:18:13.944680 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-greeter '
+Jan 01 02:18:13.954988 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-files-applet '
+Jan 01 02:18:13.972171 ubuntu cosmic-session[1783]: starting process ' DISPLAY=:1 WAYLAND_DISPLAY=wayland-1 QT_ACCESSIBILITY=1 GSM_SKIP_SSH_AGENT_WORKAROUND=true XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-idle '
+Jan 01 02:18:13.983793 ubuntu cosmic-session[1783]:   ERROR  no matching geodata for Etc/UTC
+Jan 01 02:18:13.983806 ubuntu cosmic-session[1783]:     at src/theme.rs:429 on main
+Jan 01 02:18:13.983815 ubuntu cosmic-session[1783]: 
+Jan 01 02:18:13.986255 ubuntu cosmic-session[1783]: [2027-01-01T02:18:13Z ERROR i18n_embed::requester] Unable to parse your locale: ParserError(InvalidLanguage)
+Jan 01 02:18:13.986353 ubuntu cosmic-session[1783]: [2027-01-01T02:18:13Z ERROR i18n_embed::requester] Unable to parse your locale: ParserError(InvalidLanguage)
+-- kernel
+[    1.785235] [drm] features: -virgl +edid -resource_blob -host_visible
+[    1.785238] [drm] features: -context_init
+[    1.790921] [drm] number of scanouts: 1
+[    1.791996] [drm] number of cap sets: 0
+[    1.794784] [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:02.0 on minor 0
+[    1.799741] fbcon: virtio_gpudrmfb (fb0) is primary device
+[    1.808724] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    2.942836] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+-- who holds the card
+1 root     /sbin/init
+739 root     /usr/lib/systemd/systemd-logind
+1854 alice    cosmic-comp
+             command  tgid dev master a   uid      magic
+      systemd-logind   739   0   y    y     0          0
+             command  tgid dev master a   uid      magic
+      systemd-logind   739   0   y    y     0          0
+             command  tgid dev master a   uid      magic
+      systemd-logind   739   0   y    y     0          0
+plane[31]: plane-0
+	crtc=crtc-0
+	fb=45
+	crtc-pos=1280x800+0+0
+plane[32]: plane-1
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+crtc[35]: crtc-0
+	enable=1
+	active=1
+	self_refresh_active=0
+--- end 02:19:00
