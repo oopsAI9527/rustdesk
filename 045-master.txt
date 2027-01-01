@@ -1,0 +1,39 @@
+             command  tgid dev master a   uid      magic                                                             name                   id
+        kwin_wayland  1918 128   n    n  1000          0                                                          <unset>                   24
+      systemd-logind   682   0   y    y     0          0                                                          <unset>                   25
+        kwin_wayland  1918   0   n    y  1000          1                                                          <unset>                   26
+        kwin_wayland  1918   0   n    n  1000          0                                                          <unset>                   28
+            rustdesk 13582   0   n    n  1000          0                                                          <unset>                  174
+             command  tgid dev master a   uid      magic                                                             name                   id
+        kwin_wayland  1918 128   n    n  1000          0                                                          <unset>                   24
+      systemd-logind   682   0   y    y     0          0                                                          <unset>                   25
+        kwin_wayland  1918   0   n    y  1000          1                                                          <unset>                   26
+        kwin_wayland  1918   0   n    n  1000          0                                                          <unset>                   28
+            rustdesk 13582   0   n    n  1000          0                                                          <unset>                  174
+             command  tgid dev master a   uid      magic                                                             name                   id
+        kwin_wayland  1918 128   n    n  1000          0                                                          <unset>                   24
+      systemd-logind   682   0   y    y     0          0                                                          <unset>                   25
+        kwin_wayland  1918   0   n    y  1000          1                                                          <unset>                   26
+        kwin_wayland  1918   0   n    n  1000          0                                                          <unset>                   28
+            rustdesk 13582   0   n    n  1000          0                                                          <unset>                  174
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:13:50.704537 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 39 in 2.175774ms (dma-buf packet path)
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:13:50.793294 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 39: the consumer encodes at 15 fps
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:00.814339 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 39: the consumer encodes at 30 fps
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:02.794347 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: Broken pipe (os error 32)
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:06.983735 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:07.233779 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 39 opened in 68.509µs
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:07.233822 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 39 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:07.234254 +00:00] INFO [libs/scrap/src/common/drm_reader.rs:99] drm: cursor hotspot provenance: the driver published HOTSPOT_X/Y, using its
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:07.234269 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 39 in 2.204587ms (dma-buf packet path)
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:07.312793 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 39: the consumer encodes at 15 fps
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:17.343677 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 39: the consumer encodes at 30 fps
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:19.557992 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: Broken pipe (os error 32)
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:23.765375 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: drm: socket closed by peer
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:24.026347 +00:00] DEBUG [src/ipc/drm.rs:1333] drm: capture reader for crtc 39 opened in 118.201µs
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:24.026394 +00:00] DEBUG [src/ipc/drm.rs:1516] drm: crtc 39 refreshes at 3353125/44712 Hz: grabs never outpace 13.334427ms
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:24.026732 +00:00] INFO [libs/scrap/src/common/drm_reader.rs:99] drm: cursor hotspot provenance: the driver published HOTSPOT_X/Y, using its
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:24.026753 +00:00] DEBUG [src/ipc/drm.rs:1424] drm: first frame for crtc 39 in 2.159033ms (dma-buf packet path)
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:24.094855 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 39: the consumer encodes at 15 fps
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:34.104872 +00:00] DEBUG [src/ipc/drm.rs:1260] drm: crtc 39: the consumer encodes at 30 fps
+/root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log:[2027-01-01 02:14:36.381991 +00:00] INFO [src/ipc/drm.rs:858] drm ipc connection ended: Broken pipe (os error 32)
+--- end 02:19:43
