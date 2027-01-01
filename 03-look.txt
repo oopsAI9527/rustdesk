@@ -1,0 +1,119 @@
+guest screen now: 1280x800 2 colours
+62 Name=cosmic-greeter Seat=seat0 Type=tty Class=greeter Active=yes State=active 
+63 Name=root Seat= Type=tty Class=user Active=yes State=active 
+    972 root     Fri Jan  1 01:40:59 2027 /usr/bin/rustdesk --service
+01:48:54.042 13980:cosmic-greeter:--server 
+01:49:00.907 
+01:49:02.714 14539:cosmic-greeter:--server 
+01:49:10.060 
+01:49:11.856 15118:cosmic-greeter:--server 
+01:49:18.708 
+01:49:20.509 15680:cosmic-greeter:--server 
+01:49:28.022 
+01:49:29.818 16333:cosmic-greeter:--server 
+01:49:37.167 
+01:49:38.968 16961:cosmic-greeter:--server 
+01:49:45.815 
+01:49:47.629 17528:cosmic-greeter:--server 
+01:49:55.137 
+01:49:56.936 18114:cosmic-greeter:--server 
+01:50:03.802 
+01:50:05.596 18674:cosmic-greeter:--server 
+01:50:12.940 
+01:50:14.738 19252:cosmic-greeter:--server 
+01:50:22.070 
+01:50:23.860 19830:cosmic-greeter:--server 
+01:50:30.887 
+01:50:32.691 20395:cosmic-greeter:--server 
+01:50:40.051 
+01:50:41.859 20975:cosmic-greeter:--server 
+01:50:49.229 
+01:50:51.043 21555:cosmic-greeter:--server 
+01:50:57.925 
+01:50:59.733 22112:cosmic-greeter:--server 
+01:51:07.127 
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+[2027-01-01 01:45:05.041349 +00:00] DEBUG [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg_ram/encode.rs:193] GPU support detected - NV: false, AMF: false, Intel: false
+[2027-01-01 01:45:05.042219 +00:00] DEBUG [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg_ram/encode.rs:309] Testing encoder: h264_vaapi
+[2027-01-01 01:45:05.065973 +00:00] ERROR [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg.rs:34] libva: /usr/lib/x86_64-linux-gnu/dri/virtio_gpu_drv_video.so init failed
+
+[2027-01-01 01:45:05.065994 +00:00] ERROR [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg.rs:34] Failed to initialise VAAPI connection: 2 (resource allocation failed).
+
+[2027-01-01 01:45:05.066092 +00:00] ERROR [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/lib.rs:17] [FFMPEG_RAM_ENC] av_hwdevice_ctx_create failed
+[2027-01-01 01:45:05.066102 +00:00] DEBUG [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg_ram/encode.rs:385] Failed to create encoder h264_vaapi
+[2027-01-01 01:45:05.066352 +00:00] DEBUG [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg_ram/decode.rs:169] Linux GPU support detected - NV: false
+[2027-01-01 01:45:05.066360 +00:00] DEBUG [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg_ram/decode.rs:268] Testing decoder: h264 (hwdevice: AV_HWDEVICE_TYPE_VAAPI)
+[2027-01-01 01:45:05.068218 +00:00] ERROR [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg.rs:34] libva: /usr/lib/x86_64-linux-gnu/dri/virtio_gpu_drv_video.so init failed
+
+[2027-01-01 01:45:05.068228 +00:00] ERROR [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg.rs:34] Failed to initialise VAAPI connection: 2 (resource allocation failed).
+
+[2027-01-01 01:45:05.068309 +00:00] ERROR [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/lib.rs:17] [FFMPEG_RAM_DEC] av_hwdevice_ctx_create failed, ret = Input/output error
+[2027-01-01 01:45:05.068316 +00:00] DEBUG [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg_ram/decode.rs:313] Failed to create decoder h264
+[2027-01-01 01:45:05.068319 +00:00] DEBUG [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg_ram/decode.rs:268] Testing decoder: hevc (hwdevice: AV_HWDEVICE_TYPE_VAAPI)
+[2027-01-01 01:45:05.070129 +00:00] ERROR [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg.rs:34] libva: /usr/lib/x86_64-linux-gnu/dri/virtio_gpu_drv_video.so init failed
+
+[2027-01-01 01:45:05.070139 +00:00] ERROR [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg.rs:34] Failed to initialise VAAPI connection: 2 (resource allocation failed).
+
+[2027-01-01 01:45:05.070240 +00:00] ERROR [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/lib.rs:17] [FFMPEG_RAM_DEC] av_hwdevice_ctx_create failed, ret = Input/output error
+[2027-01-01 01:45:05.070250 +00:00] DEBUG [/root/.cargo/git/checkouts/hwcodec-74796a7f8f16bbb9/ec38eba/src/ffmpeg_ram/decode.rs:313] Failed to create decoder hevc
+[2027-01-01 01:45:05.070253 +00:00] DEBUG [libs/scrap/src/common/hwcodec.rs:716] HwCodecConfig { signature: 0, ram_encode: [], ram_decode: [CodecInfo { name: "h264", mc_name: None, format: H264, priority: 3, hwdevice: AV
+[2027-01-01 01:45:05.070624 +00:00] INFO [src/ipc.rs:2452] send ok
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+[2027-01-01 01:45:53.136958 +00:00] INFO [src/server/connection.rs:1367] #826 connection loop exited
+[2027-01-01 01:45:53.137003 +00:00] INFO [libs/scrap/src/common/codec.rs:172] update:Remove(826)
+[2027-01-01 01:45:53.137056 +00:00] DEBUG [src/server/connection.rs:1460] Input thread exited
+[2027-01-01 01:45:53.137254 +00:00] INFO [src/server/connection.rs:7034] drop wakelock
+[2027-01-01 01:45:53.150033 +00:00] INFO [src/server/video_service.rs:1059] stop video service: monitor0
+[2027-01-01 01:45:53.150058 +00:00] DEBUG [src/server/service.rs:321] Exit monitor0 service inner loop
+[2027-01-01 01:45:53.163386 +00:00] INFO [src/server/drm_capturer.rs:1150] drm capture stream ended: stopped
+[2027-01-01 01:45:53.339889 +00:00] DEBUG [src/server/service.rs:321] Exit display service inner loop
+[2027-01-01 01:45:53.437745 +00:00] ERROR [src/clipboard.rs:276] Failed to create clipboard context: arboard: X11 server connection timed out because it was unreachable
+[2027-01-01 01:45:53.437809 +00:00] ERROR [src/clipboard.rs:262] Failed to empty clipboard files: Failed to create clipboard context: arboard: X11 server connection timed out because it was unreachable
+[2027-01-01 01:45:55.348281 +00:00] WARN [src/common.rs:1748] HTTP POST to http://127.0.0.1:21114/api/audit/conn failed or 5xx (result: Err("reqwest::Error { kind: Request, url: \"http://127.0.0.1:21114/api/audit/conn\",
+[2027-01-01 01:45:55.348410 +00:00] DEBUG [src/common.rs:1506] Sending POST /api/audit/conn via TCP proxy to 127.0.0.1:21116
+[2027-01-01 01:45:55.348472 +00:00] WARN [src/common.rs:1762] TCP proxy fallback also failed: Failed to connect to 127.0.0.1:21116: Connection refused (os error 111)
+
+Caused by:
+    Connection refused (os error 111)
+[2027-01-01 01:45:55.348480 +00:00] WARN [src/server/connection.rs:1894] Audit post failed (attempt 2/3): reqwest::Error { kind: Request, url: "http://127.0.0.1:21114/api/audit/conn", source: hyper_util::client::legacy::
+[2027-01-01 01:45:57.040417 +00:00] INFO [src/rendezvous_mediator.rs:1365] register_pk of 127.0.0.1:21116 due to key not confirmed
+[2027-01-01 01:46:01.039712 +00:00] INFO [src/rendezvous_mediator.rs:1365] register_pk of 127.0.0.1:21116 due to key not confirmed
+[2027-01-01 01:46:04.040087 +00:00] INFO [src/rendezvous_mediator.rs:1365] register_pk of 127.0.0.1:21116 due to key not confirmed
+[2027-01-01 01:46:08.040498 +00:00] DEBUG [libs/hbb_common/src/udp.rs:68] Receive buf size of udp 0.0.0.0:0: Ok(212992)
+[2027-01-01 01:46:08.040550 +00:00] INFO [src/rendezvous_mediator.rs:1365] register_pk of 127.0.0.1:21116 due to key not confirmed
+[2027-01-01 01:46:12.040103 +00:00] INFO [src/rendezvous_mediator.rs:1365] register_pk of 127.0.0.1:21116 due to key not confirmed
+[2027-01-01 01:46:15.040308 +00:00] INFO [src/rendezvous_mediator.rs:1365] register_pk of 127.0.0.1:21116 due to key not confirmed
+[2027-01-01 01:46:19.040309 +00:00] INFO [src/rendezvous_mediator.rs:1365] register_pk of 127.0.0.1:21116 due to key not confirmed
+##### d1 mode=c
+client screen d1-0-greeter: a u Connection error 10 111 8 oni tion Failed toc efu r later 
+login at 01:51:47
+client screen d1-after6: 
+client screen d1-after8: 
+client screen d1-after12: 
+client screen d1-after25: 
+guest screen d1-guest: 1280x800 2 colours
+76 Name=cosmic-greeter Seat=seat0 Type=tty Class=greeter Active=yes State=active 
+    972 root     Fri Jan  1 01:40:59 2027 /usr/bin/rustdesk --service
+  28702 root     Fri Jan  1 01:52:38 2027 sudo -E XDG_RUNTIME_DIR=/run/user/986 -u cosmic-greeter /usr/share/rustdesk/rustdesk --server
+  28703 cosmic-+ Fri Jan  1 01:52:38 2027 /usr/share/rustdesk/rustdesk --server
+  28713 cosmic-+ Fri Jan  1 01:52:38 2027 [rustdesk] <defunct>
+-- client log
+[2027-01-01 01:51:26.214756 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+flutter: model 10.77.0.2 closed
+-- tcp
+01:51:26.214479 IP 10.77.0.1.41001 > 10.77.0.2.21118: Flags [S],  
+01:51:26.214685 IP 10.77.0.2.21118 > 10.77.0.1.41001: Flags [R.],  ack <num>, 
+-- guest processes
+01:51:52.146 
+01:51:53.937 25849:cosmic-greeter:--server 
+01:52:00.801 
+01:52:02.598 26405:cosmic-greeter:--server 
+01:52:09.941 
+01:52:11.740 26982:cosmic-greeter:--server 
+01:52:19.076 
+01:52:20.872 27562:cosmic-greeter:--server 
+01:52:27.878 
+01:52:29.674 28124:cosmic-greeter:--server 
+01:52:37.010 
+01:52:38.817 28703:cosmic-greeter:--server 
+--- end 01:52:45
