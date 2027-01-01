@@ -38,14 +38,19 @@ index 91f2a3c..df82ec5 100644
          closeConnection();
 diff --git a/flutter/test/direct_reconnect_test.dart b/flutter/test/direct_reconnect_test.dart
 new file mode 100644
-index 0000000..1056d34
+index 0000000..0a371d9
 --- /dev/null
 +++ b/flutter/test/direct_reconnect_test.dart
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,25 @@
++import 'package:flutter_hbb/common.dart';
 +import 'package:flutter_hbb/models/model.dart';
 +import 'package:flutter_test/flutter_test.dart';
++import 'package:uuid/uuid.dart';
 +
-+class _FFI extends Fake implements FFI {}
++class _FFI extends Fake implements FFI {
++  @override
++  final SessionID sessionId = const Uuid().v4obj();
++}
 +
 +const _refused = 'Failed to connect to 192.0.2.1:21118: '
 +    'Connection refused (os error 111): Please try later';
