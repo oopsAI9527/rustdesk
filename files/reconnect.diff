@@ -1,0 +1,64 @@
+diff --git a/flutter/lib/models/model.dart b/flutter/lib/models/model.dart
+index 91f2a3c..df82ec5 100644
+--- a/flutter/lib/models/model.dart
++++ b/flutter/lib/models/model.dart
+@@ -1020,7 +1020,9 @@ class FfiModel with ChangeNotifier {
+   ) {
+     if (type == 'error' &&
+         title == 'Connection Error' &&
+-        text == 'Remote desktop is offline' &&
++        // A direct connection is refused until the peer's new server listens.
++        (text == 'Remote desktop is offline' ||
++            text.startsWith('Failed to connect to ')) &&
+         _pi.isSet.isTrue) {
+       // Auto retry for ~30s (server's peer offline threshold) when controlled peer's account changes
+       // (e.g., signout, switch user, login into OS) causes temporary offline via websocket/tcp connection.
+@@ -1129,6 +1131,7 @@ class FfiModel with ChangeNotifier {
+ 
+   void reconnect(OverlayDialogManager dialogManager, SessionID sessionId,
+       bool forceRelay) {
++    _timer?.cancel();
+     // Disable relative mouse mode before reconnecting to ensure cursor is released.
+     parent.target?.inputModel.setRelativeMouseMode(false);
+     _cancelPendingMonitorRestore();
+@@ -1166,6 +1169,14 @@ class FfiModel with ChangeNotifier {
+       return;
+     }
+ 
++    // A login or logout on the peer also resets a direct connection. Wait long
++    // enough for a click on the relay button.
++    if (type == 'relay-hint' && hint.isEmpty && pi.isSet.isTrue) {
++      _timer?.cancel();
++      _timer = Timer(const Duration(seconds: 5),
++          () => reconnect(dialogManager, sessionId, false));
++    }
++
+     dialogManager.show(tag: '$sessionId-$type', (setState, close, context) {
+       onClose() {
+         closeConnection();
+diff --git a/flutter/test/direct_reconnect_test.dart b/flutter/test/direct_reconnect_test.dart
+new file mode 100644
+index 0000000..1056d34
+--- /dev/null
++++ b/flutter/test/direct_reconnect_test.dart
+@@ -0,0 +1,20 @@
++import 'package:flutter_hbb/models/model.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++class _FFI extends Fake implements FFI {}
++
++const _refused = 'Failed to connect to 192.0.2.1:21118: '
++    'Connection refused (os error 111): Please try later';
++
++void main() {
++  test('a direct connection that was up retries while it is refused', () {
++    final ffi = _FFI();
++    final model = FfiModel(WeakReference(ffi));
++    bool retries() =>
++        model.shouldAutoRetryOnOffline('error', 'Connection Error', _refused);
++
++    expect(retries(), isFalse, reason: 'never connected');
++    model.pi.isSet.value = true;
++    expect(retries(), isTrue);
++  });
++}

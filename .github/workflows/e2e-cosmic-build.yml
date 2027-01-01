@@ -1,0 +1,39 @@
+name: e2e-cosmic-build
+# throwaway: the Flutter part of the client with and without the reconnect change
+on:
+  push:
+    branches: ['e2e/cosmic-build']
+permissions: { contents: read, actions: read }
+env:
+  BASE: f534c927637dd40fb66d932a0291f33e2dae97f4
+  CI_RUN: "52993035217"
+jobs:
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: h }
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.BASE }}", path: src, submodules: recursive }
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with: { channel: stable, flutter-version: "3.24.5" }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q >/dev/null; sudo apt-get install -yq clang cmake ninja-build pkg-config libgtk-3-dev libayatana-appindicator3-dev libasound2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libpulse-dev libva-dev libxdo-dev libxfixes-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev >/dev/null 2>&1
+          gh run download $CI_RUN -R $GITHUB_REPOSITORY -n bridge-artifact -D bridge; find bridge -type f | head
+          gh run download $CI_RUN -R $GITHUB_REPOSITORY -n rustdesk-1.5.5-x86_64.deb -D deb; dpkg-deb -x deb/*.deb x; ls -l x/usr/share/rustdesk/lib | head -20
+          cp -r bridge/* src/ || true
+          (cd $(dirname $(dirname $(which flutter))) && git apply $GITHUB_WORKSPACE/src/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff)
+          cd src; mkdir -p target/release; cp $(find ../x -name 'librustdesk.so' | head -1) target/release/liblibrustdesk.so
+          mkdir -p ../out; cd flutter; flutter pub get --enforce-lockfile | tail -1
+          cp ../../h/files/reconnect.diff /tmp/; git -C .. apply --include='flutter/test/*' /tmp/reconnect.diff
+          flutter test --no-pub --timeout 60s test/direct_reconnect_test.dart > ../../out/test-before.txt 2>&1 || echo "without the change: exit $?"; grep -aE "Expected|Actual|All tests|Some tests" ../../out/test-before.txt | tail -4
+          flutter build linux --release | tail -3; cp build/linux/x64/release/bundle/lib/libapp.so ../../out/before.so
+          git -C .. apply --include='flutter/lib/*' /tmp/reconnect.diff; git -C .. diff --stat
+          flutter test --no-pub --timeout 60s test/direct_reconnect_test.dart > ../../out/test-after.txt 2>&1 || echo "with the change: exit $?"; grep -aE "Expected|Actual|All tests|Some tests" ../../out/test-after.txt | tail -4
+          flutter build linux --release | tail -3; cp build/linux/x64/release/bundle/lib/libapp.so ../../out/after.so; sha256sum ../../out/*.so
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apps, path: out, retention-days: 3 }

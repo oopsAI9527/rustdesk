@@ -1,6 +1,6 @@
 cd $W; O=$W/out; export O; G=10.77.0.2; export RD_HOST=$G
 [ -f pw ] || { umask 077; echo "RDPW=$(openssl rand -hex 8); OSPW=$(openssl rand -hex 4)" > pw; umask 022; }; . ./pw; export RD_PW=$RDPW
-SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i $W/vmkey"
+SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -o ServerAliveInterval=5 -o ServerAliveCountMax=4 -i $W/vmkey"
 vm() { ssh $SSHO root@$G "$@" < /dev/null; }
 vmsh() { ssh $SSHO root@$G bash -s; }
 vmcp() { scp -q $SSHO "$@"; }
